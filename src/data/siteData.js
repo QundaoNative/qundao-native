@@ -462,30 +462,32 @@ export const MANIFESTO_DATA = {
 };
 
 /* ============================================================================
-   ISLAND 02 · /field-notes (2 Real Tracks + High-Density 3-Col Gallery)
+   ISLAND 02 · /field-notes (2 Real Tracks + Asymmetric Museum Exhibition Wall)
    ============================================================================ */
 export const FIELD_NOTES_DATA = {
+  eyebrow: '02 / FIELD NOTES',
   title: {
     'zh-HK': '活動現場',
     'zh-CN': '活动现场',
     en: 'Field Notes',
   },
   subtitle: {
-    'zh-HK': '香港銅鑼灣 · VOL.01–05 實拍檔案',
-    'zh-CN': '香港铜锣湾 · VOL.01–05 实拍档案',
-    en: 'Causeway Bay, HK · VOL.01–05',
+    'zh-HK': '香港銅鑼灣 · VOL.01–05 策展檔案',
+    'zh-CN': '香港铜锣湾 · VOL.01–05 策展档案',
+    en: 'Causeway Bay, HK · VOL.01–05 Exhibition',
   },
   filters: [
     { id: 'all', label: { 'zh-HK': '全部', 'zh-CN': '全部', en: 'All' } },
-    { id: 'ai-night-club', label: { 'zh-HK': 'AI Night Club', 'zh-CN': 'AI Night Club', en: 'AI Night Club' } },
     { id: 'workshop', label: { 'zh-HK': '實戰 Workshop', 'zh-CN': '实战 Workshop', en: 'Workshop' } },
+    { id: 'ai-night-club', label: { 'zh-HK': 'AI Night Club', 'zh-CN': 'AI Night Club', en: 'AI Night Club' } },
   ],
   editions: [
     {
       id: 'vol-05',
       vol: 'VOL.05',
-      track: 'ai-night-club',
-      trackLabel: { 'zh-HK': 'AI Night Club', 'zh-CN': 'AI Night Club', en: 'AI Night Club' },
+      fig: 'FIG.05 · 24 PAX',
+      track: 'workshop',
+      trackLabel: { 'zh-HK': '實戰 Workshop', 'zh-CN': '实战 Workshop', en: 'Workshop' },
       date: '2026.12.25',
       location: { 'zh-HK': '香港銅鑼灣', 'zh-CN': '香港铜锣湾', en: 'Causeway Bay, HK' },
       attendance: { 'zh-HK': '24 人滿場', 'zh-CN': '24 人满场', en: '24 Full House' },
@@ -496,19 +498,20 @@ export const FIELD_NOTES_DATA = {
         en: 'Holiday Special · AI Commercial Short Film',
       },
       summary: {
-        'zh-HK': '特邀全網播放互動 5500 萬+、入圍北影節／可靈商業短片大賽創作者 @Benny王宇 拆解商業 AI 短片敘事與分鏡全流程，24 位同行者滿場共創 + 聖誕熱飲交流。',
-        'zh-CN': '特邀全网播放互动 5500 万+、入围北影节／可灵商业短片大赛创作者 @Benny王宇 拆解商业 AI 短片叙事与分镜全流程，24 位同行者满场共创 + 圣诞热饮交流。',
-        en: 'Guest creator @BennyWangYu (55M+ reach, BJIFF & Kling commercial short finalist) broke down commercial AI film narrative and storyboarding with 24 full-house peers over warm holiday drinks.',
+        'zh-HK': '特邀全網播放互動 5500 萬+、入圍北影節／可靈商業短片大賽創作者 @Benny王宇 拆解商業 AI 短片敘事與分鏡全流程，24 位同行者滿場共創。',
+        'zh-CN': '特邀全网播放互动 5500 万+、入围北影节／可灵商业短片大赛创作者 @Benny王宇 拆解商业 AI 短片叙事与分镜全流程，24 位同行者满场共创。',
+        en: 'Guest creator @BennyWangYu (55M+ reach, BJIFF & Kling finalist) broke down commercial AI short-film narrative and storyboarding in a full-house 24-seat hands-on session.',
       },
       detail: {
-        'zh-HK': '聚焦「商業級交付標準」而非隨機抽卡：@Benny王宇 完整復盤腳本情緒曲線、三段分鏡一致性控制與後期剪輯節拍。21:00 後轉入聖誕熱飲自由交流，24 位跨界創作者現場對齊 2027 商業影像與獨立作品協作方向。',
-        'zh-CN': '聚焦「商业级交付标准」而非随机抽卡：@Benny王宇 完整复盘脚本情绪曲线、三段分镜一致性控制与后期剪辑节拍。21:00 后转入圣诞热饮自由交流，24 位跨界创作者现场对齐 2027 商业影像与独立作品协作方向。',
-        en: 'Focused on commercial delivery standards over random prompting: @BennyWangYu walked through narrative arcs, 3-stage shot consistency, and editorial pacing, followed by warm holiday drinks and peer co-creation.',
+        'zh-HK': '聚焦「商業級交付標準」而非隨機抽卡：@Benny王宇 現場拆解腳本情緒曲線、三段分鏡一致性控制與後期剪輯節拍，帶領 24 位同行者實戰跑通商業 AI 短片工作流，會後並圍繞聖誕熱飲展開深度共創交流。',
+        'zh-CN': '聚焦「商业级交付标准」而非随机抽卡：@Benny王宇 现场拆解脚本情绪曲线、三段分镜一致性控制与后期剪辑节拍，带领 24 位同行者实战跑通商业 AI 短片工作流，会后并围绕圣诞热饮展开深度共创交流。',
+        en: 'Focused on commercial delivery standards over random prompting: @BennyWangYu led 24 builders through narrative arcs, 3-stage shot consistency, and editorial pacing in a live workflow workshop, followed by warm holiday drinks and peer co-creation.',
       },
     },
     {
       id: 'vol-04',
       vol: 'VOL.04',
+      fig: 'FIG.04 · 08 SPEAKERS',
       track: 'ai-night-club',
       trackLabel: { 'zh-HK': 'AI Night Club', 'zh-CN': 'AI Night Club', en: 'AI Night Club' },
       date: '2026.12.02',
@@ -526,8 +529,8 @@ export const FIELD_NOTES_DATA = {
         en: '8 Hong Kong practitioners across law, finance, insurance, jewelry ops, ML, and biotech research shared live AI workflows in 10-minute slots, open-sourcing our Life Quant Skill on site.',
       },
       detail: {
-        'zh-HK': '零空談模型參數，八位在港實戰者依次拆解本地 Mac mini 醫藥資訊終端、零代碼景德鎮文化桌遊、停用 5 萬/年舊 ERP 的自建輕量業務工具、多 Agent 分工與開源 14 頁人生財務投研 Skill。完整深度復盤將於「03 手記」專題刊發。',
-        'zh-CN': '零空谈模型参数，八位在港实战者依次拆解本地 Mac mini 医药资讯终端、零代码景德镇文化桌游、停用 5 万/年旧 ERP 的自建轻量业务工具、多 Agent 分工与开源 14 页人生财务投研 Skill。完整深度复盘将于「03 手记」专题刊发。',
+        'zh-HK': '零空談模型參數，八位在港實戰者依次拆解本地 Mac mini 醫藥資訊終端、零代碼景德鎮文化桌遊、停用 5 萬/年舊 ERP 的自建輕量業務工具、多 Agent 分工與開源 14 頁人生財務投研 Skill。完整深度復盤已收錄於「03 手記」。',
+        'zh-CN': '零空谈模型参数，八位在港实战者依次拆解本地 Mac mini 医药资讯终端、零代码景德镇文化桌游、停用 5 万/年旧 ERP 的自建轻量业务工具、多 Agent 分工与开源 14 页人生财务投研 Skill。完整深度复盘已收录于「03 手记」。',
         en: 'Zero abstract hype: eight practitioners shared a local Mac mini biotech terminal, a zero-code physical board game, an in-house replacement for a RMB 50k/yr ERP, multi-agent delegation, and our open-source Life Quant Skill.',
       },
       link: {
@@ -538,6 +541,7 @@ export const FIELD_NOTES_DATA = {
     {
       id: 'vol-03',
       vol: 'VOL.03',
+      fig: 'FIG.03 · 23 PAX',
       track: 'workshop',
       trackLabel: { 'zh-HK': '實戰 Workshop', 'zh-CN': '实战 Workshop', en: 'Workshop' },
       date: '2026.11.18',
@@ -563,6 +567,7 @@ export const FIELD_NOTES_DATA = {
     {
       id: 'vol-02',
       vol: 'VOL.02',
+      fig: 'FIG.02 · 07 SPEAKERS',
       track: 'ai-night-club',
       trackLabel: { 'zh-HK': 'AI Night Club', 'zh-CN': 'AI Night Club', en: 'AI Night Club' },
       date: '2026.11.11',
@@ -575,9 +580,9 @@ export const FIELD_NOTES_DATA = {
         en: 'First Open Mic · 7 Cross-Industry Builders',
       },
       summary: {
-        'zh-HK': '群島首次採用開放麥（Open Mic）形式，7 位來自不同行業的 AI Native 實踐者同場分享真實工作流與自研工具，確立高密度、無套路的香港青年 Builder 交流節奏。',
-        'zh-CN': '群岛首次采用开放麦（Open Mic）形式，7 位来自不同行业的 AI Native 实践者同场分享真实工作流与自研工具，确立高密度、无套路的香港青年 Builder 交流节奏。',
-        en: 'Our first Open Mic session: 7 AI-native practitioners from different industries shared live workflows and homegrown tools, establishing our high-density, no-fluff Hong Kong builder cadence.',
+        'zh-HK': '群島首次採用開放麥（Open Mic）形式，7 位來自不同行業的 AI Native 實踐者同場分享真實工作流與自研工具，確立高密度、無套路的交流節奏。',
+        'zh-CN': '群岛首次采用开放麦（Open Mic）形式，7 位来自不同行业的 AI Native 实践者同场分享真实工作流与自研工具，确立高密度、无套路的交流节奏。',
+        en: 'Our first Open Mic session: 7 AI-native practitioners from different industries shared live workflows and homegrown tools, establishing our high-density Hong Kong builder cadence.',
       },
       detail: {
         'zh-HK': 'Vol.02 標誌著群島正式跑通開放麥節奏：不設冗長寒暄、免強制 PPT，7 位不同領域實踐者輪番展示正在跑的自研小工具與業務流，並同步試驗社群自研的 6 秒動態邀請函工具。',
@@ -592,6 +597,7 @@ export const FIELD_NOTES_DATA = {
     {
       id: 'vol-01',
       vol: 'VOL.01',
+      fig: 'FIG.01 · ISSUE 01',
       track: 'ai-night-club',
       trackLabel: { 'zh-HK': 'AI Night Club', 'zh-CN': 'AI Night Club', en: 'AI Night Club' },
       date: '2026.10.21',

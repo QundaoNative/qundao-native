@@ -294,15 +294,15 @@ function renderManifestoStage(locale) {
 }
 
 /* ============================================================================
-   ISLAND 02 RENDERER · /field-notes (2 Real Tracks + High-Density 3-Col Gallery)
+   ISLAND 02 RENDERER · /field-notes (Asymmetric Museum Exhibition Wall 2+3)
    ============================================================================ */
 function renderFieldNotesStage(locale, activeFilter = 'all') {
   const data = FIELD_NOTES_DATA;
 
   const counts = {
     all: data.editions.length,
-    'ai-night-club': data.editions.filter((e) => e.track === 'ai-night-club').length,
     workshop: data.editions.filter((e) => e.track === 'workshop').length,
+    'ai-night-club': data.editions.filter((e) => e.track === 'ai-night-club').length,
   };
 
   const filtersHtml = data.filters
@@ -311,46 +311,72 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
       return `
         <button
           type="button"
-          class="qd-filter-btn${active ? ' is-active' : ''}"
+          class="qd-j-tab${active ? ' is-active' : ''}"
           data-filter="${escapeHtml(f.id)}"
           aria-pressed="${active ? 'true' : 'false'}"
         >
           <span>${escapeHtml(t(f.label, locale))}</span>
-          <span class="qd-filter-num">(${counts[f.id] ?? 0})</span>
+          <span class="qd-j-tab-num">${counts[f.id] ?? 0}</span>
         </button>
       `;
     })
     .join('');
 
-  const cardsHtml = data.editions
-    .map((ed) => {
-      const hidden = activeFilter !== 'all' && ed.track !== activeFilter;
+  const visibleEditions =
+    activeFilter === 'all'
+      ? data.editions
+      : data.editions.filter((ed) => ed.track === activeFilter);
+
+  const layoutMode =
+    activeFilter === 'all'
+      ? 'exhibit'
+      : visibleEditions.length === 2
+        ? 'pair'
+        : 'trio';
+
+  const cardsHtml = visibleEditions
+    .map((ed, idx) => {
       const isWorkshop = ed.track === 'workshop';
+      const slotCls =
+        layoutMode === 'exhibit'
+          ? idx === 0
+            ? ' is-lead'
+            : idx === 1
+              ? ' is-secondary'
+              : ' is-triptych'
+          : layoutMode === 'pair'
+            ? ' is-pair'
+            : ' is-triptych';
+
       return `
-        <article
-          class="qd-g-card"
-          data-track="${escapeHtml(ed.track)}"
-          ${hidden ? 'hidden' : ''}
-        >
+        <article class="qd-ex-item${slotCls}" data-track="${escapeHtml(ed.track)}">
           <button
             type="button"
-            class="qd-g-trigger"
+            class="qd-ex-trigger"
             data-open-gallery="${escapeHtml(ed.id)}"
             aria-label="${escapeHtml(`${ed.vol} ${t(ed.title, locale)}`)}"
           >
-            <div class="qd-g-media">
-              <img src="${escapeHtml(ed.photo)}" alt="${escapeHtml(`${ed.vol} ${t(ed.title, locale)}`)}" loading="lazy" />
-              <span class="qd-g-badge${isWorkshop ? ' is-workshop' : ''}">
-                ${escapeHtml(ed.vol)} · ${escapeHtml(t(ed.trackLabel, locale))}
-              </span>
+            <div class="qd-ex-media">
+              <img
+                src="${escapeHtml(ed.photo)}"
+                alt="${escapeHtml(`${ed.vol} ${t(ed.title, locale)}`)}"
+                loading="${idx < 2 ? 'eager' : 'lazy'}"
+              />
+              <span class="qd-ex-scrim" aria-hidden="true"></span>
+              <span class="qd-ex-fig">${escapeHtml(ed.fig || ed.vol)}</span>
+              <span class="qd-ex-zoom" aria-hidden="true">↗</span>
             </div>
-            <div class="qd-g-body">
-              <div class="qd-g-meta">
-                <span>${escapeHtml(ed.date)} · ${escapeHtml(t(ed.location, locale))}</span>
-                <span class="qd-g-stat">${escapeHtml(t(ed.attendance, locale))}</span>
+
+            <div class="qd-ex-caption">
+              <div class="qd-ex-meta">
+                <span class="qd-ex-track${isWorkshop ? ' is-workshop' : ''}">
+                  <i class="qd-ex-dot" aria-hidden="true"></i>
+                  <span>${escapeHtml(ed.vol)} · ${escapeHtml(t(ed.trackLabel, locale))}</span>
+                </span>
+                <span class="qd-ex-date">${escapeHtml(ed.date)} · ${escapeHtml(t(ed.attendance, locale))}</span>
               </div>
-              <h2 class="qd-g-title">${escapeHtml(t(ed.title, locale))}</h2>
-              <p class="qd-g-summary">${escapeHtml(t(ed.summary, locale))}</p>
+              <h2 class="qd-ex-title">${escapeHtml(t(ed.title, locale))}</h2>
+              <p class="qd-ex-summary">${escapeHtml(t(ed.summary, locale))}</p>
             </div>
           </button>
         </article>
@@ -359,20 +385,23 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
     .join('');
 
   return `
-    <section class="qd-compact-top">
-      <div class="qd-top-bar-row">
-        <div class="qd-top-title-group">
-          <h1 class="qd-h1-compact">${escapeHtml(t(data.title, locale))}</h1>
-          <span class="qd-mono-dim">${escapeHtml(t(data.subtitle, locale))}</span>
+    <section class="qd-j-header qd-ex-header">
+      <div class="qd-j-header-row">
+        <div class="qd-j-header-copy">
+          <span class="qd-eyebrow">${escapeHtml(data.eyebrow)}</span>
+          <div class="qd-ex-title-line">
+            <h1 class="qd-j-h1">${escapeHtml(t(data.title, locale))}</h1>
+            <span class="qd-mono-dim">${escapeHtml(t(data.subtitle, locale))}</span>
+          </div>
         </div>
-        <div class="qd-filter-bar" role="group" aria-label="Filter events">
+        <div class="qd-j-tabs" role="group" aria-label="Filter events">
           ${filtersHtml}
         </div>
       </div>
     </section>
 
-    <section class="qd-band qd-band-last qd-gallery-wrap" aria-label="Event Gallery">
-      <div class="qd-g-grid" data-gallery-grid>
+    <section class="qd-band qd-band-last qd-ex-wrap" aria-label="Curated Field Photography">
+      <div class="qd-ex-grid" data-gallery-grid data-layout="${escapeHtml(layoutMode)}">
         ${cardsHtml}
       </div>
     </section>
@@ -1085,16 +1114,20 @@ export function renderSubpageMarkup(stageKey, locale = 'zh-HK', options = {}) {
           </div>
           <div class="qd-lightbox-body">
             <div class="qd-lightbox-media">
+              <button type="button" class="qd-lb-stage-arrow is-prev" data-lightbox-prev aria-label="${escapeHtml(copy.prev)}">←</button>
               <img alt="" data-lightbox-img />
+              <button type="button" class="qd-lb-stage-arrow is-next" data-lightbox-next aria-label="${escapeHtml(copy.next)}">→</button>
             </div>
             <div class="qd-lightbox-info">
               <div class="qd-lightbox-top">
+                <span class="qd-lb-fig" data-lightbox-fig></span>
                 <span class="qd-g-badge" data-lightbox-badge></span>
-                <span class="qd-mono-light-dim" data-lightbox-attendance></span>
               </div>
               <h3 class="qd-lightbox-title" data-lightbox-title></h3>
+              <div class="qd-mono-light-dim" data-lightbox-attendance></div>
               <p class="qd-lightbox-desc" data-lightbox-desc></p>
               <a class="qd-lb-link" data-lightbox-link target="_blank" rel="noopener noreferrer" hidden></a>
+              <div class="qd-lightbox-keys">← / → · ESC</div>
             </div>
           </div>
         </div>
@@ -1261,6 +1294,7 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     const ed = pool[idx];
     const metaEl = lb.querySelector('[data-lightbox-meta]');
     const imgEl = lb.querySelector('[data-lightbox-img]');
+    const figEl = lb.querySelector('[data-lightbox-fig]');
     const badgeEl = lb.querySelector('[data-lightbox-badge]');
     const attEl = lb.querySelector('[data-lightbox-attendance]');
     const titleEl = lb.querySelector('[data-lightbox-title]');
@@ -1268,18 +1302,21 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     const linkEl = lb.querySelector('[data-lightbox-link]');
 
     if (metaEl) {
-      metaEl.textContent = `${ed.date} · ${t(ed.location, activeLocale)} · (${idx + 1}/${pool.length})`;
+      metaEl.textContent = `${ed.date} · ${t(ed.location, activeLocale)} · ${String(idx + 1).padStart(2, '0')} / ${String(pool.length).padStart(2, '0')}`;
     }
     if (imgEl) {
       imgEl.src = ed.photo;
       imgEl.alt = `${ed.vol} ${t(ed.title, activeLocale)}`;
+    }
+    if (figEl) {
+      figEl.textContent = ed.fig || ed.vol;
     }
     if (badgeEl) {
       badgeEl.textContent = `${ed.vol} · ${t(ed.trackLabel, activeLocale)}`;
       badgeEl.classList.toggle('is-workshop', ed.track === 'workshop');
     }
     if (attEl) {
-      attEl.textContent = t(ed.attendance, activeLocale);
+      attEl.textContent = `${ed.date} · ${t(ed.location, activeLocale)} · ${t(ed.attendance, activeLocale)}`;
     }
     if (titleEl) {
       titleEl.textContent = t(ed.title, activeLocale);
@@ -1384,19 +1421,14 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       return;
     }
 
-    // 4. Field Notes gallery track filter
+    // 4. Field Notes exhibition track filter (dynamically switches 2+3 / 6:6 / 4:4:4 layout)
     const filterBtn = target.closest('[data-filter]');
     if (filterBtn) {
-      activeFilter = filterBtn.getAttribute('data-filter') || 'all';
-      containerEl.querySelectorAll('[data-filter]').forEach((btn) => {
-        const active = btn.getAttribute('data-filter') === activeFilter;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      containerEl.querySelectorAll('[data-gallery-grid] [data-track]').forEach((card) => {
-        const track = card.getAttribute('data-track');
-        card.hidden = activeFilter !== 'all' && track !== activeFilter;
-      });
+      const nextFilter = filterBtn.getAttribute('data-filter') || 'all';
+      if (nextFilter !== activeFilter) {
+        activeFilter = nextFilter;
+        render();
+      }
       return;
     }
 
