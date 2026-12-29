@@ -117,7 +117,6 @@ export function createOverworld(onSelectIsland) {
   const pinLayer = document.getElementById('island-pins');
   const dock = root.querySelector('.archipelago-dock');
   const bubble = document.getElementById('sail-bubble');
-  const log = document.getElementById('exploration-log');
   const home = document.getElementById('brand-home');
   const brandStrong = home.querySelector('strong');
   const brandSub = home.querySelector('span');
@@ -190,17 +189,13 @@ export function createOverworld(onSelectIsland) {
   }
 
   function updateLog() {
-    const copy = OVERWORLD_COPY[currentLocale];
-    log.textContent = copy.logText(visited.size);
     for (const link of root.querySelectorAll('a[data-island]')) {
       const id = link.dataset.island;
       const meta = ISLAND_META[id];
       const label = meta.labels[currentLocale] ?? meta.labels['zh-HK'];
       const sub = meta.subs[currentLocale] ?? meta.subs['zh-HK'];
-      const seen = visited.has(id);
-      link.classList.toggle('visited', seen);
       link.title = `${label} · ${sub}`;
-      link.setAttribute('aria-label', `${meta.no} ${label} · ${sub}${seen ? copy.visitedSuffix : ''}`);
+      link.setAttribute('aria-label', `${meta.no} ${label} · ${sub}`);
     }
   }
 
@@ -274,17 +269,8 @@ export function createOverworld(onSelectIsland) {
     return currentLocale;
   }
 
-  function recordVisit(id) {
-    if (!ISLAND_ORDER.includes(id)) return;
-    if (visited.has(id)) return;
-    for (const key of readVisits()) visited.add(key);
-    visited.add(id);
-    updateLog();
-    try {
-      localStorage.setItem(VISITS_KEY, JSON.stringify([...visited]));
-    } catch {
-      // The in-memory log still works for this session.
-    }
+  function recordVisit() {
+    // Exploration log badge intentionally removed per v4 minimal HUD.
   }
 
   function onPinsUpdate(points) {
