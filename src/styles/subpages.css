@@ -526,122 +526,14 @@ body.qd-standalone {
   border-radius: var(--radius);
 }
 
-body.qd-standalone[data-stage="manifesto"],
-#subpage-root[data-stage="manifesto"] {
-  background: #08090a;
-  color: #f7f8f8;
-}
-
 /* ============================================================================
-   ISLAND 01 · /manifesto (Linear /readme Dark Open-Letter Canvas · PR-006 v6)
-   Scoped strictly to [data-stage="manifesto"]; other 3 islands stay light.
+   ISLAND 01 · /manifesto (Unified Light Canvas × Open-Letter Editorial · v6.1)
+   100% consistent with /field-notes, /journal, /connect light gallery system
    ============================================================================ */
-.qd-subpage[data-stage="manifesto"] {
-  background: #08090a;
-  color: #f7f8f8;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-topbar {
-  background: rgba(8, 9, 10, 0.84);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-back-btn {
-  background: rgba(255, 255, 255, 0.03);
-  color: #d0d6e0;
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-back-btn:hover {
-  background: #f7f8f8;
-  color: #08090a;
-  border-color: #f7f8f8;
-  box-shadow: 2px 2px 0 var(--signal);
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-nav-link {
-  color: #8a8f98;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-nav-no {
-  color: #5c616a;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-nav-link:hover,
-.qd-subpage[data-stage="manifesto"] .qd-nav-link.is-active {
-  color: #f7f8f8;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-nav-link.is-active .qd-nav-no {
-  color: var(--signal);
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-locale-switch {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-locale-btn {
-  color: #8a8f98;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-locale-btn:hover {
-  color: #f7f8f8;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-locale-btn.is-active {
-  background: #f7f8f8;
-  color: #08090a;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-locale-sep {
-  color: rgba(255, 255, 255, 0.16);
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-mobile-nav {
-  background: #0c0d0f;
-  border-top-color: rgba(255, 255, 255, 0.08);
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-stage-pager {
-  background: #08090a;
-  border-top-color: rgba(255, 255, 255, 0.08);
-  border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-pager-link .qd-mono-dim {
-  color: #6e737b;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-pager-link strong {
-  color: #e6e8ec;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-pager-link:hover strong {
-  color: #f7f8f8;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-pager-map {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #d0d6e0;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-pager-map:hover {
-  background: #f7f8f8;
-  color: #08090a;
-  border-color: #f7f8f8;
-}
-
-.qd-subpage[data-stage="manifesto"] .qd-footer {
-  background: #08090a;
-}
-
-/* Linear /readme Asymmetric 2-Column Open Letter Layout */
 .qd-lm-canvas {
   width: min(100%, 1180px);
   margin-inline: auto;
-  padding: clamp(56px, 8vh, 96px) var(--pad-x) clamp(88px, 11vh, 136px);
+  padding: clamp(52px, 7.5vh, 92px) var(--pad-x) clamp(84px, 10vh, 128px);
 }
 
 .qd-lm-grid {
@@ -671,39 +563,39 @@ body.qd-standalone[data-stage="manifesto"],
 
 .qd-lm-aura {
   position: absolute;
-  inset: -28px;
+  inset: -24px;
   border-radius: 50%;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(232, 93, 63, 0.17) 0%,
-    rgba(223, 180, 89, 0.095) 36%,
-    rgba(8, 9, 10, 0) 68%
+    rgba(223, 180, 89, 0.14) 0%,
+    rgba(232, 93, 63, 0.06) 38%,
+    rgba(255, 255, 255, 0) 68%
   );
   filter: blur(10px);
   pointer-events: none;
-  animation: qd-lm-breathe 5.6s ease-in-out infinite;
+  animation: qd-lm-breathe 5.8s ease-in-out infinite;
 }
 
 .qd-lm-chart-grid {
   position: absolute;
   inset: -12px;
   background-image:
-    linear-gradient(to right, rgba(223, 180, 89, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(223, 180, 89, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(13, 13, 13, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 13, 13, 0.045) 1px, transparent 1px);
   background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.72) 0%, transparent 68%);
-  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.72) 0%, transparent 68%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.65) 0%, transparent 66%);
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.65) 0%, transparent 66%);
   pointer-events: none;
 }
 
 @keyframes qd-lm-breathe {
   0%, 100% {
-    opacity: 0.85;
+    opacity: 0.84;
     transform: scale(0.985);
   }
   50% {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.035);
   }
 }
 
@@ -714,7 +606,7 @@ body.qd-standalone[data-stage="manifesto"],
   height: 236px;
   display: block;
   border-radius: 50%;
-  filter: drop-shadow(0 18px 44px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 28px rgba(232, 93, 63, 0.14));
+  filter: drop-shadow(0 18px 38px rgba(13, 24, 34, 0.15)) drop-shadow(0 4px 12px rgba(13, 24, 34, 0.08));
 }
 
 .qd-lm-coord {
@@ -723,7 +615,7 @@ body.qd-standalone[data-stage="manifesto"],
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(223, 180, 89, 0.56);
+  color: var(--ink-3);
 }
 
 /* Right Single-Column Open Letter (Linear-proportioned narrow column, zero CJK widow) */
@@ -737,7 +629,7 @@ body.qd-standalone[data-stage="manifesto"],
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-bottom: 44px;
+  margin-bottom: 42px;
 }
 
 .qd-lm-title {
@@ -747,7 +639,7 @@ body.qd-standalone[data-stage="manifesto"],
   font-weight: 400;
   line-height: 1.07;
   letter-spacing: -0.02em;
-  color: #f7f8f8;
+  color: var(--ink);
 }
 
 .qd-lm-motto-line {
@@ -758,9 +650,9 @@ body.qd-standalone[data-stage="manifesto"],
   margin: 0;
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.1em;
-  color: rgba(223, 180, 89, 0.72);
+  color: var(--signal);
 }
 
 .qd-lm-section {
@@ -776,7 +668,7 @@ body.qd-standalone[data-stage="manifesto"],
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.01em;
-  color: #f7f8f8;
+  color: var(--ink);
 }
 
 .qd-lm-p {
@@ -784,7 +676,7 @@ body.qd-standalone[data-stage="manifesto"],
   font-size: 17.5px;
   line-height: 1.85;
   font-weight: 400;
-  color: #9ba1a6;
+  color: #52524e;
   letter-spacing: 0.005em;
 }
 
@@ -793,19 +685,27 @@ body.qd-standalone[data-stage="manifesto"],
 }
 
 .qd-lm-hi {
-  color: #f7f8f8;
-  font-weight: 500;
+  color: #0d0d0d;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 93, 63, 0.34);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 1.5px;
+}
+
+.qd-lm-p.is-closing .qd-lm-hi {
+  text-decoration: none;
 }
 
 .qd-lm-rule {
   border: 0;
   height: 1px;
   width: 100%;
-  background: rgba(255, 255, 255, 0.08);
-  margin: 56px 0;
+  background: rgba(13, 13, 13, 0.1);
+  margin: 54px 0;
 }
 
-/* Minimalist Linear Colophon / Signatures (Zero Boxes, Zero Cards) */
+/* Minimalist Fine-Press Colophon / Signatures (Zero Boxes, Zero Cards) */
 .qd-lm-colophon {
   display: flex;
   flex-direction: column;
@@ -818,7 +718,7 @@ body.qd-standalone[data-stage="manifesto"],
   font-size: 12px;
   line-height: 1.6;
   letter-spacing: 0.03em;
-  color: #6e737b;
+  color: var(--ink-3);
 }
 
 .qd-lm-sigs {
@@ -843,8 +743,8 @@ body.qd-standalone[data-stage="manifesto"],
   overflow: hidden;
   flex-shrink: 0;
   margin-top: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #141618;
+  border: 1px solid rgba(13, 13, 13, 0.12);
+  background: var(--bg-surface);
 }
 
 .qd-lm-avatar-img {
@@ -877,25 +777,25 @@ body.qd-standalone[data-stage="manifesto"],
   font-family: var(--font-display);
   font-size: 14.5px;
   font-weight: 600;
-  color: #f7f8f8;
+  color: var(--ink);
 }
 
-.qd-subpage[data-stage="manifesto"] .qd-lm-sig-link {
+.qd-lm-sig-link {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #6e737b;
+  color: var(--ink-3);
   transition: color 140ms ease;
 }
 
-.qd-subpage[data-stage="manifesto"] .qd-lm-sig-link:hover {
-  color: #dfb459;
+.qd-lm-sig-link:hover {
+  color: var(--signal);
 }
 
 .qd-lm-sig-bio {
   margin: 0;
   font-size: 14px;
   line-height: 1.66;
-  color: #8a9096;
+  color: #52524e;
 }
 
 @media (prefers-reduced-motion: reduce) {
