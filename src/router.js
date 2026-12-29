@@ -1,9 +1,36 @@
 import { ISLAND_META, ISLAND_ORDER } from './archipelagoScene.js';
 import { showSignpost, transition } from './transition.js';
 
+const REF_STORAGE_KEY = 'qundao-ref';
+const REF_PATTERN = /^[A-Za-z0-9_-]{1,40}$/;
+
 function stageAtLocation() {
   const path = location.pathname.replace(/\/+$/, '');
   return ISLAND_ORDER.find((id) => path === `/${id}`) ?? null;
+}
+
+function sanitizeRef(value) {
+  const candidate = String(value ?? '').trim();
+  return REF_PATTERN.test(candidate) ? candidate : '';
+}
+
+function captureAndGetRef(mod) {
+  try {
+    const fromUrl = sanitizeRef(new URLSearchParams(location.search).get('ref'));
+    if (fromUrl) {
+      sessionStorage.setItem(REF_STORAGE_KEY, fromUrl);
+      return fromUrl;
+    }
+    const fromMod = sanitizeRef(mod?.getReferralCode?.());
+    if (fromMod) {
+      sessionStorage.setItem(REF_STORAGE_KEY, fromMod);
+      return fromMod;
+    }
+    return sanitizeRef(sessionStorage.getItem(REF_STORAGE_KEY));
+  } catch {
+    return sanitizeRef(new URLSearchParams(location.search).get('ref'))
+      || sanitizeRef(mod?.getReferralCode?.());
+  }
 }
 
 async function loadSubpages() {
@@ -29,34 +56,42 @@ function isLightboxOpen() {
 
 export function startRouter(world) {
   const root = document.getElementById('subpage-root');
-  const mapTitle = document.title;
-  const mapLang = document.documentElement.lang;
   let current = null;
   let mounted;
   let returnFocus;
   let busy = false;
   let pending;
+
+  // Capture any valid initial ?ref= right away so subsequent pushStates always retain it.
+  captureAndGetRef(null);
+
   // Warm both chunks outside the timed sequence, including on a cold first click.
   let ready = loadSubpages().catch(() => null);
 
   function mount(id, mod) {
-    const locale = mod.getLocale();
+    const locale = world.getLocale();
+    mod.setLocale?.(locale);
     root.hidden = false;
     root.dataset.stage = id;
     root.scrollTop = 0;
+
     function updateTitle(loc) {
-      const meta = mod.getStageMeta(id, loc);
-      document.documentElement.lang = loc === 'en' ? 'en' : 'zh-CN';
-      document.title = meta.seoTitle || `${meta.name} · 群岛 Native`;
+      const meta = mod.getStageMeta?.(id, loc);
+      const fallbackLabel = ISLAND_META[id]?.labels?.[loc] ?? ISLAND_META[id]?.en ?? id;
+      const brand = loc === 'en' ? 'Qundao Native' : (loc === 'zh-CN' ? '群岛 Native' : '群島 Native');
+      document.documentElement.lang = loc;
+      document.title = meta?.seoTitle || `${meta?.name || fallbackLabel} · ${brand}`;
     }
+
     updateTitle(locale);
     mounted = mod.mountSubpage(root, id, {
       locale,
       onBackToMap: (event) => navigate(null, event),
       onNavigateStage: (next, origin) => navigate(next, origin),
       onLocaleChange: (loc) => {
-        mod.setLocale(loc);
-        updateTitle(loc);
+        const synced = world.setLocale(loc, { updateDoc: false });
+        mod.setLocale?.(synced);
+        updateTitle(synced);
       },
     });
     world.recordVisit(id);
@@ -75,21 +110,8 @@ export function startRouter(world) {
       root.replaceChildren();
     }
     if (!pop) {
-      // Capture and preserve an invitation ref across all pushState transitions (including return to /).
-      let refCode = mod?.getReferralCode?.() || '';
-      if (!refCode) {
-        try {
-          const fromUrl = (new URLSearchParams(location.search).get('ref') || '').trim();
-          const candidate = fromUrl || (sessionStorage.getItem('qundao-ref') || '').trim();
-          if (/^[A-Za-z0-9_-]{1,40}$/.test(candidate)) {
-            refCode = candidate;
-            if (fromUrl) sessionStorage.setItem('qundao-ref', candidate);
-          }
-        } catch {
-          // ignore storage errors
-        }
-      }
-      const basePath = id ? (mod.STAGE_ROUTES?.[id] ?? `/${id}`) : '/';
+      const refCode = captureAndGetRef(mod);
+      const basePath = id ? (mod?.STAGE_ROUTES?.[id] ?? `/${id}`) : '/';
       const nextUrl = refCode ? `${basePath}?ref=${encodeURIComponent(refCode)}` : basePath;
       history.pushState({ stage: id }, '', nextUrl);
     }
@@ -101,9 +123,8 @@ export function startRouter(world) {
 
     delete root.dataset.stage;
     root.hidden = true;
-    document.title = mapTitle;
-    document.documentElement.lang = mapLang;
     world.root.hidden = false;
+    world.applyDocumentMeta();
     world.scene?.resume();
     const target = world.root.contains(returnFocus) && !returnFocus.hidden ? returnFocus : world.home;
     target.focus({ preventScroll: true });
@@ -126,9 +147,12 @@ export function startRouter(world) {
       if (id && !mod) {
         // A missing/expired chunk can still be served by the static entry.
         ready = loadSubpages().catch(() => null);
-        if (!pop) location.assign(`/${id}`);
-        else {
-          history.replaceState(null, '', '/');
+        if (!pop) {
+          const refCode = captureAndGetRef(null);
+          location.assign(refCode ? `/${id}?ref=${encodeURIComponent(refCode)}` : `/${id}`);
+        } else {
+          const refCode = captureAndGetRef(null);
+          history.replaceState(null, '', refCode ? `/?ref=${encodeURIComponent(refCode)}` : '/');
           if (current) swap(null, null, true);
         }
         return;
@@ -152,7 +176,7 @@ export function startRouter(world) {
           return from;
         },
       });
-      if (id && !pending) showSignpost(ISLAND_META[id]);
+      if (id && !pending) showSignpost(ISLAND_META[id], world.getLocale());
     } finally {
       busy = false;
       if (pending) {

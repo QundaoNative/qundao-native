@@ -51,28 +51,185 @@ const MOODS = {
 // Order defines both the numbered dock and the 1–5 shortcuts.
 export const ISLAND_META = {
   manifesto: {
-    id: 'manifesto', no: '01', label: '主岛', sub: '品牌宣言', en: 'Manifesto',
-    pos: [-0.4, 0, -0.3], pinHeight: 4.1,
+    id: 'manifesto',
+    no: '01',
+    en: 'Manifesto',
+    labels: {
+      'zh-HK': '主島 · 品牌宣言',
+      'zh-CN': '主岛 · 品牌宣言',
+      en: 'Manifesto',
+    },
+    shortLabels: {
+      'zh-HK': '主島宣言',
+      'zh-CN': '主岛宣言',
+      en: 'Manifesto',
+    },
+    subs: {
+      'zh-HK': '品牌宣言與核心座標',
+      'zh-CN': '品牌宣言与核心坐标',
+      en: 'Brand Manifesto & Coordinates',
+    },
+    pos: [-0.4, 0, -0.3],
+    pinHeight: 4.1,
   },
   'field-notes': {
-    id: 'field-notes', no: '02', label: '手记岛', sub: '活动档案', en: 'Field Notes',
-    pos: [-5.6, -0.04, 5.6], pinHeight: 2.3,
+    id: 'field-notes',
+    no: '02',
+    en: 'Field Notes',
+    labels: {
+      'zh-HK': '活動與場域',
+      'zh-CN': '活动与场域',
+      en: 'Field Notes',
+    },
+    shortLabels: {
+      'zh-HK': '活動與場域',
+      'zh-CN': '活动与场域',
+      en: 'Field Notes',
+    },
+    subs: {
+      'zh-HK': '現場形式與真實活動檔案',
+      'zh-CN': '现场形式与真实活动档案',
+      en: 'Formats & Event Archive',
+    },
+    pos: [-5.6, -0.04, 5.6],
+    pinHeight: 2.3,
   },
-  programs: {
-    id: 'programs', no: '03', label: '工坊岛', sub: '双轨玩法', en: 'Programs',
-    pos: [9.2, 0.12, -4.8], pinHeight: 4.2,
+  journal: {
+    id: 'journal',
+    no: '03',
+    en: 'Journal',
+    labels: {
+      'zh-HK': '深度手記',
+      'zh-CN': '深度手记',
+      en: 'Journal',
+    },
+    shortLabels: {
+      'zh-HK': '深度手記',
+      'zh-CN': '深度手记',
+      en: 'Journal',
+    },
+    subs: {
+      'zh-HK': '雜誌級圖文專題頻道',
+      'zh-CN': '杂志级图文专题频道',
+      en: 'Editorial Stories & Essays',
+    },
+    pos: [9.2, 0.12, -4.8],
+    pinHeight: 4.2,
   },
-  'open-source': {
-    id: 'open-source', no: '04', label: '开源岛', sub: '作品矩阵', en: 'Open Source',
-    pos: [-9.2, 0.18, -4.4], pinHeight: 4.5,
+  ecosystem: {
+    id: 'ecosystem',
+    no: '04',
+    en: 'Ecosystem',
+    labels: {
+      'zh-HK': '共振生態',
+      'zh-CN': '共振生态',
+      en: 'Ecosystem',
+    },
+    shortLabels: {
+      'zh-HK': '共振生態',
+      'zh-CN': '共振生态',
+      en: 'Ecosystem',
+    },
+    subs: {
+      'zh-HK': '共建網絡與 AI 共振實驗',
+      'zh-CN': '共建网络与 AI 共振实验',
+      en: 'Partner Network & AI Resonance',
+    },
+    pos: [-9.2, 0.18, -4.4],
+    pinHeight: 4.5,
   },
-  join: {
-    id: 'join', no: '05', label: '灯塔岛', sub: '加入与合作', en: 'Join',
-    pos: [7.6, -0.05, 5.4], pinHeight: 2.5,
+  connect: {
+    id: 'connect',
+    no: '05',
+    en: 'Connect',
+    labels: {
+      'zh-HK': '連結與合作',
+      'zh-CN': '连接与合作',
+      en: 'Connect',
+    },
+    shortLabels: {
+      'zh-HK': '連結與合作',
+      'zh-CN': '连接与合作',
+      en: 'Connect',
+    },
+    subs: {
+      'zh-HK': '官方入口、活動報名與共建',
+      'zh-CN': '官方入口、活动报名与共建',
+      en: 'Channels & Collaboration',
+    },
+    pos: [7.6, -0.05, 5.4],
+    pinHeight: 2.5,
   },
 };
 
 export const ISLAND_ORDER = Object.keys(ISLAND_META);
+
+export const ISLET_BUBBLES = {
+  'iso-hill-n': {
+    pos: [0.2, 1.8, -9.2],
+    copy: {
+      'zh-HK': '「從山頂看銅鑼灣日落，今晚剛好週三」',
+      'zh-CN': '「从山顶看铜锣湾日落，今晚刚好周三」',
+      en: '"Watching the Causeway Bay sunset from the peak — right on a Wednesday evening."',
+    },
+  },
+  'iso-camp-w': {
+    pos: [-14.2, 1.8, 1.6],
+    copy: {
+      'zh-HK': '「躲到離島搭個帳篷，順便跑個 AI Agent」',
+      'zh-CN': '「躲到离岛搭个帐篷，顺便跑个 AI Agent」',
+      en: '"Pitching a tent on an outlying islet while running an AI agent."',
+    },
+  },
+  'iso-sand-s': {
+    pos: [1.1, 1.6, 9.4],
+    copy: {
+      'zh-HK': '「留白與發呆，也是 AI Native 工作流的重要一環」',
+      'zh-CN': '「留白与发呆，也是 AI Native 工作流的重要一环」',
+      en: '"Pausing by the tide is part of an AI-native workflow too."',
+    },
+  },
+  'iso-stilt-e': {
+    pos: [14.5, 1.8, 0.8],
+    copy: {
+      'zh-HK': '「大澳風高腳屋：海風很舒服，Wi-Fi 也很穩」',
+      'zh-CN': '「大澳风高脚屋：海风很舒服，Wi-Fi 也很稳」',
+      en: '"Tai O stilt hut: steady breeze, steady Wi-Fi."',
+    },
+  },
+  'iso-beacon-nw': {
+    pos: [-15.4, 1.8, -8.8],
+    copy: {
+      'zh-HK': '「滴滴——前方有同頻的人正在靠近」',
+      'zh-CN': '「滴滴——前方有同频的人正在靠近」',
+      en: '"Ping — kindred builders are approaching ahead."',
+    },
+  },
+  'iso-twin-a': {
+    pos: [15.6, 1.7, -9.4],
+    copy: {
+      'zh-HK': '「兩座小礁搭起一座木橋，像剛認識的同行者」',
+      'zh-CN': '「两座小礁搭起一座木桥，像刚认识的同行者」',
+      en: '"Two tiny reefs linked by a timber bridge — like builders meeting for the first time."',
+    },
+  },
+  'iso-flower-sw': {
+    pos: [-12.4, 1.7, 8.8],
+    copy: {
+      'zh-HK': '「風裡都是野花香，不聊 KPI 只聊好玩的作品」',
+      'zh-CN': '「风里都是野花香，不聊 KPI 只聊好玩的作品」',
+      en: '"Wildflowers in the sea breeze — no KPI talk, only real builds."',
+    },
+  },
+  'iso-rock-se': {
+    pos: [13.8, 1.7, 9.6],
+    copy: {
+      'zh-HK': '「聽說按 Space 鳴笛，附近的小島會跟著跳舞！」',
+      'zh-CN': '「听说按 Space 鸣笛，附近的小岛会跟着跳舞！」',
+      en: '"Press Space to sound the horn — nearby islets bounce along!"',
+    },
+  },
+};
 
 function lerp(a, b, t) {
   return a + (b - a) * t;
@@ -394,9 +551,9 @@ export function initArchipelagoScene(canvas, options = {}) {
   ]);
 
   // ========================================================
-  // 04. OPEN SOURCE ISLAND (Medium-Tall Outlying Lighthouse Island — NW)
+  // 04. ECOSYSTEM ISLAND (Medium-Tall Outlying Lighthouse Island — NW)
   // ========================================================
-  const sourceIsland = createIslandBase('open-source', ...ISLAND_META['open-source'].pos, 2.05, 1.85, 1);
+  const ecosystemIsland = createIslandBase('ecosystem', ...ISLAND_META.ecosystem.pos, 2.05, 1.85, 1);
   const lighthouse = new THREE.Group();
   lighthouse.position.set(-0.3, 0.58, -0.35);
   [
@@ -433,23 +590,23 @@ export function initArchipelagoScene(canvas, options = {}) {
   beamCone.position.x = 2.8;
   beamPivot.add(beamCone);
   lighthouse.add(beamPivot);
-  sourceIsland.add(lighthouse);
+  ecosystemIsland.add(lighthouse);
 
-  addVoxelBlock(sourceIsland, 0.95, 0.62, 0.72, 1.35, 0.14, 1.05, matWoodLight);
-  addVoxelBlock(sourceIsland, 0.95, 1.0, 0.72, 0.06, 0.62, 0.06, matRock);
+  addVoxelBlock(ecosystemIsland, 0.95, 0.62, 0.72, 1.35, 0.14, 1.05, matWoodLight);
+  addVoxelBlock(ecosystemIsland, 0.95, 1.0, 0.72, 0.06, 0.62, 0.06, matRock);
   const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), matHolo);
   micHead.position.set(0.95, 1.36, 0.72);
-  sourceIsland.add(micHead);
+  ecosystemIsland.add(micHead);
   // Small boat dock on SE corner
-  addVoxelBlock(sourceIsland, 2.25, 0.12, 0.95, 1.25, 0.12, 0.65, matWoodLight);
-  addIslandTree(sourceIsland, -1.4, 0.58, 0.88, 0.94, '#5ec96e');
-  addIslandTree(sourceIsland, 1.2, 0.58, -1.05, 0.76, '#84de77');
-  addFlowers(sourceIsland, [[-1.05, 0.58, 1.25], [0.2, 0.58, 1.38]]);
+  addVoxelBlock(ecosystemIsland, 2.25, 0.12, 0.95, 1.25, 0.12, 0.65, matWoodLight);
+  addIslandTree(ecosystemIsland, -1.4, 0.58, 0.88, 0.94, '#5ec96e');
+  addIslandTree(ecosystemIsland, 1.2, 0.58, -1.05, 0.76, '#84de77');
+  addFlowers(ecosystemIsland, [[-1.05, 0.58, 1.25], [0.2, 0.58, 1.38]]);
 
   // ========================================================
-  // 3. PROGRAMS ISLAND (Second-Largest Outlying Windmill Island — NE)
+  // 03. JOURNAL ISLAND (Second-Largest Outlying Windmill Island — NE)
   // ========================================================
-  const workIsland = createIslandBase('programs', ...ISLAND_META.programs.pos, 2.65, 2.35, 1);
+  const journalIsland = createIslandBase('journal', ...ISLAND_META.journal.pos, 2.65, 2.35, 1);
   const mill = new THREE.Group();
   mill.position.set(0.4, 0.58, -0.45);
   addVoxelBlock(mill, 0, 0.95, 0, 1.35, 1.9, 1.35, matCream);
@@ -471,16 +628,16 @@ export function initArchipelagoScene(canvas, options = {}) {
     windmillBlades.add(arm);
   }
   mill.add(windmillBlades);
-  workIsland.add(mill);
+  journalIsland.add(mill);
 
-  addVoxelBlock(workIsland, -0.95, 0.82, 0.65, 0.95, 0.48, 0.7, matWoodLight);
+  addVoxelBlock(journalIsland, -0.95, 0.82, 0.65, 0.95, 0.48, 0.7, matWoodLight);
   const holoCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.34, 0), matHolo);
   holoCrystal.position.set(-0.95, 1.65, 0.65);
   holoCrystal.castShadow = true;
-  workIsland.add(holoCrystal);
-  addIslandTree(workIsland, -1.5, 0.58, -0.9, 0.88, '#52be65');
-  addIslandTree(workIsland, 1.6, 0.58, 1.0, 0.84, '#7ad671');
-  addFlowers(workIsland, [[-0.2, 0.58, 1.32], [0.55, 0.58, 1.38]]);
+  journalIsland.add(holoCrystal);
+  addIslandTree(journalIsland, -1.5, 0.58, -0.9, 0.88, '#52be65');
+  addIslandTree(journalIsland, 1.6, 0.58, 1.0, 0.84, '#7ad671');
+  addFlowers(journalIsland, [[-0.2, 0.58, 1.32], [0.55, 0.58, 1.38]]);
 
   // ========================================================
   // 02. FIELD NOTES ISLAND (Cozy Medium-Small Harbor Island — SW, linked by 1 bridge to Main Island)
@@ -517,9 +674,9 @@ export function initArchipelagoScene(canvas, options = {}) {
   addFlowers(harborIsland, [[-0.5, 0.58, -1.15], [0.85, 0.58, -0.88]]);
 
   // ========================================================
-  // 5. JOIN ISLAND (Compact Petite Postbox Islet — SE, NO bridge!)
+  // 05. CONNECT ISLAND (Compact Petite Postbox Islet — SE, NO bridge!)
   // ========================================================
-  const joinIsland = createIslandBase('join', ...ISLAND_META.join.pos, 1.28, 1.2, 1);
+  const connectIsland = createIslandBase('connect', ...ISLAND_META.connect.pos, 1.28, 1.2, 1);
   const postbox = new THREE.Group();
   postbox.position.set(-0.2, 0.58, 0.15);
   addVoxelBlock(postbox, 0, 0.35, 0, 0.18, 0.7, 0.18, matWood);
@@ -531,7 +688,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   postbox.add(pbTop);
   addVoxelBlock(postbox, 0.37, 0.98, 0.12, 0.06, 0.32, 0.06, matYellow);
   addVoxelBlock(postbox, 0.37, 1.12, 0.22, 0.06, 0.12, 0.2, matYellow);
-  joinIsland.add(postbox);
+  connectIsland.add(postbox);
 
   const signpost = new THREE.Group();
   signpost.position.set(0.68, 0.58, -0.2);
@@ -540,14 +697,14 @@ export function initArchipelagoScene(canvas, options = {}) {
   const lanternBulb = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), matWindow);
   lanternBulb.position.set(-0.44, 1.12, 0);
   signpost.add(lanternBulb);
-  joinIsland.add(signpost);
+  connectIsland.add(signpost);
 
   const envelopeMesh = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.08), matCream);
   envelopeMesh.position.set(-0.2, 2.02, 0.15);
   envelopeMesh.castShadow = true;
-  joinIsland.add(envelopeMesh);
-  addIslandTree(joinIsland, -0.9, 0.58, -0.62, 0.8, '#7ad671');
-  addFlowers(joinIsland, [[0.55, 0.58, 0.75], [0.05, 0.58, 0.85]]);
+  connectIsland.add(envelopeMesh);
+  addIslandTree(connectIsland, -0.9, 0.58, -0.62, 0.8, '#7ad671');
+  addFlowers(connectIsland, [[0.55, 0.58, 0.75], [0.05, 0.58, 0.85]]);
 
   // ========================================================
   // RICH HONG KONG ARCHIPELAGO: 20+ OUTLYING ISLETS & SEA STACKS
@@ -857,17 +1014,10 @@ export function initArchipelagoScene(canvas, options = {}) {
   // ========================================================
   const ISLAND_BUBBLES = {
     ...Object.fromEntries(ISLAND_ORDER.map((id) => {
-      const { label, sub, pos } = ISLAND_META[id];
-      return [id, { text: `${label} · ${sub}`, pos, isMain: true }];
+      const { pos } = ISLAND_META[id];
+      return [id, { pos, isMain: true }];
     })),
-    'iso-hill-n': { text: '「从山顶看铜锣湾日落，今晚刚好周三」', pos: [0.2, 1.8, -9.2] },
-    'iso-camp-w': { text: '「躲到离岛搭个帐篷，顺便跑个 AI Agent」', pos: [-14.2, 1.8, 1.6] },
-    'iso-sand-s': { text: '「摸鱼也是 AI Native 工作流的重要一环 ⛱️」', pos: [1.1, 1.6, 9.4] },
-    'iso-stilt-e': { text: '「大澳风高脚屋：海风很舒服，Wi-Fi 也很稳」', pos: [14.5, 1.8, 0.8] },
-    'iso-beacon-nw': { text: '「滴滴——前方有同频的人正在靠近」', pos: [-15.4, 1.8, -8.8] },
-    'iso-twin-a': { text: '「两座小礁搭起一座木桥，像刚认识的群友」', pos: [15.6, 1.7, -9.4] },
-    'iso-flower-sw': { text: '「风里都是野花香，不聊 KPI 只聊好玩的作品」', pos: [-12.4, 1.7, 8.8] },
-    'iso-rock-se': { text: '「听说按 Space 鸣笛，附近的小岛会跟着跳舞！」', pos: [13.8, 1.7, 9.6] },
+    ...Object.fromEntries(Object.entries(ISLET_BUBBLES).map(([id, info]) => [id, { pos: info.pos, isMain: false }])),
   };
 
   const matMint = createMat('#3dd6b5', { roughness: 0.55 });
@@ -1487,8 +1637,6 @@ export function initArchipelagoScene(canvas, options = {}) {
         const point = projectIsland(islandGroups.get(id), ISLAND_META[id].pinHeight);
         pins[id] = { ...point, visible: Math.abs(projVec.z) <= 1, hovered: hoveredIslandId === id };
       }
-      const dlc = projectIsland(isletSandS, 1.5);
-      pins.dlc = { ...dlc, visible: !playerState.isSailingCamera && Math.abs(projVec.z) <= 1 };
       options.onPinsUpdate(pins);
     }
 
@@ -1514,7 +1662,6 @@ export function initArchipelagoScene(canvas, options = {}) {
           projVec.project(camera);
           options.onBubbleUpdate({
             id: closest.id,
-            text: closest.text,
             isMain: Boolean(closest.isMain),
             x: (projVec.x * 0.5 + 0.5) * window.innerWidth,
             y: (-projVec.y * 0.5 + 0.5) * window.innerHeight,

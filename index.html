@@ -1,61 +1,63 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-HK">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="群岛 Native｜香港青年社群。探索五座岛屿，翻阅香港活动手记，参加实战 Workshop，发现同行者的开源作品。" />
-    <meta name="theme-color" content="#162332" />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="群岛 Native｜香港青年社群" />
-    <meta property="og:title" content="群岛 Native｜香港青年社群" />
-    <meta property="og:description" content="群岛 Native｜香港青年社群。探索五座岛屿，翻阅香港活动手记，参加实战 Workshop，发现同行者的开源作品。" />
-    <title>群岛 Native｜香港青年社群</title>
+    <meta name="description" content="群島 Native｜香港青年社群。Independent Minds. Connected Possibilities. 探索五座微縮群島，進入品牌宣言、活動與場域、深度手記、共振生態與連結合作。" />
+    <meta name="theme-color" content="#0D0D0D" />
+    <title>群島 Native｜香港青年社群</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href="https://qundao.world/" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="群岛 Native｜香港青年社群" />
-    <meta property="og:title" content="群岛 Native｜香港青年社群" />
-    <meta property="og:description" content="Independent Minds. Connected Possibilities. 可反复办的下班后香港青年社区，点击群岛进入 5 座独立关卡子页面。" />
+    <meta property="og:site_name" content="群島 Native｜香港青年社群" />
+    <meta property="og:title" content="群島 Native｜香港青年社群" />
+    <meta property="og:description" content="Independent Minds. Connected Possibilities. 香港青年 AI 創造者社群，探索五座獨立島嶼頁面。" />
     <meta property="og:url" content="https://qundao.world/" />
     <meta property="og:image" content="https://qundao.world/images/event-after-chat.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
-    <main id="overworld" data-mood="day" aria-label="群岛大地图">
-      <canvas id="archipelago-canvas" aria-label="群岛 Native 3D 交互微缩群岛"></canvas>
+    <main id="overworld" data-mood="day" aria-label="群島大地圖">
+      <canvas id="archipelago-canvas" aria-label="群島 Native 3D 互動微縮群島"></canvas>
       <header class="hud-top">
-        <button id="brand-home" type="button" aria-label="群岛 Native｜香港青年社群，返回全景">
+        <button id="brand-home" type="button" aria-label="群島 Native｜香港青年社群，返回全景">
           <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
             <circle cx="16" cy="16" r="16" fill="#182738"/>
             <path d="M16 4v14h10z" fill="#ff886b"/>
             <path d="M14 9v9H7zm-8 11h20l-4 5H10z" fill="#faf7f0"/>
           </svg>
-          <strong>群岛 Native</strong><span>｜香港青年社群</span>
+          <strong>群島 Native</strong><span>｜香港青年社群</span>
         </button>
-        <div class="mood-switcher" role="group" aria-label="切换群岛光线">
-          <button type="button" data-mood="day" aria-pressed="true">晴昼</button>
-          <button type="button" data-mood="sunset" aria-pressed="false">维港日落</button>
-          <button type="button" data-mood="night" aria-pressed="false">暖灯夜航</button>
+        <div class="mood-switcher" role="group" aria-label="切換群島光線">
+          <button type="button" data-mood="day" aria-pressed="true">晴晝</button>
+          <button type="button" data-mood="sunset" aria-pressed="false">維港日落</button>
+          <button type="button" data-mood="night" aria-pressed="false">暖燈夜航</button>
         </div>
-        <output id="exploration-log" aria-live="polite">LOG · 已探索 0/5 岛</output>
+        <div class="locale-switcher" role="group" aria-label="切換語言">
+          <button type="button" data-locale="zh-HK" aria-pressed="true">繁</button>
+          <span class="locale-sep" aria-hidden="true">|</span>
+          <button type="button" data-locale="zh-CN" aria-pressed="false">简</button>
+          <span class="locale-sep" aria-hidden="true">|</span>
+          <button type="button" data-locale="en" aria-pressed="false">EN</button>
+        </div>
+        <output id="exploration-log" aria-live="polite">LOG · 已探索 0/5 島</output>
       </header>
       <div class="map-title">
-        <h1>群岛 Native</h1>
-        <p>Independent Minds. Connected Possibilities.</p>
+        <p class="map-kicker">香港青年社群</p>
+        <h1>群島 Native</h1>
+        <p class="map-tagline">Independent Minds. Connected Possibilities.</p>
       </div>
-      <nav id="island-pins" aria-label="地图上的关卡">
-        <span class="island-pin dlc-pin" hidden><b>06</b> 留白岛 · DLC 筹备中</span>
-      </nav>
+      <nav id="island-pins" aria-label="地圖上的關卡"></nav>
       <div id="sail-bubble" aria-live="polite" hidden></div>
       <footer class="map-footer">
-        <p class="sailing-hint"><kbd>WASD</kbd> / 方向键开船 · <kbd>Space</kbd> 鸣笛 · <kbd>E</kbd> 靠岸 · 点岛或按 <kbd>1–5</kbd> 进入关卡</p>
-        <nav class="archipelago-dock" aria-label="快速进入关卡"></nav>
+        <p class="sailing-hint"><kbd>WASD</kbd> / 方向鍵開船 · <kbd>Space</kbd> 鳴笛 · <kbd>E</kbd> 靠岸 · 點島或按 <kbd>1–5</kbd> 進入關卡</p>
+        <nav class="archipelago-dock" aria-label="快速進入關卡"></nav>
       </footer>
     </main>
     <div id="subpage-root" class="subpage-root" hidden></div>

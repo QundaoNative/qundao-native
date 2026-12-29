@@ -40,10 +40,15 @@ function playCaveTone(returning) {
   }
 }
 
-function irisFrames(origin) {
+function clampOrigin(origin) {
   const x = Math.max(0, Math.min(innerWidth, origin?.x ?? innerWidth / 2));
   const y = Math.max(0, Math.min(innerHeight, origin?.y ?? innerHeight / 2));
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2;
+  return { x, y, radius };
+}
+
+function irisFrames(origin) {
+  const { x, y, radius } = clampOrigin(origin);
   const circle = (scale) => `circle(${radius * scale}px at ${x}px ${y}px)`;
   // Fast sweep into 3 crisp Pokemon cave-iris steps at the rim.
   return [
@@ -51,6 +56,31 @@ function irisFrames(origin) {
     { clipPath: circle(0.24), offset: 0.66, easing: 'steps(3, end)' },
     { clipPath: circle(0) },
   ];
+}
+
+function createSignalFlash(origin, timing) {
+  const layer = document.createElement('div');
+  layer.className = 'iris-signal-flash';
+  const { x, y } = clampOrigin(origin);
+  layer.style.setProperty('--iris-x', `${x.toFixed(1)}px`);
+  layer.style.setProperty('--iris-y', `${y.toFixed(1)}px`);
+  document.body.append(layer);
+
+  // Subtle #E85D3F hairline border flash right across the #0D0D0D dark-room cut.
+  const anim = layer.animate(
+    [
+      { opacity: 0 },
+      { opacity: 0.9, offset: Math.min(0.85, (timing.close + 8) / timing.end) },
+      { opacity: 0.45, offset: Math.min(0.92, timing.reveal / timing.end) },
+      { opacity: 0 },
+    ],
+    { duration: timing.end, easing: 'linear', fill: 'forwards' }
+  );
+
+  return () => {
+    anim.cancel();
+    layer.remove();
+  };
 }
 
 function wait(ms) {
@@ -77,49 +107,59 @@ export async function transition({
     return;
   }
 
-  const { close, reveal, end } = returning ? EXIT : ENTER;
+  const timing = returning ? EXIT : ENTER;
+  const { close, reveal, end } = timing;
   const closeFrames = irisFrames(origin);
   const start = performance.now();
+  const cleanupFlash = createSignalFlash(origin, timing);
 
-  if (sound) playCaveTone(Boolean(returning));
-  approach?.();
+  try {
+    if (sound) playCaveTone(Boolean(returning));
+    approach?.();
 
-  // Phase 1 (0 -> close): Iris-In toward target island screen origin.
-  const closing = from.animate(closeFrames, { duration: close, fill: 'forwards' });
-  await Promise.race([closing.finished.catch(() => {}), wait(close + 16)]);
+    // Phase 1 (0 -> close): Iris-In toward target island screen origin.
+    const closing = from.animate(closeFrames, { duration: close, fill: 'forwards' });
+    await Promise.race([closing.finished.catch(() => {}), wait(close + 16)]);
 
-  // Phase 2 (close -> reveal): Hold deep-indigo (#162332) while swapping DOM & pausing/resuming WebGL.
-  const to = swap();
-  const openFrames = getOpenOrigin ? irisFrames(getOpenOrigin() ?? origin) : closeFrames;
-  const remainingHold = Math.max(0, start + reveal - performance.now());
-  const openDuration = end - reveal;
+    // Phase 2 (close -> reveal): Hold darkroom charcoal (#0D0D0D) with #E85D3F rim flash while swapping DOM & pausing/resuming WebGL.
+    const to = swap();
+    const openFrames = getOpenOrigin ? irisFrames(getOpenOrigin() ?? origin) : closeFrames;
+    const remainingHold = Math.max(0, start + reveal - performance.now());
+    const openDuration = end - reveal;
 
-  // Phase 3 (reveal -> end): Reverse Iris-Out revealing the ready view.
-  const opening = to.animate(openFrames, {
-    direction: 'reverse',
-    delay: remainingHold,
-    duration: openDuration,
-    fill: 'both',
-  });
-  closing.cancel();
-  await Promise.race([
-    opening.finished.catch(() => {}),
-    wait(remainingHold + openDuration + 24),
-  ]);
-  opening.cancel();
+    // Phase 3 (reveal -> end): Reverse Iris-Out revealing the ready view.
+    const opening = to.animate(openFrames, {
+      direction: 'reverse',
+      delay: remainingHold,
+      duration: openDuration,
+      fill: 'both',
+    });
+    closing.cancel();
+    await Promise.race([
+      opening.finished.catch(() => {}),
+      wait(remainingHold + openDuration + 24),
+    ]);
+    opening.cancel();
+  } finally {
+    cleanupFlash();
+  }
 }
 
 let hideSign;
 
-export function showSignpost(meta) {
+export function showSignpost(meta, locale = 'zh-HK') {
   const sign = document.getElementById('route-signpost');
   if (!sign) return;
   clearTimeout(hideSign);
   sign.hidden = !meta;
   if (!meta) return;
-  sign.textContent = `STAGE ${meta.no} · ${meta.label} / ${meta.en.toUpperCase()}`;
+  const localizedLabel = meta.labels?.[locale] ?? meta.labels?.['zh-HK'] ?? meta.en;
+  const enUpper = String(meta.en || '').toUpperCase();
+  sign.textContent = locale === 'en'
+    ? `${meta.no} / ${enUpper}`
+    : `${meta.no} / ${enUpper} · ${localizedLabel}`;
   sign.style.animation = 'none';
   void sign.offsetWidth;
   sign.style.animation = '';
-  hideSign = setTimeout(() => { sign.hidden = true; }, 1200);
+  hideSign = setTimeout(() => { sign.hidden = true; }, 1000);
 }
