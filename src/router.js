@@ -75,8 +75,20 @@ export function startRouter(world) {
       root.replaceChildren();
     }
     if (!pop) {
-      // Capture and preserve an invitation ref across pushState transitions.
-      const refCode = mod?.getReferralCode?.();
+      // Capture and preserve an invitation ref across all pushState transitions (including return to /).
+      let refCode = mod?.getReferralCode?.() || '';
+      if (!refCode) {
+        try {
+          const fromUrl = (new URLSearchParams(location.search).get('ref') || '').trim();
+          const candidate = fromUrl || (sessionStorage.getItem('qundao-ref') || '').trim();
+          if (/^[A-Za-z0-9_-]{1,40}$/.test(candidate)) {
+            refCode = candidate;
+            if (fromUrl) sessionStorage.setItem('qundao-ref', candidate);
+          }
+        } catch {
+          // ignore storage errors
+        }
+      }
       const basePath = id ? (mod.STAGE_ROUTES?.[id] ?? `/${id}`) : '/';
       const nextUrl = refCode ? `${basePath}?ref=${encodeURIComponent(refCode)}` : basePath;
       history.pushState({ stage: id }, '', nextUrl);

@@ -71,7 +71,7 @@ export const STAGES = {
         zh: '群岛 Native Vol.01–Vol.05 香港铜锣湾活动手记：开放麦、实战工作坊、Vol.04 八位香港实战者三级隐私脱敏记录与 Vol.05 圣诞特别场。',
         en: 'Qundao Native Vol.01–Vol.05 Field Notes from Causeway Bay, Hong Kong: open mics, hands-on workshops, Vol.04 privacy-tiered practitioner insights, and Vol.05 holiday special.',
       },
-      ogImage: 'https://qundao.world/images/event-bar-night.jpg',
+      ogImage: 'https://qundao.world/images/event-open-mic-night.jpg',
     },
   },
   programs: {
@@ -377,8 +377,8 @@ export const FIELD_NOTES_DATA = {
   ],
   photos: [
     {
-      id: 'photo-bar-night',
-      src: '/images/event-bar-night.jpg',
+      id: 'photo-open-mic-night',
+      src: '/images/event-open-mic-night.jpg',
       vol: 'VOL.04',
       tag: { zh: '暗场实拍 · 开放麦', en: 'Evening Scene · Open Mic' },
       caption: {
@@ -407,8 +407,8 @@ export const FIELD_NOTES_DATA = {
       },
     },
     {
-      id: 'photo-speaker-drink',
-      src: '/images/event-speaker-drink.jpg',
+      id: 'photo-issue-01',
+      src: '/images/event-issue-01.jpg',
       vol: 'VOL.01',
       tag: { zh: '创刊首期 · 铜锣湾', en: 'Issue 01 · Causeway Bay' },
       caption: {
@@ -468,7 +468,7 @@ export const FIELD_NOTES_DATA = {
         { zh: '三级隐私脱敏', en: '3-Tier Privacy' },
         { zh: '开源财务 Skill', en: 'Open Quant Skill' },
       ],
-      photoId: 'photo-bar-night',
+      photoId: 'photo-open-mic-night',
       artifactLink: {
         label: { zh: '查看开源人生财务投研 Skill ↗', en: 'View Open Life Quant Skill ↗' },
         url: 'https://github.com/QundaoNative/community-skills',
@@ -525,7 +525,7 @@ export const FIELD_NOTES_DATA = {
       ],
       link: {
         label: { zh: '体验 11.11 初版动态邀请函 ↗', en: 'Try 11.11 Invite Prototype ↗' },
-        url: 'https://hk-ai-night-invite.vercel.app',
+        url: 'https://github.com/QundaoNative/event-invite-kit',
       },
     },
     {
@@ -551,7 +551,7 @@ export const FIELD_NOTES_DATA = {
         { zh: '创刊首期', en: 'Issue 01' },
         { zh: '剪视频 Skill', en: 'Video-Editing Skill' },
       ],
-      photoId: 'photo-speaker-drink',
+      photoId: 'photo-issue-01',
       link: {
         label: { zh: '查看首期现场记录 ↗', en: 'Read Issue 01 Dispatch ↗' },
         url: 'https://x.com/poet_coder/status/2111801815469899934',

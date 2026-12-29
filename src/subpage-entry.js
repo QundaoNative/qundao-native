@@ -10,6 +10,10 @@ import {
 
 const rootEl = document.getElementById('subpage-root');
 
+window.addEventListener('pageshow', () => {
+  document.querySelectorAll('.qd-exit-veil').forEach((el) => el.remove());
+});
+
 function resolveStageFromPath(pathname) {
   const clean = (pathname || '/').replace(/\/+$/, '') || '/';
   const found = STAGE_ORDER.find((key) => STAGE_ROUTES[key] === clean);

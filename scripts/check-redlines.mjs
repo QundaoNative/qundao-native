@@ -23,6 +23,11 @@ const FORBIDDEN_PATTERNS = [
   { label: '岛邻交流会', regex: /岛邻交流会/g },
   { label: 'xsec_token', regex: /xsec_token/gi },
   { label: '香港·大湾区社群', regex: /香港\s*·\s*大湾区社群/g },
+  { label: '某宝/淘宝', regex: /某宝|淘宝/g },
+  { label: '具体门牌(生和大厦)', regex: /生和大厦/g },
+  { label: '门票标价', regex: /HK\$\s*(?:88|198|200|400)|88hkd/gi },
+  { label: '内部飞书/隐私泄露', regex: /feishu\.cn|4,554/gi },
+  { label: '历史不合规图片/原型域名', regex: /event-bar-night|event-speaker-drink|hk-ai-night-invite/gi },
 ];
 
 const SUBPAGE_AND_CONFIG_FILES = [

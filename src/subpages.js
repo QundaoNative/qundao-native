@@ -126,11 +126,14 @@ export function getReferralCode() {
     const params = new URLSearchParams(window.location.search);
     const fromUrl = (params.get('ref') || '').trim();
     if (fromUrl) {
-      const cleaned = fromUrl.slice(0, 64);
-      window.sessionStorage.setItem(REF_STORAGE_KEY, cleaned);
-      return cleaned;
+      if (/^[A-Za-z0-9_-]{1,40}$/.test(fromUrl)) {
+        window.sessionStorage.setItem(REF_STORAGE_KEY, fromUrl);
+        return fromUrl;
+      }
+      return '';
     }
-    return (window.sessionStorage.getItem(REF_STORAGE_KEY) || '').trim();
+    const stored = (window.sessionStorage.getItem(REF_STORAGE_KEY) || '').trim();
+    return /^[A-Za-z0-9_-]{1,40}$/.test(stored) ? stored : '';
   } catch {
     return '';
   }
