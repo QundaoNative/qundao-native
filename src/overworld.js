@@ -274,13 +274,13 @@ export function createOverworld(onSelectIsland) {
   }
 
   function onPinsUpdate(points) {
-    const edge = innerWidth <= 600 ? 52 : 70;
     for (const [id, point] of Object.entries(points)) {
       const pin = pins[id];
       if (!pin) continue;
       pin.hidden = !point.visible || point.x < 0 || point.x > innerWidth || point.y < 48 || point.y > innerHeight;
       if (pin.hidden) continue;
-      const x = Math.min(innerWidth - edge, Math.max(edge, point.x));
+      const half = Math.max(54, Math.ceil((pin.offsetWidth || 120) / 2) + 8);
+      const x = Math.min(innerWidth - half, Math.max(half, point.x));
       pin.style.transform = `translate3d(${x.toFixed(1)}px,${point.y.toFixed(1)}px,0) translate(-50%,-100%)`;
       pin.classList.toggle('hovered', Boolean(point.hovered));
     }
