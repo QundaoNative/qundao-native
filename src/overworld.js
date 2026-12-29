@@ -151,9 +151,15 @@ export function createOverworld(onSelectIsland) {
     pin.dataset.island = id;
     pin.className = 'island-pin';
     pin.hidden = true;
-    pin.innerHTML = `<b>${no}</b> <span><em class="pin-name"></em><small>/${id}</small></span>`;
+    pin.innerHTML = `<span class="pin-reticle" aria-hidden="true"><i class="rc tl"></i><i class="rc tr"></i><i class="rc bl"></i><i class="rc br"></i><svg class="pin-diamond" viewBox="0 0 16 16" width="10" height="10"><path d="M8 0L10.2 5.8L16 8L10.2 10.2L8 16L5.8 10.2L0 8L5.8 5.8Z" fill="currentColor"/></svg></span><span class="pin-badge"><span class="pin-star" aria-hidden="true">✦</span><b>${no}</b></span><span class="pin-text"><em class="pin-name"></em><small>/${id}</small></span>`;
     pinLayer.append(pin);
     pins[id] = pin;
+
+    const syncDockHover = (active) => pin.classList.toggle('dock-hovered', active);
+    link.addEventListener('pointerenter', () => syncDockHover(true));
+    link.addEventListener('pointerleave', () => syncDockHover(false));
+    link.addEventListener('focus', () => syncDockHover(true));
+    link.addEventListener('blur', () => syncDockHover(false));
   }
 
   root.addEventListener('click', (event) => {

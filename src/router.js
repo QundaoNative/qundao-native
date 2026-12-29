@@ -168,6 +168,7 @@ export function startRouter(world) {
         origin,
         getOpenOrigin: !id && prevStage ? () => world.scene?.getIslandScreenPos(prevStage) : null,
         returning: !id,
+        targetMeta: id ? ISLAND_META[id] : null,
         sound,
         approach: !current && id ? () => world.scene?.pulseApproach(id) : null,
         swap: () => {
