@@ -2,92 +2,55 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <meta
-      name="description"
-      content="群岛 Native｜香港·大湾区社群 · Independent Minds. Connected Possibilities. 100+ 社群成员，聚焦 AI Native，在香港铜锣湾举办开放麦、实战 Workshop 与 AI Bar 自由交流夜。"
-    />
-    <title>群岛 Native｜香港·大湾区社群</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="群岛 Native｜香港青年社群。探索五座岛屿，翻阅香港活动手记，参加实战 Workshop，发现同行者的开源作品。" />
+    <meta name="theme-color" content="#162332" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="群岛 Native｜香港青年社群" />
+    <meta property="og:title" content="群岛 Native｜香港青年社群" />
+    <meta property="og:description" content="群岛 Native｜香港青年社群。探索五座岛屿，翻阅香港活动手记，参加实战 Workshop，发现同行者的开源作品。" />
+    <title>群岛 Native｜香港青年社群</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
   </head>
-  <body data-mood="day">
-    <canvas id="archipelago-canvas" aria-label="群岛 Native 3D 交互微缩群岛"></canvas>
-
-    <!-- Floating 3D-tracked Island Labels -->
-    <div id="island-pins" aria-label="群岛导航标签"></div>
-
-    <!-- Floating Cozy Discovery Bubble (Sailing Easter Egg) -->
-    <div id="sail-bubble" class="sail-bubble" aria-live="polite"></div>
-
-    <!-- Top HUD -->
-    <header class="hud-top">
-      <button id="brand-home" class="brand-pill" type="button" aria-label="返回群岛全景">
-        <span class="brand-badge" aria-hidden="true">🏝️</span>
-        <span class="brand-text">
-          <strong>群岛 Native</strong>
-          <span>香港 · 大湾区社群</span>
-        </span>
-      </button>
-
-      <div class="hud-controls">
-        <div class="mood-switcher" role="group" aria-label="切换群岛时间光线">
-          <button class="mood-btn active" type="button" data-mood="day">
-            <span>☀️</span><span class="mood-text">晴昼</span>
-          </button>
-          <button class="mood-btn" type="button" data-mood="sunset">
-            <span>🌅</span><span class="mood-text">维港日落</span>
-          </button>
-          <button class="mood-btn" type="button" data-mood="night">
-            <span>🌙</span><span class="mood-text">AI Bar 夜场</span>
-          </button>
+  <body>
+    <main id="overworld" data-mood="day" aria-label="群岛大地图">
+      <canvas id="archipelago-canvas" aria-label="群岛 Native 3D 交互微缩群岛"></canvas>
+      <header class="hud-top">
+        <button id="brand-home" type="button" aria-label="群岛 Native｜香港青年社群，返回全景">
+          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+            <circle cx="16" cy="16" r="16" fill="#182738"/>
+            <path d="M16 4v14h10z" fill="#ff886b"/>
+            <path d="M14 9v9H7zm-8 11h20l-4 5H10z" fill="#faf7f0"/>
+          </svg>
+          <strong>群岛 Native</strong><span>｜香港青年社群</span>
+        </button>
+        <div class="mood-switcher" role="group" aria-label="切换群岛光线">
+          <button type="button" data-mood="day" aria-pressed="true">晴昼</button>
+          <button type="button" data-mood="sunset" aria-pressed="false">维港日落</button>
+          <button type="button" data-mood="night" aria-pressed="false">暖灯夜航</button>
         </div>
+        <output id="exploration-log" aria-live="polite">LOG · 已探索 0/5 岛</output>
+      </header>
+      <div class="map-title">
+        <h1>群岛 Native</h1>
+        <p>Independent Minds. Connected Possibilities.</p>
       </div>
-    </header>
-
-    <!-- Overview Hero Title -->
-    <section class="overview-hero" aria-label="群岛简介">
-      <h1>群岛 Native</h1>
-      <p class="hero-slogan">Independent Minds. Connected Possibilities.</p>
-      <div class="hero-hint">⛵ WASD / 方向键开船漫游 · Space 鸣笛 · 点击岛屿看介绍</div>
-    </section>
-
-    <!-- Expandable Island Story Drawer -->
-    <aside class="island-drawer" aria-label="岛屿详情面板">
-      <div class="drawer-header">
-        <span id="drawer-badge" class="drawer-badge">🏝️ 群岛档案</span>
-        <button id="drawer-close" class="drawer-close" type="button">返回全景 ✕</button>
-      </div>
-      <div id="drawer-body" class="drawer-body"></div>
-      <div class="drawer-footer">
-        <button id="prev-island-btn" class="nav-step-btn" type="button">← 上一座岛</button>
-        <button id="next-island-btn" class="nav-step-btn" type="button">下一座岛 →</button>
-      </div>
-    </aside>
-
-    <!-- Bottom Archipelago Minimap Dock -->
-    <nav class="archipelago-dock" aria-label="群岛快速跳转">
-      <button class="dock-btn active" type="button" data-island="overview">🗺️ 全景</button>
-      <button class="dock-btn" type="button" data-island="hub">🏝️ 主岛</button>
-      <button class="dock-btn" type="button" data-island="why">🗼 灯塔岛</button>
-      <button class="dock-btn" type="button" data-island="programs">🎡 工坊风车岛</button>
-      <button class="dock-btn" type="button" data-island="events">🍺 AI Bar 岛</button>
-      <button class="dock-btn" type="button" data-island="join">📮 邮筒岛</button>
-    </nav>
-
-    <!-- Photo Lightbox -->
-    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="现场照片预览">
-      <button id="lightbox-close" class="lightbox-close" type="button">关闭 ✕</button>
-      <div class="lightbox-inner">
-        <img id="lightbox-img" src="" alt="" />
-        <div id="lightbox-caption" class="lightbox-caption"></div>
-      </div>
-    </div>
-
+      <nav id="island-pins" aria-label="地图上的关卡">
+        <span class="island-pin dlc-pin" hidden><b>06</b> 留白岛 · DLC 筹备中</span>
+      </nav>
+      <div id="sail-bubble" aria-live="polite" hidden></div>
+      <footer class="map-footer">
+        <p class="sailing-hint"><kbd>WASD</kbd> / 方向键开船 · <kbd>Space</kbd> 鸣笛 · <kbd>E</kbd> 靠岸 · 点岛或按 <kbd>1–5</kbd> 进入关卡</p>
+        <nav class="archipelago-dock" aria-label="快速进入关卡"></nav>
+      </footer>
+    </main>
+    <div id="subpage-root" class="subpage-root" hidden></div>
+    <div id="route-signpost" role="status" hidden></div>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
