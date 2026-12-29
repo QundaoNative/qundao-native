@@ -19,9 +19,9 @@ const OVERWORLD_COPY = {
     localeAria: '切換語言',
     pinsAria: '地圖上的關卡',
     dockAria: '快速進入關卡',
-    logText: (n) => `LOG · 已探索 ${n}/5 島`,
+    logText: (n) => `LOG · 已探索 ${n}/${ISLAND_ORDER.length} 島`,
     visitedSuffix: '，已探索',
-    sailingHintHtml: '<kbd>WASD</kbd> / 方向鍵開船 · <kbd>Space</kbd> 鳴笛 · <kbd>E</kbd> 靠岸 · 點島或按 <kbd>1–5</kbd> 進入關卡',
+    sailingHintHtml: '<kbd>WASD</kbd> / 方向鍵開船 · <kbd>Space</kbd> 鳴笛 · <kbd>E</kbd> 靠岸 · 點島或按 <kbd>1-4</kbd> 進入關卡',
     noWebglHint: '選擇下方島嶼進入關卡',
     bubbleEnterBtn: '按 E / Enter 或點擊進入關卡',
   },
@@ -39,9 +39,9 @@ const OVERWORLD_COPY = {
     localeAria: '切换语言',
     pinsAria: '地图上的关卡',
     dockAria: '快速进入关卡',
-    logText: (n) => `LOG · 已探索 ${n}/5 岛`,
+    logText: (n) => `LOG · 已探索 ${n}/${ISLAND_ORDER.length} 岛`,
     visitedSuffix: '，已探索',
-    sailingHintHtml: '<kbd>WASD</kbd> / 方向键开船 · <kbd>Space</kbd> 鸣笛 · <kbd>E</kbd> 靠岸 · 点岛或按 <kbd>1–5</kbd> 进入关卡',
+    sailingHintHtml: '<kbd>WASD</kbd> / 方向键开船 · <kbd>Space</kbd> 鸣笛 · <kbd>E</kbd> 靠岸 · 点岛或按 <kbd>1-4</kbd> 进入关卡',
     noWebglHint: '选择下方岛屿进入关卡',
     bubbleEnterBtn: '按 E / Enter 或点击进入关卡',
   },
@@ -59,9 +59,9 @@ const OVERWORLD_COPY = {
     localeAria: 'Switch language',
     pinsAria: 'Archipelago stages',
     dockAria: 'Quick jump to stages',
-    logText: (n) => `LOG · ${n}/5 EXPLORED`,
+    logText: (n) => `LOG · ${n}/${ISLAND_ORDER.length} EXPLORED`,
     visitedSuffix: ', explored',
-    sailingHintHtml: '<kbd>WASD</kbd> / Arrows to sail · <kbd>Space</kbd> horn · <kbd>E</kbd> dock · Click island or press <kbd>1–5</kbd>',
+    sailingHintHtml: '<kbd>WASD</kbd> / Arrows to sail · <kbd>Space</kbd> horn · <kbd>E</kbd> dock · Click island or press <kbd>1-4</kbd>',
     noWebglHint: 'Select an island below to enter',
     bubbleEnterBtn: 'Press E / Enter or click to enter',
   },
@@ -94,7 +94,17 @@ function persistLocale(loc) {
 function readVisits() {
   try {
     const saved = JSON.parse(localStorage.getItem(VISITS_KEY));
-    if (Array.isArray(saved)) return new Set(ISLAND_ORDER.filter((id) => saved.includes(id)));
+    if (Array.isArray(saved)) {
+      const filtered = ISLAND_ORDER.filter((id) => saved.includes(id));
+      if (filtered.length !== saved.length) {
+        try {
+          localStorage.setItem(VISITS_KEY, JSON.stringify(filtered));
+        } catch {
+          // Ignore storage write errors.
+        }
+      }
+      return new Set(filtered);
+    }
   } catch {
     // A private or damaged store should never disable navigation.
   }
@@ -229,9 +239,10 @@ export function createOverworld(onSelectIsland) {
     for (const id of ISLAND_ORDER) {
       const meta = ISLAND_META[id];
       const label = meta.labels[currentLocale] ?? meta.labels['zh-HK'];
-      const shortLabel = meta.shortLabels[currentLocale] ?? label;
+      const dockLabel = meta.dockLabels?.[currentLocale] ?? label;
+      const shortLabel = meta.shortLabels?.[currentLocale] ?? dockLabel;
       const dockLink = dockLinks[id];
-      dockLink.querySelector('.dock-label-full').textContent = label;
+      dockLink.querySelector('.dock-label-full').textContent = dockLabel;
       dockLink.querySelector('.dock-label-short').textContent = shortLabel;
       pins[id].querySelector('.pin-name').textContent = label;
     }
@@ -312,7 +323,7 @@ export function createOverworld(onSelectIsland) {
       onBubbleUpdate,
     });
   } catch (error) {
-    // Preserve all five real links on devices without WebGL.
+    // Preserve all four real links on devices without WebGL.
     webglAvailable = false;
     console.warn('3D 地图不可用', error);
     root.classList.add('no-webgl');

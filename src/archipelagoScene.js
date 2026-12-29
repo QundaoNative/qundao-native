@@ -48,15 +48,20 @@ const MOODS = {
   },
 };
 
-// Order defines both the numbered dock and the 1–5 shortcuts.
+// Order defines both the numbered dock and the 1-4 shortcuts.
 export const ISLAND_META = {
   manifesto: {
     id: 'manifesto',
     no: '01',
     en: 'Manifesto',
     labels: {
-      'zh-HK': '主島 · 品牌宣言',
-      'zh-CN': '主岛 · 品牌宣言',
+      'zh-HK': '主島 · 宣言',
+      'zh-CN': '主岛 · 宣言',
+      en: 'Manifesto',
+    },
+    dockLabels: {
+      'zh-HK': '主島宣言',
+      'zh-CN': '主岛宣言',
       en: 'Manifesto',
     },
     shortLabels: {
@@ -75,21 +80,26 @@ export const ISLAND_META = {
   'field-notes': {
     id: 'field-notes',
     no: '02',
-    en: 'Field Notes',
+    en: 'Gallery',
     labels: {
-      'zh-HK': '活動與場域',
-      'zh-CN': '活动与场域',
-      en: 'Field Notes',
+      'zh-HK': '現場 · Gallery',
+      'zh-CN': '现场 · Gallery',
+      en: 'Gallery',
+    },
+    dockLabels: {
+      'zh-HK': '現場 Gallery',
+      'zh-CN': '现场 Gallery',
+      en: 'Gallery',
     },
     shortLabels: {
-      'zh-HK': '活動與場域',
-      'zh-CN': '活动与场域',
-      en: 'Field Notes',
+      'zh-HK': '現場 Gallery',
+      'zh-CN': '现场 Gallery',
+      en: 'Gallery',
     },
     subs: {
-      'zh-HK': '現場形式與真實活動檔案',
-      'zh-CN': '现场形式与真实活动档案',
-      en: 'Formats & Event Archive',
+      'zh-HK': '線下現場與真實活動圖集',
+      'zh-CN': '线下现场与真实活动图集',
+      en: 'Live Sessions & Event Gallery',
     },
     pos: [-5.6, -0.04, 5.6],
     pinHeight: 2.3,
@@ -97,72 +107,60 @@ export const ISLAND_META = {
   journal: {
     id: 'journal',
     no: '03',
-    en: 'Journal',
+    en: 'Articles',
     labels: {
-      'zh-HK': '深度手記',
-      'zh-CN': '深度手记',
-      en: 'Journal',
+      'zh-HK': '手記 · Articles',
+      'zh-CN': '手记 · Articles',
+      en: 'Articles',
+    },
+    dockLabels: {
+      'zh-HK': '手記 Articles',
+      'zh-CN': '手记 Articles',
+      en: 'Articles',
     },
     shortLabels: {
-      'zh-HK': '深度手記',
-      'zh-CN': '深度手记',
-      en: 'Journal',
+      'zh-HK': '手記 Articles',
+      'zh-CN': '手记 Articles',
+      en: 'Articles',
     },
     subs: {
-      'zh-HK': '雜誌級圖文專題頻道',
-      'zh-CN': '杂志级图文专题频道',
-      en: 'Editorial Stories & Essays',
+      'zh-HK': '深度文章與社群手記',
+      'zh-CN': '深度文章与社群手记',
+      en: 'Editorial Articles & Essays',
     },
     pos: [9.2, 0.12, -4.8],
     pinHeight: 4.2,
   },
-  ecosystem: {
-    id: 'ecosystem',
-    no: '04',
-    en: 'Ecosystem',
-    labels: {
-      'zh-HK': '共振生態',
-      'zh-CN': '共振生态',
-      en: 'Ecosystem',
-    },
-    shortLabels: {
-      'zh-HK': '共振生態',
-      'zh-CN': '共振生态',
-      en: 'Ecosystem',
-    },
-    subs: {
-      'zh-HK': '共建網絡與 AI 共振實驗',
-      'zh-CN': '共建网络与 AI 共振实验',
-      en: 'Partner Network & AI Resonance',
-    },
-    pos: [-9.2, 0.18, -4.4],
-    pinHeight: 4.5,
-  },
   connect: {
     id: 'connect',
-    no: '05',
+    no: '04',
     en: 'Connect',
     labels: {
-      'zh-HK': '連結與合作',
-      'zh-CN': '连接与合作',
+      'zh-HK': '連結 · Connect',
+      'zh-CN': '连接 · Connect',
+      en: 'Connect',
+    },
+    dockLabels: {
+      'zh-HK': '連結',
+      'zh-CN': '连接',
       en: 'Connect',
     },
     shortLabels: {
-      'zh-HK': '連結與合作',
-      'zh-CN': '连接与合作',
+      'zh-HK': '連結',
+      'zh-CN': '连接',
       en: 'Connect',
     },
     subs: {
-      'zh-HK': '官方入口、活動報名與共建',
-      'zh-CN': '官方入口、活动报名与共建',
-      en: 'Channels & Collaboration',
+      'zh-HK': '聯絡方式、二維碼與官方入口',
+      'zh-CN': '联系方式、二维码与官方入口',
+      en: 'Contacts, QR Codes & Channels',
     },
     pos: [7.6, -0.05, 5.4],
     pinHeight: 2.5,
   },
 };
 
-export const ISLAND_ORDER = Object.keys(ISLAND_META);
+export const ISLAND_ORDER = ['manifesto', 'field-notes', 'journal', 'connect'];
 
 export const ISLET_BUBBLES = {
   'iso-hill-n': {
@@ -551,9 +549,9 @@ export function initArchipelagoScene(canvas, options = {}) {
   ]);
 
   // ========================================================
-  // 04. ECOSYSTEM ISLAND (Medium-Tall Outlying Lighthouse Island — NW)
+  // NW LIGHTHOUSE ISLET (Pure Decorative Scenic Landmark — Non-Interactive)
   // ========================================================
-  const ecosystemIsland = createIslandBase('ecosystem', ...ISLAND_META.ecosystem.pos, 2.05, 1.85, 1);
+  const lighthouseIslet = createIslandBase('iso-lighthouse-nw', -9.2, 0.18, -4.4, 2.05, 1.85, 1, false);
   const lighthouse = new THREE.Group();
   lighthouse.position.set(-0.3, 0.58, -0.35);
   [
@@ -590,18 +588,18 @@ export function initArchipelagoScene(canvas, options = {}) {
   beamCone.position.x = 2.8;
   beamPivot.add(beamCone);
   lighthouse.add(beamPivot);
-  ecosystemIsland.add(lighthouse);
+  lighthouseIslet.add(lighthouse);
 
-  addVoxelBlock(ecosystemIsland, 0.95, 0.62, 0.72, 1.35, 0.14, 1.05, matWoodLight);
-  addVoxelBlock(ecosystemIsland, 0.95, 1.0, 0.72, 0.06, 0.62, 0.06, matRock);
+  addVoxelBlock(lighthouseIslet, 0.95, 0.62, 0.72, 1.35, 0.14, 1.05, matWoodLight);
+  addVoxelBlock(lighthouseIslet, 0.95, 1.0, 0.72, 0.06, 0.62, 0.06, matRock);
   const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), matHolo);
   micHead.position.set(0.95, 1.36, 0.72);
-  ecosystemIsland.add(micHead);
+  lighthouseIslet.add(micHead);
   // Small boat dock on SE corner
-  addVoxelBlock(ecosystemIsland, 2.25, 0.12, 0.95, 1.25, 0.12, 0.65, matWoodLight);
-  addIslandTree(ecosystemIsland, -1.4, 0.58, 0.88, 0.94, '#5ec96e');
-  addIslandTree(ecosystemIsland, 1.2, 0.58, -1.05, 0.76, '#84de77');
-  addFlowers(ecosystemIsland, [[-1.05, 0.58, 1.25], [0.2, 0.58, 1.38]]);
+  addVoxelBlock(lighthouseIslet, 2.25, 0.12, 0.95, 1.25, 0.12, 0.65, matWoodLight);
+  addIslandTree(lighthouseIslet, -1.4, 0.58, 0.88, 0.94, '#5ec96e');
+  addIslandTree(lighthouseIslet, 1.2, 0.58, -1.05, 0.76, '#84de77');
+  addFlowers(lighthouseIslet, [[-1.05, 0.58, 1.25], [0.2, 0.58, 1.38]]);
 
   // ========================================================
   // 03. JOURNAL ISLAND (Second-Largest Outlying Windmill Island — NE)
@@ -674,7 +672,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   addFlowers(harborIsland, [[-0.5, 0.58, -1.15], [0.85, 0.58, -0.88]]);
 
   // ========================================================
-  // 05. CONNECT ISLAND (Compact Petite Postbox Islet — SE, NO bridge!)
+  // 04. CONNECT ISLAND (Compact Petite Postbox Islet — SE, NO bridge!)
   // ========================================================
   const connectIsland = createIslandBase('connect', ...ISLAND_META.connect.pos, 1.28, 1.2, 1);
   const postbox = new THREE.Group();
@@ -725,7 +723,7 @@ export function initArchipelagoScene(canvas, options = {}) {
     parent.add(r2);
   }
 
-  // --- Mid-ground Tiny Character Islets (petite scale for crisp contrast vs 5 main islands) ---
+  // --- Mid-ground Tiny Character Islets (petite scale for crisp contrast vs 4 main islands) ---
   // 1. North Tiny Pavilion Islet
   const isletHillN = createIslandBase('iso-hill-n', 0.2, -0.08, -9.2, 0.82, 0.72, 1, false);
   addIslandTree(isletHillN, -0.35, 0.56, -0.2, 0.52, '#4eb862');
@@ -837,6 +835,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   // Children such as roofs, trees and rocks are added after createIslandBase.
   // Exclude the complete decorative subtrees from the 2048² shadow pass.
   for (const islet of decorativeIslets) {
+    if (islet.userData.id === 'iso-lighthouse-nw') continue;
     islet.traverse((obj) => {
       if (obj.isMesh) obj.castShadow = obj.receiveShadow = false;
     });

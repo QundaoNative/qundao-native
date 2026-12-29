@@ -196,7 +196,7 @@ export function startRouter(world) {
       event.preventDefault();
       navigate(null);
     } else if (!current && !event.target.isContentEditable && !event.target.closest?.('input, textarea, select')) {
-      if (/^[1-5]$/.test(event.key)) {
+      if (/^[1-4]$/.test(event.key)) {
         event.preventDefault();
         navigate(ISLAND_ORDER[Number(event.key) - 1]);
       } else if (event.key === 'Escape') {

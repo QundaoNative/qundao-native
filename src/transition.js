@@ -155,9 +155,10 @@ export function showSignpost(meta, locale = 'zh-HK') {
   if (!meta) return;
   const localizedLabel = meta.labels?.[locale] ?? meta.labels?.['zh-HK'] ?? meta.en;
   const enUpper = String(meta.en || '').toUpperCase();
+  const hasEn = Boolean(enUpper && localizedLabel.toUpperCase().includes(enUpper));
   sign.textContent = locale === 'en'
     ? `${meta.no} / ${enUpper}`
-    : `${meta.no} / ${enUpper} · ${localizedLabel}`;
+    : (hasEn ? `${meta.no} / ${localizedLabel}` : `${meta.no} / ${enUpper} · ${localizedLabel}`);
   sign.style.animation = 'none';
   void sign.offsetWidth;
   sign.style.animation = '';
