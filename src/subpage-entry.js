@@ -22,7 +22,7 @@ function resolveStageFromPath(pathname) {
 
 function updateDocumentHead(stageKey, locale) {
   const meta = getStageMeta(stageKey, locale);
-  document.documentElement.lang = locale === 'en' ? 'en' : 'zh-CN';
+  document.documentElement.lang = locale;
   document.title = meta.seoTitle;
   const descEl = document.querySelector('meta[name="description"]');
   if (descEl) descEl.setAttribute('content', meta.seoDescription);
@@ -34,7 +34,8 @@ function navigateBackToMap(event) {
   const refCode = getReferralCode();
   const targetUrl = refCode ? `/?ref=${encodeURIComponent(refCode)}` : '/';
 
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const veil = document.createElement('div');
   veil.className = reduceMotion ? 'qd-exit-veil qd-exit-fade' : 'qd-exit-veil';
 
@@ -50,7 +51,7 @@ function navigateBackToMap(event) {
 
   window.setTimeout(() => {
     window.location.href = targetUrl;
-  }, reduceMotion ? 90 : 220);
+  }, reduceMotion ? 90 : 210);
 }
 
 if (rootEl) {
