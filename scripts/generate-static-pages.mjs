@@ -20,6 +20,7 @@ function buildHtmlDocument(stageKey) {
   const meta = getStageMeta(stageKey, DEFAULT_LOCALE);
   const canonicalUrl = `${SITE_META.baseUrl}${meta.route}`;
   const bodyHtml = renderSubpageMarkup(stageKey, DEFAULT_LOCALE);
+  const themeColor = stageKey === 'manifesto' ? '#08090A' : '#FFFFFF';
 
   return `<!DOCTYPE html>
 <html lang="zh-HK">
@@ -29,7 +30,7 @@ function buildHtmlDocument(stageKey) {
     <title>${escapeAttr(meta.seoTitle)}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content="${escapeAttr(meta.seoDescription)}" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="${themeColor}" />
     <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="${escapeAttr(SITE_META.fullTitle[DEFAULT_LOCALE])}" />

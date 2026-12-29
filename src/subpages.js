@@ -168,128 +168,108 @@ function withRef(baseText, refCode) {
 }
 
 /* ============================================================================
-   ISLAND 01 RENDERER · /manifesto (Restored v3 Grand Swiss Hero + v5 Principles)
+   ISLAND 01 RENDERER · /manifesto (Linear /readme Dark Open Letter · PR-006 v6)
    ============================================================================ */
+function renderRichSegments(segments) {
+  return segments
+    .map((seg) =>
+      seg.hi
+        ? `<strong class="qd-lm-hi">${escapeHtml(seg.text)}</strong>`
+        : escapeHtml(seg.text)
+    )
+    .join('');
+}
+
 function renderManifestoStage(locale) {
   const data = MANIFESTO_DATA;
-  const lines = data.manifestoLines[locale] || data.manifestoLines['zh-HK'];
-
   const mottoLinesHtml = data.mottoLines
-    .map((line) => `<span class="qd-motto-line">${escapeHtml(line)}</span>`)
+    .map((line) => `<span class="qd-lm-motto-line">${escapeHtml(line)}</span>`)
     .join('');
 
-  const manifestoLinesHtml = lines
-    .map((line, idx) => {
-      const cls = idx === lines.length - 1 ? 'qd-manifesto-line is-closing' : 'qd-manifesto-line';
-      return `<p class="${cls}">${escapeHtml(line)}</p>`;
+  const manifestoParas = data.manifestoParagraphs[locale] || data.manifestoParagraphs['zh-HK'];
+  const manifestoHtml = manifestoParas
+    .map((segments, idx) => {
+      const cls = idx === manifestoParas.length - 1 ? 'qd-lm-p is-closing' : 'qd-lm-p';
+      return `<p class="${cls}">${renderRichSegments(segments)}</p>`;
     })
     .join('');
 
-  const metricsHtml = data.metrics
-    .map(
-      (item) => `
-        <div class="qd-metric-cell">
-          <strong class="qd-metric-val">${escapeHtml(t(item.value, locale))}</strong>
-          <span class="qd-metric-label">${escapeHtml(t(item.label, locale))}</span>
-        </div>
-      `
-    )
+  const ruleParas = data.quietRulesParagraphs[locale] || data.quietRulesParagraphs['zh-HK'];
+  const rulesHtml = ruleParas
+    .map((segments) => `<p class="qd-lm-p">${renderRichSegments(segments)}</p>`)
     .join('');
 
-  const principlesHtml = data.principles
-    .map(
-      (p) => `
-        <article class="qd-p-cell">
-          <div class="qd-p-index-row">
-            <span class="qd-mono-signal">${escapeHtml(p.no)}</span>
-            <span class="qd-mono-dim">${escapeHtml(p.enKicker)}</span>
-          </div>
-          <h3 class="qd-p-title">${escapeHtml(t(p.title, locale))}</h3>
-          <p class="qd-p-desc">${escapeHtml(t(p.desc, locale))}</p>
-        </article>
-      `
-    )
-    .join('');
-
-  const creatorsHtml = data.creators
-    .map((creator) => {
-      const imgCls = creator.cropBeigeEdge ? 'qd-c-avatar qd-portrait-jun' : 'qd-c-avatar';
-      const linksHtml = creator.links
-        .map(
-          (lnk) => `
-            <a class="qd-inline-link" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">
-              ${escapeHtml(t(lnk.label, locale))}
-            </a>
-          `
-        )
-        .join('');
+  const signaturesHtml = data.signatures
+    .map((sig) => {
+      const imgCls = sig.cropBeigeEdge ? 'qd-lm-avatar-img qd-portrait-jun' : 'qd-lm-avatar-img';
+      const linkHtml = sig.link
+        ? `<a class="qd-lm-sig-link" href="${escapeHtml(sig.link.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t(sig.link.label, locale))}</a>`
+        : '';
 
       return `
-        <article class="qd-c-card">
-          <div class="qd-c-head">
-            <div class="qd-c-frame">
-              <img class="${imgCls}" src="${escapeHtml(creator.avatar)}" alt="${escapeHtml(t(creator.name, locale))}" loading="lazy" />
-            </div>
-            <div class="qd-c-id">
-              <span class="qd-mono-dim">${escapeHtml(creator.code)}</span>
-              <h3>${escapeHtml(t(creator.name, locale))}</h3>
-              <div class="qd-c-role">${escapeHtml(t(creator.role, locale))}</div>
-            </div>
+        <li class="qd-lm-sig">
+          <div class="qd-lm-avatar">
+            <img class="${imgCls}" src="${escapeHtml(sig.avatar)}" alt="${escapeHtml(t(sig.name, locale))}" loading="lazy" />
           </div>
-          <p class="qd-c-bio">${escapeHtml(t(creator.bio, locale))}</p>
-          <div class="qd-c-links">${linksHtml}</div>
-        </article>
+          <div class="qd-lm-sig-copy">
+            <div class="qd-lm-sig-head">
+              <strong class="qd-lm-sig-name">${escapeHtml(t(sig.name, locale))}</strong>
+              ${linkHtml}
+            </div>
+            <p class="qd-lm-sig-bio">${escapeHtml(t(sig.bio, locale))}</p>
+          </div>
+        </li>
       `;
     })
     .join('');
 
   return `
-    <section class="qd-band qd-manifesto-hero" aria-label="Brand Manifesto">
-      <div class="qd-manifesto-topmeta">
-        <span class="qd-eyebrow">${escapeHtml(data.eyebrow)}</span>
-        <span class="qd-status-chip">
-          <i class="qd-signal-dot" aria-hidden="true"></i>
-          <span>${escapeHtml(data.statusLabel)}</span>
-        </span>
-      </div>
+    <div class="qd-lm-canvas">
+      <div class="qd-lm-grid">
+        <aside class="qd-lm-rail" aria-label="Qundao Native Campfire Crest">
+          <div class="qd-lm-totem-wrap">
+            <div class="qd-lm-aura" aria-hidden="true"></div>
+            <div class="qd-lm-chart-grid" aria-hidden="true"></div>
+            <img
+              class="qd-lm-crest"
+              src="/images/qundao-logo-h.svg"
+              alt="${escapeHtml(t(SITE_META.fullTitle, locale))}"
+              width="240"
+              height="240"
+              loading="eager"
+            />
+          </div>
+          <span class="qd-lm-coord">${escapeHtml(data.coordinates)}</span>
+        </aside>
 
-      <h1 class="qd-motto-display">${mottoLinesHtml}</h1>
-      <p class="qd-slogan-sub">${escapeHtml(SITE_META.slogan)}</p>
+        <article class="qd-lm-letter" aria-label="Open Letter Manifesto">
+          <header class="qd-lm-opening">
+            <h1 class="qd-lm-title">${mottoLinesHtml}</h1>
+            <p class="qd-lm-sub">${escapeHtml(SITE_META.slogan)}</p>
+          </header>
 
-      <div class="qd-manifesto-statement">
-        <div class="qd-statement-index">
-          <span class="qd-mono-dim">${escapeHtml(data.statementIndex)}</span>
-          <span class="qd-statement-brand">${escapeHtml(t(SITE_META.fullTitle, locale))}</span>
-        </div>
-        <div class="qd-statement-body">
-          ${manifestoLinesHtml}
-        </div>
-      </div>
+          <section class="qd-lm-section" aria-label="Manifesto">
+            ${manifestoHtml}
+          </section>
 
-      <div class="qd-metrics-strip" aria-label="Community Signals">
-        ${metricsHtml}
-      </div>
-    </section>
+          <hr class="qd-lm-rule" />
 
-    <section class="qd-band" aria-label="Core Principles">
-      <div class="qd-band-head">
-        <h2 class="qd-h2">${escapeHtml(t(data.principlesHeading, locale))}</h2>
-        <span class="qd-mono-dim">01 — 04 · PRINCIPLES</span>
-      </div>
-      <div class="qd-p-grid">
-        ${principlesHtml}
-      </div>
-    </section>
+          <section class="qd-lm-section" aria-label="${escapeHtml(t(data.quietRulesHeading, locale))}">
+            <h2 class="qd-lm-h2">${escapeHtml(t(data.quietRulesHeading, locale))}</h2>
+            ${rulesHtml}
+          </section>
 
-    <section class="qd-band qd-band-last" aria-label="Curators & Co-Creators">
-      <div class="qd-band-head">
-        <h2 class="qd-h2">${escapeHtml(t(data.creatorsHeading, locale))}</h2>
-        <span class="qd-mono-dim">03 · HONG KONG</span>
+          <hr class="qd-lm-rule" />
+
+          <footer class="qd-lm-colophon" aria-label="Colophon">
+            <p class="qd-lm-colophon-lead">${escapeHtml(t(data.colophonLead, locale))}</p>
+            <ul class="qd-lm-sigs">
+              ${signaturesHtml}
+            </ul>
+          </footer>
+        </article>
       </div>
-      <div class="qd-c-grid">
-        ${creatorsHtml}
-      </div>
-    </section>
+    </div>
   `;
 }
 

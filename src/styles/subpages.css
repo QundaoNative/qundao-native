@@ -526,221 +526,328 @@ body.qd-standalone {
   border-radius: var(--radius);
 }
 
+body.qd-standalone[data-stage="manifesto"],
+#subpage-root[data-stage="manifesto"] {
+  background: #08090a;
+  color: #f7f8f8;
+}
+
 /* ============================================================================
-   ISLAND 01 · /manifesto (Restored v3 Grand Swiss Hero + v5 Hairline Principles)
+   ISLAND 01 · /manifesto (Linear /readme Dark Open-Letter Canvas · PR-006 v6)
+   Scoped strictly to [data-stage="manifesto"]; other 3 islands stay light.
    ============================================================================ */
-.qd-manifesto-hero {
-  padding-top: clamp(32px, 4vw, 52px);
-  padding-bottom: clamp(32px, 4vw, 48px);
+.qd-subpage[data-stage="manifesto"] {
+  background: #08090a;
+  color: #f7f8f8;
 }
 
-.qd-manifesto-topmeta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  margin-bottom: clamp(20px, 2.8vw, 32px);
+.qd-subpage[data-stage="manifesto"] .qd-topbar {
+  background: rgba(8, 9, 10, 0.84);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
-.qd-status-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg-surface);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-2);
+.qd-subpage[data-stage="manifesto"] .qd-back-btn {
+  background: rgba(255, 255, 255, 0.03);
+  color: #d0d6e0;
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
-.qd-motto-display {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(2.55rem, 5.7vw, 4.95rem);
-  font-weight: 400;
-  line-height: 1.03;
-  letter-spacing: -0.02em;
-  color: var(--ink);
+.qd-subpage[data-stage="manifesto"] .qd-back-btn:hover {
+  background: #f7f8f8;
+  color: #08090a;
+  border-color: #f7f8f8;
+  box-shadow: 2px 2px 0 var(--signal);
 }
 
-.qd-motto-line {
-  display: block;
+.qd-subpage[data-stage="manifesto"] .qd-nav-link {
+  color: #8a8f98;
 }
 
-.qd-slogan-sub {
-  margin: 18px 0 0;
-  font-family: var(--font-mono);
-  font-size: clamp(11.5px, 1.05vw, 13.5px);
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+.qd-subpage[data-stage="manifesto"] .qd-nav-no {
+  color: #5c616a;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-nav-link:hover,
+.qd-subpage[data-stage="manifesto"] .qd-nav-link.is-active {
+  color: #f7f8f8;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-nav-link.is-active .qd-nav-no {
   color: var(--signal);
 }
 
-.qd-manifesto-statement {
-  margin-top: clamp(28px, 3.6vw, 46px);
-  border-top: 1px solid var(--line-strong);
-  padding: clamp(26px, 3.2vw, 40px) 0 clamp(24px, 3vw, 36px);
+.qd-subpage[data-stage="manifesto"] .qd-locale-switch {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-locale-btn {
+  color: #8a8f98;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-locale-btn:hover {
+  color: #f7f8f8;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-locale-btn.is-active {
+  background: #f7f8f8;
+  color: #08090a;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-locale-sep {
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-mobile-nav {
+  background: #0c0d0f;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-stage-pager {
+  background: #08090a;
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-pager-link .qd-mono-dim {
+  color: #6e737b;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-pager-link strong {
+  color: #e6e8ec;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-pager-link:hover strong {
+  color: #f7f8f8;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-pager-map {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #d0d6e0;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-pager-map:hover {
+  background: #f7f8f8;
+  color: #08090a;
+  border-color: #f7f8f8;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-footer {
+  background: #08090a;
+}
+
+/* Linear /readme Asymmetric 2-Column Open Letter Layout */
+.qd-lm-canvas {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: clamp(56px, 8vh, 96px) var(--pad-x) clamp(88px, 11vh, 136px);
+}
+
+.qd-lm-grid {
   display: grid;
-  grid-template-columns: minmax(180px, 3.5fr) minmax(0, 8.5fr);
-  gap: 20px clamp(24px, 4vw, 56px);
+  grid-template-columns: minmax(280px, 38%) minmax(0, 62%);
+  gap: clamp(40px, 6vw, 96px);
   align-items: start;
 }
 
-.qd-statement-index {
+.qd-lm-rail {
+  position: sticky;
+  top: 18vh;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding-top: 6px;
+  align-items: center;
+  gap: 20px;
 }
 
-.qd-statement-brand {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-  color: var(--ink-2);
-}
-
-.qd-statement-body {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.qd-manifesto-line {
-  margin: 0;
-  font-size: clamp(1.06rem, 1.38vw, 1.26rem);
-  line-height: 1.76;
-  font-weight: 500;
-  color: var(--ink);
-  letter-spacing: -0.005em;
-}
-
-.qd-manifesto-line.is-closing {
-  color: var(--ink);
-  font-weight: 700;
-  padding-left: 14px;
-  border-left: 2px solid var(--signal);
-}
-
-/* Standalone Minimalist 4-Column Hairline Metrics Strip */
-.qd-metrics-strip {
-  margin-top: 8px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.qd-metric-cell {
-  padding: 18px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.qd-metric-cell:first-child {
-  padding-left: 0;
-}
-
-.qd-metric-cell + .qd-metric-cell {
-  border-left: 1px solid var(--line);
-}
-
-.qd-metric-val {
-  font-family: var(--font-display);
-  font-size: clamp(1rem, 1.35vw, 1.2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.qd-metric-label {
-  font-size: 12px;
-  color: var(--ink-2);
-}
-
-/* Core Principles · 4-Column Swiss 1px Hairline Index Grid (No Gray Boxes) */
-.qd-p-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px 28px;
-}
-
-.qd-p-cell {
-  border-top: 1px solid var(--line-strong);
-  padding-top: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.qd-p-index-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.qd-p-index-row .qd-mono-dim {
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-align: right;
-}
-
-.qd-p-title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 15.5px;
-  font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: -0.015em;
-  color: var(--ink);
-}
-
-.qd-p-desc {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.68;
-  color: var(--ink-2);
-}
-
-/* Curators & Co-Creators · Minimalist 3-Col Hairline Editorial Grid */
-.qd-c-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px 32px;
-}
-
-.qd-c-card {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.qd-c-head {
+.qd-lm-totem-wrap {
+  position: relative;
+  width: 320px;
+  height: 320px;
   display: flex;
   align-items: center;
+  justify-content: center;
+}
+
+.qd-lm-aura {
+  position: absolute;
+  inset: -28px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(232, 93, 63, 0.17) 0%,
+    rgba(223, 180, 89, 0.095) 36%,
+    rgba(8, 9, 10, 0) 68%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+  animation: qd-lm-breathe 5.6s ease-in-out infinite;
+}
+
+.qd-lm-chart-grid {
+  position: absolute;
+  inset: -12px;
+  background-image:
+    linear-gradient(to right, rgba(223, 180, 89, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(223, 180, 89, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.72) 0%, transparent 68%);
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.72) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+@keyframes qd-lm-breathe {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.qd-lm-crest {
+  position: relative;
+  z-index: 1;
+  width: 236px;
+  height: 236px;
+  display: block;
+  border-radius: 50%;
+  filter: drop-shadow(0 18px 44px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 28px rgba(232, 93, 63, 0.14));
+}
+
+.qd-lm-coord {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(223, 180, 89, 0.56);
+}
+
+/* Right Single-Column Open Letter (Linear-proportioned narrow column, zero CJK widow) */
+.qd-lm-letter {
+  width: min(100%, 596px);
+  display: flex;
+  flex-direction: column;
+}
+
+.qd-lm-opening {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 44px;
+}
+
+.qd-lm-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 3.7vw, 3.35rem);
+  font-weight: 400;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  color: #f7f8f8;
+}
+
+.qd-lm-motto-line {
+  display: block;
+}
+
+.qd-lm-sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(223, 180, 89, 0.72);
+}
+
+.qd-lm-section {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.qd-lm-h2 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.2vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #f7f8f8;
+}
+
+.qd-lm-p {
+  margin: 0;
+  font-size: 17.5px;
+  line-height: 1.85;
+  font-weight: 400;
+  color: #9ba1a6;
+  letter-spacing: 0.005em;
+}
+
+.qd-lm-p.is-closing {
+  margin-top: 4px;
+}
+
+.qd-lm-hi {
+  color: #f7f8f8;
+  font-weight: 500;
+}
+
+.qd-lm-rule {
+  border: 0;
+  height: 1px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 56px 0;
+}
+
+/* Minimalist Linear Colophon / Signatures (Zero Boxes, Zero Cards) */
+.qd-lm-colophon {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.qd-lm-colophon-lead {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: #6e737b;
+}
+
+.qd-lm-sigs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.qd-lm-sig {
+  display: flex;
+  align-items: flex-start;
   gap: 14px;
 }
 
-.qd-c-frame {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
+.qd-lm-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg-surface);
+  flex-shrink: 0;
+  margin-top: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141618;
 }
 
-.qd-c-avatar {
+.qd-lm-avatar-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -752,39 +859,49 @@ body.qd-standalone {
   transform-origin: center center;
 }
 
-.qd-c-id {
+.qd-lm-sig-copy {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
 }
 
-.qd-c-id h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.qd-c-role {
-  font-size: 12px;
-  color: var(--ink-2);
-}
-
-.qd-c-bio {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.66;
-  color: var(--ink-2);
-  flex: 1;
-}
-
-.qd-c-links {
+.qd-lm-sig-head {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  align-items: baseline;
+  gap: 12px;
   flex-wrap: wrap;
+}
+
+.qd-lm-sig-name {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #f7f8f8;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-lm-sig-link {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #6e737b;
+  transition: color 140ms ease;
+}
+
+.qd-subpage[data-stage="manifesto"] .qd-lm-sig-link:hover {
+  color: #dfb459;
+}
+
+.qd-lm-sig-bio {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.66;
+  color: #8a9096;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qd-lm-aura {
+    animation: none;
+  }
 }
 
 /* ============================================================================
@@ -2535,30 +2652,28 @@ body.qd-standalone {
     grid-template-columns: 1fr;
   }
 
-  .qd-manifesto-statement {
+  .qd-lm-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 36px;
   }
 
-  .qd-metrics-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .qd-lm-rail {
+    position: static;
+    gap: 12px;
   }
 
-  .qd-metric-cell {
-    padding: 14px 16px;
+  .qd-lm-totem-wrap {
+    width: 196px;
+    height: 196px;
   }
 
-  .qd-metric-cell:nth-child(odd) {
-    border-left: 0;
-    padding-left: 0;
+  .qd-lm-crest {
+    width: 152px;
+    height: 152px;
   }
 
-  .qd-metric-cell:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-  }
-
-  .qd-c-grid {
-    grid-template-columns: 1fr;
+  .qd-lm-letter {
+    margin-inline: auto;
   }
 }
 
@@ -2648,6 +2763,34 @@ body.qd-standalone {
   .qd-ex-item.is-triptych .qd-ex-media {
     aspect-ratio: 16 / 10;
     height: auto;
+  }
+
+  .qd-lm-canvas {
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+
+  .qd-lm-totem-wrap {
+    width: 176px;
+    height: 176px;
+  }
+
+  .qd-lm-crest {
+    width: 136px;
+    height: 136px;
+  }
+
+  .qd-lm-opening {
+    margin-bottom: 32px;
+  }
+
+  .qd-lm-p {
+    font-size: 16px;
+    line-height: 1.82;
+  }
+
+  .qd-lm-rule {
+    margin: 40px 0;
   }
 
   .qd-reader-p {

@@ -254,204 +254,161 @@ export const UI_COPY = {
 };
 
 /* ============================================================================
-   ISLAND 01 · /manifesto
+   ISLAND 01 · /manifesto (Linear /readme Dark Open-Letter Manifesto · PR-006 v6)
+   Copy verified verbatim from bot:诗人 (QA P0=0)
    ============================================================================ */
 export const MANIFESTO_DATA = {
-  eyebrow: '01 / MANIFESTO',
-  statusLabel: 'HONG KONG · 22.28°N',
-  statementIndex: 'STATEMENT · 01',
+  coordinates: '22.28°N · HONG KONG',
   mottoLines: ['The future is artificial.', 'The connection is human.'],
-  /* Verbatim locked manifesto lines (zh-HK locked character-for-character) */
-  manifestoLines: {
+  /* Verbatim locked 5-paragraph manifesto with exact highlight spans */
+  manifestoParagraphs: {
     'zh-HK': [
-      '在AI時代，我們不應成為一座座孤島，更不應成為等待被AI取代的工具人。',
-      '我們希望連結每一位AI創造者，在科技飛速發展的時代，重新建立人與人之間的連結。',
-      '在這裡，你可以找到志同道合的創作夥伴、啟發彼此的同行者，以及那些願意相信你天馬行空的想法，並陪你一起實現的人。',
-      '我們相信，人與人之間的溫暖始終無價。',
-      '在這個時代，尤其如此。',
+      [{ text: '在AI時代，我們不應成為一座座孤島，更不應成為等待被AI取代的工具人。' }],
+      [
+        { text: '我們希望連結每一位AI創造者，在科技飛速發展的時代，' },
+        { text: '重新建立人與人之間的連結', hi: true },
+        { text: '。' },
+      ],
+      [{ text: '在這裡，你可以找到志同道合的創作夥伴、啟發彼此的同行者，以及那些願意相信你天馬行空的想法，並陪你一起實現的人。' }],
+      [
+        { text: '我們相信，' },
+        { text: '人與人之間的溫暖始終無價', hi: true },
+        { text: '。' },
+      ],
+      [{ text: '在這個時代，尤其如此。', hi: true }],
     ],
     'zh-CN': [
-      '在AI时代，我们不应成为一座座孤岛，更不应成为等待被AI取代的工具人。',
-      '我们希望连接每一位AI创造者，在科技飞速发展的时代，重新建立人与人之间的连接。',
-      '在这里，你可以找到志同道合的创作伙伴、启发彼此的同行者，以及那些愿意相信你天马行空的想法，并陪你一起实现的人。',
-      '我们相信，人与人之间的温暖始终无价。',
-      '在这个时代，尤其如此。',
+      [{ text: '在AI时代，我们不应成为一座座孤岛，更不应成为等待被AI取代的工具人。' }],
+      [
+        { text: '我们希望连接每一位AI创造者，在科技飞速发展的时代，' },
+        { text: '重新建立人与人之间的连接', hi: true },
+        { text: '。' },
+      ],
+      [{ text: '在这里，你可以找到志同道合的创作伙伴、启发彼此的同行者，以及那些愿意相信你天马行空的想法，并陪你一起实现的人。' }],
+      [
+        { text: '我们相信，' },
+        { text: '人与人之间的温暖始终无价', hi: true },
+        { text: '。' },
+      ],
+      [{ text: '在这个时代，尤其如此。', hi: true }],
     ],
     en: [
-      'In the age of AI, none of us should become isolated islands—nor wait passively to be reduced to replaceable tools.',
-      'We bring AI builders and creators together to rebuild genuine human connection amid rapid technological change.',
-      'Here, you meet kindred collaborators, peers who sharpen your thinking, and people willing to take your wildest ideas seriously—and build them alongside you.',
-      'We believe human warmth remains priceless.',
-      'In this era, more than ever.',
+      [{ text: 'In the age of AI, none of us should become isolated islands—nor wait passively to be reduced to replaceable tools.' }],
+      [
+        { text: 'We bring AI creators together to ' },
+        { text: 'rebuild genuine human connection', hi: true },
+        { text: ' amid rapid technological change.' },
+      ],
+      [{ text: 'Here, you meet kindred collaborators, peers who sharpen your thinking, and people willing to believe in your wildest ideas—and build them alongside you.' }],
+      [
+        { text: 'We believe ' },
+        { text: 'human warmth remains priceless', hi: true },
+        { text: '.' },
+      ],
+      [{ text: 'In this era, more than ever.', hi: true }],
     ],
   },
-  metrics: [
-    {
-      value: '100+ Builders',
-      label: { 'zh-HK': '在港活躍同行者', 'zh-CN': '在港活跃同行者', en: 'Active HK Peers' },
-    },
-    {
-      value: { 'zh-HK': '05 期', 'zh-CN': '05 期', en: '05 Editions' },
-      label: { 'zh-HK': '已歸檔銅鑼灣現場', 'zh-CN': '已归档铜锣湾现场', en: 'Causeway Bay Nights' },
-    },
-    {
-      value: 'Hong Kong',
-      label: { 'zh-HK': '22.28°N · 銅鑼灣', 'zh-CN': '22.28°N · 铜锣湾', en: '22.28°N · Causeway Bay' },
-    },
-    {
-      value: { 'zh-HK': '0 硬銷', 'zh-CN': '0 硬销', en: '0 Hard-Sell' },
-      label: { 'zh-HK': '零推銷與焦慮賣課', 'zh-CN': '零推销与焦虑卖课', en: 'Zero Pitches' },
-    },
-  ],
-  principlesHeading: {
-    'zh-HK': '核心原則',
-    'zh-CN': '核心原则',
-    en: 'Core Principles',
+  /* Section 2 · A Few Quiet Rules (Linear open-letter note, zero cards/numbers) */
+  quietRulesHeading: {
+    'zh-HK': '幾句簡單的約定',
+    'zh-CN': '几句简单的约定',
+    en: 'A Few Quiet Rules',
   },
-  principles: [
-    {
-      no: '01',
-      enKicker: 'Builders, Not Bystanders',
-      title: {
-        'zh-HK': '創造者，而非工具人',
-        'zh-CN': '创造者，而非工具人',
-        en: 'Builders, Not Bystanders',
-      },
-      desc: {
-        'zh-HK': '我們聚在一起不是為了焦慮「AI 會不會取代我」，而是帶著問題意識動手把想法做成真實可跑的產品、Agent 與工作流。',
-        'zh-CN': '我们聚在一起不是为了焦虑「AI 会不会取代我」，而是带着问题意识动手把想法做成真实可跑的产品、Agent 与工作流。',
-        en: 'We gather not to dwell on whether AI will replace us, but to bring sharp questions and turn ideas into real products, agents, and live workflows.',
-      },
-    },
-    {
-      no: '02',
-      enKicker: 'Workshop × AI Night Club',
-      title: {
-        'zh-HK': '雙軌現場：實戰與夜談',
-        'zh-CN': '双轨现场：实战与夜谈',
-        en: 'Dual-Track Rooms: Workshop × Night Club',
-      },
-      desc: {
-        'zh-HK': '一條線是打開電腦、當場跑通工具的「實戰 Workshop」；一條線是卸下頭銜、跨行業坦誠碰撞的「AI Night Club」——零賣課、零焦慮話術、零名片應酬。',
-        'zh-CN': '一条线是打开电脑、当场跑通工具的「实战 Workshop」；一条线是卸下头衔、跨行业坦诚碰撞的「AI Night Club」——零卖课、零焦虑话术、零名片应酬。',
-        en: 'One track is hands-on Workshops where laptops open and tools ship on site; the other is AI Night Club for candid, title-free dialogue—zero upsells, zero anxiety rhetoric, zero badge-scanning.',
-      },
-    },
-    {
-      no: '03',
-      enKicker: 'Real Work, Shared Openly',
-      title: {
-        'zh-HK': '真實作品，開源沉澱',
-        'zh-CN': '真实作品，开源沉淀',
-        en: 'Real Work, Shared Openly',
-      },
-      desc: {
-        'zh-HK': '現場只聊真正在跑的案例、半成品與真實踩坑，不唸空洞 PPT；有價值的實踐與工具持續寫成手記或開源沉澱，讓每次相聚留下可複用的痕跡。',
-        'zh-CN': '现场只聊真正在跑的案例、半成品与真实踩坑，不念空洞 PPT；有价值的实践与工具持续写成手记或开源沉淀，让每次相聚留下可复用的痕迹。',
-        en: 'We share live workflows, rough prototypes, and honest pitfalls instead of hollow slides—distilling durable takeaways into open-source tools and published field notes.',
-      },
-    },
-    {
-      no: '04',
-      enKicker: 'Human Connection First',
-      title: {
-        'zh-HK': '先成同行者，再談連接',
-        'zh-CN': '先成同行者，再谈连接',
-        en: 'Human Connection First',
-      },
-      desc: {
-        'zh-HK': '模型每天都在迭代，但願意相信你天馬行空、並陪你一起實現的人始終稀缺。我們在香港用長期、高信任的線下場域，把一座座孤島連成群島。',
-        'zh-CN': '模型每天都在迭代，但愿意相信你天马行空、并陪你一起实现的人始终稀缺。我们在香港用长期、高信任的线下场域，把一座座孤岛连成群岛。',
-        en: 'Models evolve every week, yet people willing to take your wildest ideas seriously—and build alongside you—remain rare. We cultivate long-term, high-trust spaces in Hong Kong that turn isolated islands into an archipelago.',
-      },
-    },
-  ],
-  creatorsHeading: {
-    'zh-HK': '主理人與共創者',
-    'zh-CN': '主理人与共创者',
-    en: 'Curators & Co-Creators',
+  quietRulesParagraphs: {
+    'zh-HK': [
+      [{ text: '這裡沒有現場推銷，也沒有拿來兜售的標準答案。' }],
+      [{ text: '這裡也不是靠頭銜與資歷交換資源的商務 BD 局——把名片和權威光環留在門外，坐下來只聊你正在親手做的事。' }],
+      [{ text: '無論你寫代碼、做內容還是跑實業，只要是對新變化保持好奇、正在真實動手的 AI Native 青年，都歡迎平等入座，聊最真實的問題。' }],
+      [
+        { text: '模型幾乎每天都在刷新，但願意聽你聊奇思妙想、並肩走一程的人始終稀缺。在這個時代，' },
+        { text: '人與人之間的相遇，比任何工具都珍貴', hi: true },
+        { text: '。' },
+      ],
+    ],
+    'zh-CN': [
+      [{ text: '这里没有现场推销，也没有拿来兜售的标准答案。' }],
+      [{ text: '这里也不是靠头衔与资历交换资源的商务 BD 局——把名片和权威光环留在门外，坐下来只聊你正在亲手做的事。' }],
+      [{ text: '无论你写代码、做内容还是跑实业，只要是对新变化保持好奇、正在真实动手的 AI Native 青年，都欢迎平等入座，聊最真实的问题。' }],
+      [
+        { text: '模型几乎每天都在刷新，但愿意听你聊奇思妙想、并肩走一程的人始终稀缺。在这个时代，' },
+        { text: '人与人之间的相遇，比任何工具都珍贵', hi: true },
+        { text: '。' },
+      ],
+    ],
+    en: [
+      [{ text: 'No stage pitches here, and no packaged answers for sale.' }],
+      [{ text: 'This is not a networking room for status, titles, or polished BD decks. Leave the resume at the door—here, we meet each other through what we are actually building.' }],
+      [{ text: 'Whether you write code, shape stories, or run a business, if you are an AI Native mind staying curious and making things for real, you have an equal seat at the table.' }],
+      [
+        { text: 'Models update almost every day, yet people who listen to your wildest ideas and build beside you remain rare. In this era, ' },
+        { text: 'genuine human connection is worth more than any tool', hi: true },
+        { text: '.' },
+      ],
+    ],
   },
-  creators: [
+  /* Section 3 · Linear Colophon / Signed by */
+  colophonLead: {
+    'zh-HK': '寫於香港銅鑼灣 · 22.28°N —— 群島 Native 共同發起與維護',
+    'zh-CN': '写于香港铜锣湾 · 22.28°N —— 群岛 Native 共同发起与维护',
+    en: 'Written in Causeway Bay, Hong Kong · 22.28°N — Initiated & maintained by Qundao Native',
+  },
+  signatures: [
     {
       id: 'jun',
-      code: 'CURATOR · CUHK',
       name: {
         'zh-HK': 'Jun · 詩人程序員',
         'zh-CN': 'Jun · 诗人程序员',
         en: 'Jun · Poet Coder',
       },
-      role: {
-        'zh-HK': '核心發起人 · AI Builder',
-        'zh-CN': '核心发起人 · AI Builder',
-        en: 'Initiator · AI Builder',
-      },
       avatar: '/images/host-jun.webp',
       cropBeigeEdge: true,
       bio: {
-        'zh-HK': 'Vibe Working 與開源工具實踐者，負責群島技術架構、開放麥主持與社群開源 Skill 沉澱。',
-        'zh-CN': 'Vibe Working 与开源工具实践者，负责群岛技术架构、开放麦主持与社群开源 Skill 沉淀。',
-        en: 'Vibe Working & open-source practitioner leading technical architecture, Open Mic hosting, and community Skills.',
+        'zh-HK': '群島 Native 發起人。寫代碼、搭工作流，也喜歡在深夜把有趣的人聚到同一張桌前。',
+        'zh-CN': '群岛 Native 发起人。写代码、搭工作流，也喜欢在深夜把有趣的人聚到同一张桌前。',
+        en: 'Initiator of Qundao Native. Writes code, builds workflows, and gathers curious minds around late-night tables.',
       },
-      links: [
-        {
-          label: { 'zh-HK': '小紅書 ↗', 'zh-CN': '小红书 ↗', en: 'RedNote ↗' },
-          url: 'https://www.xiaohongshu.com/user/profile/5b40fe744eacab72c9f480ef',
-        },
-      ],
+      link: {
+        label: { 'zh-HK': '小紅書 ↗', 'zh-CN': '小红书 ↗', en: 'RedNote ↗' },
+        url: 'https://www.xiaohongshu.com/user/profile/5b40fe744eacab72c9f480ef',
+      },
     },
     {
       id: 'shu',
-      code: 'CO-CREATOR · CITYU',
       name: {
         'zh-HK': 'Lorraine · 是樹小姐',
         'zh-CN': 'Lorraine · 是树小姐',
-        en: 'Lorraine · Shu',
-      },
-      role: {
-        'zh-HK': '共創主理 · 實戰 Workshop 主講',
-        'zh-CN': '共创主理 · 实战 Workshop 主讲',
-        en: 'Co-Creator · Workshop Lead',
+        en: 'Lorraine',
       },
       avatar: '/images/host-shu.webp',
       cropBeigeEdge: false,
       bio: {
-        'zh-HK': 'AI Native 零基礎實戰 Workshop 主講，將 Cursor / Agent 工作流拆解為跨行業可上手工具。',
-        'zh-CN': 'AI Native 零基础实战 Workshop 主讲，将 Cursor / Agent 工作流拆解为跨行业可上手工具。',
-        en: 'Hands-on AI Workshop lead turning Cursor and Agent workflows into approachable tools across disciplines.',
+        'zh-HK': '共創主理、實戰 Workshop 主講。把複雜的 AI 工具鏈拆成跨行業都能立刻上手的真實案例。',
+        'zh-CN': '共创主理、实战 Workshop 主讲。把复杂的 AI 工具链拆成跨行业都能立刻上手的真实案例。',
+        en: 'Co-curator & Workshop lead. Turns complex AI toolchains into hands-on workflows anyone across industries can use.',
       },
-      links: [
-        {
-          label: { 'zh-HK': '小紅書 ↗', 'zh-CN': '小红书 ↗', en: 'RedNote ↗' },
-          url: 'https://www.xiaohongshu.com/user/profile/5aedc03311be1057eee37331',
-        },
-      ],
+      link: {
+        label: { 'zh-HK': '小紅書 ↗', 'zh-CN': '小红书 ↗', en: 'RedNote ↗' },
+        url: 'https://www.xiaohongshu.com/user/profile/5aedc03311be1057eee37331',
+      },
     },
     {
       id: 'hk',
-      code: 'LOCAL NODE · HK',
       name: {
-        'zh-HK': 'HK 活動 · 本地生態節點',
-        'zh-CN': 'HK 活动 · 本地生态节点',
-        en: 'HK Events · Local Node',
-      },
-      role: {
-        'zh-HK': '本地青年網絡 · 場域聯動',
-        'zh-CN': '本地青年网络 · 场域联动',
-        en: 'Local Youth Network · Venues',
+        'zh-HK': 'HK 活動',
+        'zh-CN': 'HK 活动',
+        en: 'HK Local Node',
       },
       avatar: '/images/host-hk.webp',
       cropBeigeEdge: false,
       bio: {
-        'zh-HK': '深耕香港本地青年線下網絡與銅鑼灣合作空間聯動，連接跨背景港漂與本地創作者。',
-        'zh-CN': '深耕香港本地青年线下网络与铜锣湾合作空间联动，连接跨背景港漂与本地创作者。',
-        en: 'Stewarding Hong Kong youth networks and Causeway Bay partner spaces for cross-industry gatherings.',
+        'zh-HK': '香港本地生態共創節點。連結香港青年網絡與城市線下空間，把散落的實幹者帶到同一個現場。',
+        'zh-CN': '香港本地生态共创节点。连接香港青年网络与城市线下空间，把散落的实干者带到同一个现场。',
+        en: 'Hong Kong local ecosystem node. Connects youth networks and city spaces to bring scattered builders into one room.',
       },
-      links: [
-        {
-          label: { 'zh-HK': '小紅書 ↗', 'zh-CN': '小红书 ↗', en: 'RedNote ↗' },
-          url: 'https://www.xiaohongshu.com/user/profile/62581a10000000001000e836',
-        },
-      ],
+      link: {
+        label: { 'zh-HK': '小紅書 ↗', 'zh-CN': '小红书 ↗', en: 'RedNote ↗' },
+        url: 'https://www.xiaohongshu.com/user/profile/62581a10000000001000e836',
+      },
     },
   ],
 };
