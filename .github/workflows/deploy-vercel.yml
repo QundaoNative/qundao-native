@@ -22,14 +22,14 @@ jobs:
       VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Verify Vercel credentials
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN || secrets.VERCEL }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::error::Missing repository secret VERCEL_TOKEN. Add it in GitHub Repo Settings -> Secrets and variables -> Actions -> Secrets, then re-run this workflow."
+            echo "::error::Missing repository secret VERCEL_TOKEN (or VERCEL). Add it in GitHub Repo Settings -> Secrets and variables -> Actions -> Secrets, then re-run this workflow."
             exit 1
           fi
           if [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
@@ -48,7 +48,7 @@ jobs:
 
       - name: Pull Vercel Environment Information
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN || secrets.VERCEL }}
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
             vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
@@ -58,7 +58,7 @@ jobs:
 
       - name: Build Project Artifacts
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN || secrets.VERCEL }}
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
             vercel build --prod --token="$VERCEL_TOKEN"
@@ -69,7 +69,7 @@ jobs:
       - name: Deploy Project Artifacts to Vercel
         id: deploy
         env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN || secrets.VERCEL }}
         run: |
           if [ "${{ github.event_name }}" != "pull_request" ] && [ "${{ github.ref }}" = "refs/heads/main" ]; then
             DEPLOY_URL=$(vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN")
