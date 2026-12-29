@@ -29,6 +29,7 @@ const FORBIDDEN_PATTERNS = [
   { label: '历史不合规图片/原型域名', regex: /event-bar-night|event-speaker-drink|hk-ai-night-invite/gi },
   { label: '旧版占位邮箱(hello@qundao.world)', regex: /hello@qundao\.world/gi },
   { label: '废弃旧路由链接', regex: /href="\/(?:programs|open-source|join|ecosystem)"/gi },
+  { label: '虚构仓库死链(github.com/QundaoNative)', regex: /github\.com\/QundaoNative/gi },
 ];
 
 const SUBPAGE_AND_CONFIG_FILES = [

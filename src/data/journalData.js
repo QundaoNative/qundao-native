@@ -105,9 +105,9 @@ export const JOURNAL_ISSUES = [
       {
         type: 'paragraph',
         text: {
-          'zh-HK': '五期之後，從首期 AI × 自媒體現場開源剪視頻 Skill，到 Vol.02 首次開放麥、Vol.03 23 人滿座實操 Workshop、Vol.04 八位跨行業實踐者深挖真實工作流，再到 Vol.05 聖誕特別場 24 人滿場——我們越來越確認，這座城市最缺的不是又一場販賣焦慮的活動，而是一個卸下頭銜、能把半成品直接攤在桌上討論的真實場域。',
-          'zh-CN': '五期之后，从首期 AI × 自媒体现场开源剪视频 Skill，到 Vol.02 首次开放麦、Vol.03 23 人满座实操 Workshop、Vol.04 八位跨行业实践者深挖真实工作流，再到 Vol.05 圣诞特别场 24 人满场——我们越来越确认，这座城市最缺的不是又一场贩卖焦虑的活动，而是一个卸下头衔、能把半成品直接摊在桌上讨论的真实场域。',
-          en: 'Five editions later—from open-sourcing a video workflow Skill on Night One, to our Vol.02 Open Mic, a 23-seat hands-on Workshop in Vol.03, eight cross-industry builders in Vol.04, and a 24-seat holiday special in Vol.05—one conviction stands out: Hong Kong does not need another anxiety-driven pitch room, but a high-trust table where real work can be shared candidly.',
+          'zh-HK': '五期之後，從首期 AI × 自媒體現場開源剪視頻 Skill，到 Vol.02 首次開放麥、Vol.03 23 人滿座實操 Workshop、Vol.04 八位跨行業實踐者深挖真實工作流，再到 Vol.05 聖誕限定實戰場——我們越來越確認，這座城市最缺的不是又一場販賣焦慮的活動，而是一個卸下頭銜、能把半成品直接攤在桌上討論的真實場域。',
+          'zh-CN': '五期之后，从首期 AI × 自媒体现场开源剪视频 Skill，到 Vol.02 首次开放麦、Vol.03 23 人满座实操 Workshop、Vol.04 八位跨行业实践者深挖真实工作流，再到 Vol.05 圣诞限定实战场——我们越来越确认，这座城市最缺的不是又一场贩卖焦虑的活动，而是一个卸下头衔、能把半成品直接摊在桌上讨论的真实场域。',
+          en: 'Five editions later—from open-sourcing a video workflow Skill on Night One, to our Vol.02 Open Mic, a 23-seat hands-on Workshop in Vol.03, eight cross-industry builders in Vol.04, and our Vol.05 holiday special Workshop—one conviction stands out: Hong Kong does not need another anxiety-driven pitch room, but a high-trust table where real work can be shared candidly.',
         },
       },
       {
@@ -202,9 +202,9 @@ export const JOURNAL_ISSUES = [
       en: 'Distilled from Vol.04 Open Mic (Dec 2, 2026): eight Hong Kong practitioners across law, finance, insurance, manufacturing, ML, and biotech research share systems actually running in production.',
     },
     excerpt: {
-      'zh-HK': '沒有一場分享停留在「模型跑分」。從用 Notion 做唯一底座的個人系統、零代碼打樣 60 款瓷器桌遊、停用舊 ERP 的珠寶企業重構，到「組長制 + 審做分離」的多 Agent 治理，這晚濃縮了香港一線最真實的落地切片。',
-      'zh-CN': '没有一场分享停留在「模型跑分」。从用 Notion 做唯一底座的个人系统、零代码打样 60 款瓷器桌游、停用旧 ERP 的珠宝企业重构，到「组长制 + 审做分离」的多 Agent 治理，这晚浓缩了香港一线最真实的落地切片。',
-      en: 'Not a single talk dwelled on abstract benchmarks. From Notion-backed personal OS designs and zero-code tabletop prototyping to replacing a legacy ERP and governing multi-agent teams, Vol.04 mapped real production patterns.',
+      'zh-HK': '從 Notion 個人底座、零代碼桌遊、自建珠寶進銷存到多 Agent 治理，記錄香港一線真實落地切片。',
+      'zh-CN': '从 Notion 个人底座、零代码桌游、自建珠宝进销存到多 Agent 治理，记录香港一线真实落地切片。',
+      en: 'From Notion personal OS and zero-code tabletop builds to custom ERP and multi-agent governance in Hong Kong.',
     },
     cover: {
       type: 'photo',
@@ -334,9 +334,9 @@ export const JOURNAL_ISSUES = [
       en: 'No stage hierarchy, slides optional, zero stiff icebreakers—how Vol.02 established the signature Open Mic rhythm behind AI Night Club.',
     },
     excerpt: {
-      'zh-HK': '傳統技術聚會最容易變成「一人在台上念投影片、二十人在台下滑手機」。Vol.02 我們第一次徹底改用開放麥：7 位不同行業實踐者輪番在十餘分鐘內亮出真正在跑的自研小工具，把距離感一次拆掉。',
-      'zh-CN': '传统技术聚会最容易变成「一人在台上念投影片、二十人在台下滑手机」。Vol.02 我们第一次彻底改用开放麦：7 位不同行业实践者轮番在十余分钟内亮出真正在跑的自研小工具，把距离感一次拆掉。',
-      en: 'Conventional tech meetups often turn into one person reading slides while twenty scroll their phones. In Vol.02 we flipped the room to Open Mic: seven cross-industry practitioners demoing live tools in crisp ten-minute slots.',
+      'zh-HK': '不設講台、免強制 PPT：7 位跨行業實踐者輪番打開真實終端與自研工具，跑通開放麥節奏。',
+      'zh-CN': '不设讲台、免强制 PPT：7 位跨行业实践者轮番打开真实终端与自研工具，跑通开放麦节奏。',
+      en: 'No stage, slides optional: 7 cross-industry builders opened live terminals and custom tools to set our Open Mic cadence.',
     },
     cover: {
       type: 'photo',
@@ -437,9 +437,9 @@ export const JOURNAL_ISSUES = [
       en: 'Lessons from our 23-seat Vol.03 lab: zero upsells, zero macro slide decks—a three-stage cadence that gets cross-industry newcomers shipping working Cursor and Agent workflows in 120 minutes.',
     },
     excerpt: {
-      'zh-HK': '多數人學 AI 工具卡死的並不是「不會寫高級提示詞」，而是前 20 分鐘的環境報錯與缺少一個真實可跑的起手任務。這篇方法論完整拆解我們在 Vol.03 驗證過的三段式 Workshop 結構。',
-      'zh-CN': '多数人学 AI 工具卡死的并不是「不会写高级提示词」，而是前 20 分钟的环境报错与缺少一个真实可跑的起手任务。这篇方法论完整拆解我们在 Vol.03 验证过的三段式 Workshop 结构。',
-      en: 'Most beginners do not stall on advanced prompting—they stall in the first twenty minutes of environment errors without a concrete starter task. Here is the three-stage lab blueprint we validated in Vol.03.',
+      'zh-HK': '拆解 Vol.03 23 人滿座實操的三段式節奏，幫跨行業新手在兩小時內跨過環境門檻、親手跑通流程。',
+      'zh-CN': '拆解 Vol.03 23 人满座实操的三段式节奏，帮跨行业新手在两小时内跨过环境门槛、亲手跑通流程。',
+      en: 'How our three-stage Vol.03 lab helped 23 laptop-bearing peers clear setup friction and ship live workflows in 120 minutes.',
     },
     cover: {
       type: 'geometric',

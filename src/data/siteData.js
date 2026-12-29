@@ -39,7 +39,6 @@ export const SITE_META = {
   coordinates: '22.28°N · HONG KONG',
   wechatId: 'PoetCoderJun',
   email: 'huzujun1024@gmail.com',
-  githubOrgUrl: 'https://github.com/QundaoNative',
 };
 
 export const STAGE_ORDER = ['manifesto', 'field-notes', 'journal', 'connect'];
@@ -398,10 +397,6 @@ export const MANIFESTO_DATA = {
           label: { 'zh-HK': '小紅書 ↗', 'zh-CN': '小红书 ↗', en: 'RedNote ↗' },
           url: 'https://www.xiaohongshu.com/user/profile/5b40fe744eacab72c9f480ef',
         },
-        {
-          label: { 'zh-HK': 'GitHub ↗', 'zh-CN': 'GitHub ↗', en: 'GitHub ↗' },
-          url: 'https://github.com/QundaoNative',
-        },
       ],
     },
     {
@@ -485,12 +480,12 @@ export const FIELD_NOTES_DATA = {
     {
       id: 'vol-05',
       vol: 'VOL.05',
-      fig: 'FIG.05 · 24 PAX',
+      fig: 'FIG.05 · WORKSHOP',
       track: 'workshop',
       trackLabel: { 'zh-HK': '實戰 Workshop', 'zh-CN': '实战 Workshop', en: 'Workshop' },
-      date: '2026.12.25',
+      date: '2026.12.23',
       location: { 'zh-HK': '香港銅鑼灣', 'zh-CN': '香港铜锣湾', en: 'Causeway Bay, HK' },
-      attendance: { 'zh-HK': '24 人滿場', 'zh-CN': '24 人满场', en: '24 Full House' },
+      attendance: { 'zh-HK': '聖誕限定場', 'zh-CN': '圣诞限定场', en: 'Holiday Special' },
       photo: '/images/event-after-chat.jpg',
       title: {
         'zh-HK': '聖誕特別場｜AI 商業短片工作流實戰',
@@ -498,14 +493,14 @@ export const FIELD_NOTES_DATA = {
         en: 'Holiday Special · AI Commercial Short Film',
       },
       summary: {
-        'zh-HK': '特邀全網播放互動 5500 萬+、入圍北影節／可靈商業短片大賽創作者 @Benny王宇 拆解商業 AI 短片敘事與分鏡全流程，24 位同行者滿場共創。',
-        'zh-CN': '特邀全网播放互动 5500 万+、入围北影节／可灵商业短片大赛创作者 @Benny王宇 拆解商业 AI 短片叙事与分镜全流程，24 位同行者满场共创。',
-        en: 'Guest creator @BennyWangYu (55M+ reach, BJIFF & Kling finalist) broke down commercial AI short-film narrative and storyboarding in a full-house 24-seat hands-on session.',
+        'zh-HK': '特邀創作者 @Benny王宇 現場拆解商業 AI 短片敘事、分鏡控制與剪輯實戰全流程。',
+        'zh-CN': '特邀创作者 @Benny王宇 现场拆解商业 AI 短片叙事、分镜控制与剪辑实战全流程。',
+        en: 'Guest creator @BennyWangYu broke down commercial AI short-film narrative, storyboarding, and editing live.',
       },
       detail: {
-        'zh-HK': '聚焦「商業級交付標準」而非隨機抽卡：@Benny王宇 現場拆解腳本情緒曲線、三段分鏡一致性控制與後期剪輯節拍，帶領 24 位同行者實戰跑通商業 AI 短片工作流，會後並圍繞聖誕熱飲展開深度共創交流。',
-        'zh-CN': '聚焦「商业级交付标准」而非随机抽卡：@Benny王宇 现场拆解脚本情绪曲线、三段分镜一致性控制与后期剪辑节拍，带领 24 位同行者实战跑通商业 AI 短片工作流，会后并围绕圣诞热饮展开深度共创交流。',
-        en: 'Focused on commercial delivery standards over random prompting: @BennyWangYu led 24 builders through narrative arcs, 3-stage shot consistency, and editorial pacing in a live workflow workshop, followed by warm holiday drinks and peer co-creation.',
+        'zh-HK': '聚焦「商業級交付標準」而非隨機抽卡：@Benny王宇（全網播放互動 5500 萬+、入圍北影節／可靈商業短片大賽）現場拆解腳本情緒曲線、三段分鏡一致性控制與後期剪輯節拍，帶領現場同行者實戰跑通商業 AI 短片工作流，會後並圍繞聖誕熱飲展開共創交流。',
+        'zh-CN': '聚焦「商业级交付标准」而非随机抽卡：@Benny王宇（全网播放互动 5500 万+、入围北影节／可灵商业短片大赛）现场拆解脚本情绪曲线、三段分镜一致性控制与后期剪辑节拍，带领现场同行者实战跑通商业 AI 短片工作流，会后并围绕圣诞热饮展开共创交流。',
+        en: 'Focused on commercial delivery standards over random prompting: @BennyWangYu (55M+ reach, BJIFF & Kling finalist) walked through narrative arcs, 3-stage shot consistency, and editorial pacing in a live workflow workshop, followed by warm holiday drinks and peer co-creation.',
       },
     },
     {
@@ -524,18 +519,14 @@ export const FIELD_NOTES_DATA = {
         en: 'AI Open Mic Night',
       },
       summary: {
-        'zh-HK': '8 位來自法律金融、保險、實業、算法與醫藥投研的在港實踐者輪番 10 分鐘拆解真正在跑的 AI 工作流，現場開源「人生財務投研 Skill」。',
-        'zh-CN': '8 位来自法律金融、保险、实业、算法与医药投研的在港实践者轮番 10 分钟拆解真正在跑的 AI 工作流，现场开源「人生财务投研 Skill」。',
-        en: '8 Hong Kong practitioners across law, finance, insurance, jewelry ops, ML, and biotech research shared live AI workflows in 10-minute slots, open-sourcing our Life Quant Skill on site.',
+        'zh-HK': '8 位跨行業在港實踐者各用十分鐘拆解真實工作流，並現場開源「人生財務投研 Skill」。',
+        'zh-CN': '8 位跨行业在港实践者各用十分钟拆解真实工作流，并现场开源「人生财务投研 Skill」。',
+        en: '8 Hong Kong practitioners shared live AI workflows in 10-minute slots and open-sourced our Life Quant Skill.',
       },
       detail: {
         'zh-HK': '零空談模型參數，八位在港實戰者依次拆解本地 Mac mini 醫藥資訊終端、零代碼景德鎮文化桌遊、停用 5 萬/年舊 ERP 的自建輕量業務工具、多 Agent 分工與開源 14 頁人生財務投研 Skill。完整深度復盤已收錄於「03 手記」。',
         'zh-CN': '零空谈模型参数，八位在港实战者依次拆解本地 Mac mini 医药资讯终端、零代码景德镇文化桌游、停用 5 万/年旧 ERP 的自建轻量业务工具、多 Agent 分工与开源 14 页人生财务投研 Skill。完整深度复盘已收录于「03 手记」。',
         en: 'Zero abstract hype: eight practitioners shared a local Mac mini biotech terminal, a zero-code physical board game, an in-house replacement for a RMB 50k/yr ERP, multi-agent delegation, and our open-source Life Quant Skill.',
-      },
-      link: {
-        label: { 'zh-HK': '查看開源財務投研 Skill ↗', 'zh-CN': '查看开源财务投研 Skill ↗', en: 'Open-Source Life Quant Skill ↗' },
-        url: 'https://github.com/QundaoNative/community-skills',
       },
     },
     {
@@ -554,9 +545,9 @@ export const FIELD_NOTES_DATA = {
         en: 'AI Agents at Work · Zero-Barrier Workshop',
       },
       summary: {
-        'zh-HK': '23 人帶電腦滿座實操，圍繞 Cursor / Codex 從環境配置走到親手跑通真實業務工作流。',
-        'zh-CN': '23 人带电脑满座实操，围绕 Cursor / Codex 从环境配置走到亲手跑通真实业务工作流。',
-        en: '23 attendees brought laptops for a full-house hands-on lab, going from Cursor / Codex setup to running real business workflows before leaving the room.',
+        'zh-HK': '23 人帶電腦滿座實操，從環境配置一步步走到親手跑通真實 Cursor / Agent 工作流。',
+        'zh-CN': '23 人带电脑满座实操，从环境配置一步步走到亲手跑通真实 Cursor / Agent 工作流。',
+        en: '23 builders brought laptops to move from Cursor and Agent setup to running real workflows in two hours.',
       },
       detail: {
         'zh-HK': '由 Lorraine（@是樹小姐）主講、Jun 主持。放棄單向聽課，採用同桌互助 + 現場解坑模式，讓非技術背景參與者在兩小時內跨過環境門檻，把 Cursor / Codex 變成能獨立完成日常任務的工作流工具。',
@@ -580,18 +571,14 @@ export const FIELD_NOTES_DATA = {
         en: 'First Open Mic · 7 Cross-Industry Builders',
       },
       summary: {
-        'zh-HK': '群島首次採用開放麥（Open Mic）形式，7 位來自不同行業的 AI Native 實踐者同場分享真實工作流與自研工具，確立高密度、無套路的交流節奏。',
-        'zh-CN': '群岛首次采用开放麦（Open Mic）形式，7 位来自不同行业的 AI Native 实践者同场分享真实工作流与自研工具，确立高密度、无套路的交流节奏。',
-        en: 'Our first Open Mic session: 7 AI-native practitioners from different industries shared live workflows and homegrown tools, establishing our high-density Hong Kong builder cadence.',
+        'zh-HK': '首次啟用開放麥形式，7 位不同行業實踐者輪番展示真實工作流與自研小工具。',
+        'zh-CN': '首次启用开放麦形式，7 位不同行业实践者轮番展示真实工作流与自研小工具。',
+        en: 'Our first Open Mic night: 7 cross-industry builders demoed live workflows and homegrown AI tools.',
       },
       detail: {
         'zh-HK': 'Vol.02 標誌著群島正式跑通開放麥節奏：不設冗長寒暄、免強制 PPT，7 位不同領域實踐者輪番展示正在跑的自研小工具與業務流，並同步試驗社群自研的 6 秒動態邀請函工具。',
         'zh-CN': 'Vol.02 标志着群岛正式跑通开放麦节奏：不设冗长寒暄、免强制 PPT，7 位不同领域实践者轮番展示正在跑的自研小工具与业务流，并同步试验社群自研的 6 秒动态邀请函工具。',
         en: 'Vol.02 locked in our Open Mic format: slides optional, zero fluff, seven builders demoing live workflows and custom tools alongside our 6-second personalized event invite generator.',
-      },
-      link: {
-        label: { 'zh-HK': '查看 QundaoNative 開源倉庫 ↗', 'zh-CN': '查看 QundaoNative 开源仓库 ↗', en: 'QundaoNative on GitHub ↗' },
-        url: 'https://github.com/QundaoNative',
       },
     },
     {
@@ -610,9 +597,9 @@ export const FIELD_NOTES_DATA = {
         en: 'AI × Creator Night (Issue 01)',
       },
       summary: {
-        'zh-HK': '群島 Native 香港首場線下聚會，聚焦 AI × 自媒體實戰並現場開源剪視頻工作流 Skill。',
-        'zh-CN': '群岛 Native 香港首场线下聚会，聚焦 AI × 自媒体实战并现场开源剪视频工作流 Skill。',
-        en: 'Qundao Native inaugural Hong Kong gathering—centered on AI creator workflows and open-sourcing our video-editing Skill live in the room.',
+        'zh-HK': '群島香港首場線下聚會，聚焦 AI × 自媒體實戰並現場開源剪視頻工作流 Skill。',
+        'zh-CN': '群岛香港首场线下聚会，聚焦 AI × 自媒体实战并现场开源剪视频工作流 Skill。',
+        en: 'Our inaugural Hong Kong gathering on AI creator workflows, open-sourcing our video-editing Skill live.',
       },
       detail: {
         'zh-HK': '「這是第一期，也是一個新社群的開始。」在銅鑼灣點亮群島第一盞週三晚燈火，圍繞 AI 寫作、剪輯自動化與個人工作流展開實拍拆解，並現場開源「剪視頻 Skill」。',

@@ -1040,6 +1040,7 @@ export function renderSubpageMarkup(stageKey, locale = 'zh-HK', options = {}) {
           <div class="qd-topbar-left">
             <button type="button" class="qd-back-btn" data-back-to-map>
               <span aria-hidden="true">←</span>
+              <img class="qd-brand-crest" src="/images/qundao-logo-h.svg" alt="" width="20" height="20" aria-hidden="true" />
               <span class="qd-back-full">${escapeHtml(copy.backToMap)}</span>
               <span class="qd-back-short">${escapeHtml(copy.backShort)}</span>
             </button>
@@ -1084,12 +1085,12 @@ export function renderSubpageMarkup(stageKey, locale = 'zh-HK', options = {}) {
       <footer class="qd-footer">
         <div class="qd-container qd-footer-inner">
           <div class="qd-footer-brand">
+            <img class="qd-footer-crest" src="/images/qundao-logo-h.svg" alt="" width="24" height="24" aria-hidden="true" />
             <strong>${escapeHtml(t(SITE_META.fullTitle, loc))}</strong>
             <span>${escapeHtml(SITE_META.slogan)}</span>
           </div>
           <div class="qd-footer-meta">
             <span>${escapeHtml(SITE_META.coordinates)}</span>
-            <a href="${escapeHtml(SITE_META.githubOrgUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a href="mailto:${escapeHtml(SITE_META.email)}">${escapeHtml(SITE_META.email)}</a>
           </div>
         </div>

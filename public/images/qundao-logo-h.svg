@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="1080" height="1080">
+  <defs>
+    <radialGradient id="hBg" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#284654"/>
+      <stop offset="55%" stop-color="#132632"/>
+      <stop offset="100%" stop-color="#0B161E"/>
+    </radialGradient>
+    <radialGradient id="hFireGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE082" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#E85D3F" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#E85D3F" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clipH"><circle cx="60" cy="60" r="52"/></clipPath>
+  </defs>
+
+  <!-- Zelda Sea-Chart Crest Ring -->
+  <circle cx="60" cy="60" r="56.5" fill="none" stroke="#DFB459" stroke-width="1.8"/>
+  <circle cx="60" cy="60" r="52.5" fill="url(#hBg)"/>
+  <!-- Compass diamonds N/E/S/W -->
+  <polygon points="60,1 63,5.5 60,9 57,5.5" fill="#E85D3F"/>
+  <polygon points="60,119 63,114.5 60,111 57,114.5" fill="#DFB459"/>
+  <polygon points="1,60 5.5,57 9,60 5.5,63" fill="#DFB459"/>
+  <polygon points="119,60 114.5,57 111,60 114.5,63" fill="#DFB459"/>
+
+  <g clip-path="url(#clipH)">
+    <!-- Subtle sea chart latitude rings -->
+    <circle cx="60" cy="62" r="39" fill="none" stroke="#DFB459" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.32"/>
+
+    <!-- Left & Right distant archipelago islands -->
+    <ellipse cx="22" cy="48" rx="13" ry="5.5" fill="#D5BC8B"/>
+    <ellipse cx="22" cy="46.2" rx="10.5" ry="4" fill="#5D9A66"/>
+    <circle cx="19" cy="42.5" r="3.2" fill="#467E51"/>
+
+    <ellipse cx="98" cy="46" rx="13" ry="5.5" fill="#D5BC8B"/>
+    <ellipse cx="98" cy="44.2" rx="10.5" ry="4" fill="#5D9A66"/>
+    <circle cx="101" cy="40.5" r="3.2" fill="#467E51"/>
+
+    <!-- Glowing golden sailing trails curving from neighbor islands into central campfire island -->
+    <path d="M27 52 Q36 62 44 65" fill="none" stroke="#F3CE72" stroke-width="1.8" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+    <path d="M93 50 Q84 61 76 65" fill="none" stroke="#F3CE72" stroke-width="1.8" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+
+    <!-- Tiny white sailboats arriving -->
+    <polygon points="34,58 34,51.5 39,57" fill="#FAF6EC"/>
+    <path d="M32.5 58.2 L39.5 58.2 L38 60 L34 60 Z" fill="#E85D3F"/>
+    <polygon points="86,56 86,49.5 81,55" fill="#FAF6EC"/>
+    <path d="M80.5 56.2 L87.5 56.2 L86 58 L82 58 Z" fill="#E85D3F"/>
+
+    <!-- Central Gathering Island -->
+    <ellipse cx="60" cy="79" rx="34" ry="13.5" fill="#2A7B88" opacity="0.55"/>
+    <ellipse cx="60" cy="76" rx="29" ry="11.5" fill="#E2C896"/>
+    <ellipse cx="60" cy="73.5" rx="25.5" ry="9.5" fill="#66A568"/>
+
+    <!-- Warm Campfire Glow -->
+    <circle cx="60" cy="64" r="24" fill="url(#hFireGlow)"/>
+
+    <!-- Campfire logs + vivid flame -->
+    <line x1="55.5" y1="73.5" x2="64.5" y2="70.5" stroke="#6E4427" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="55.5" y1="70.5" x2="64.5" y2="73.5" stroke="#6E4427" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M60 57 C64.5 62.5 65.5 67.5 60 71.5 C54.5 67.5 55.5 62.5 60 57 Z" fill="#E85D3F"/>
+    <path d="M60 61.5 C62.5 64.5 62.8 68 60 70.5 C57.2 68 57.5 64.5 60 61.5 Z" fill="#FFE082"/>
+
+    <!-- Three human silhouettes gathered warmly around campfire -->
+    <circle cx="46.5" cy="63.5" r="3" fill="#FAF6EC"/>
+    <path d="M42.5 73.5 C42.5 68.5 44.5 67 46.8 67 C49.2 67 51 69 51.5 73.5 Z" fill="#FAF6EC"/>
+
+    <circle cx="73.5" cy="63.5" r="3" fill="#FAF6EC"/>
+    <path d="M68.5 73.5 C69 69 70.8 67 73.2 67 C75.5 67 77.5 68.5 77.5 73.5 Z" fill="#FAF6EC"/>
+
+    <circle cx="60" cy="50.5" r="2.6" fill="#FAF6EC" opacity="0.92"/>
+    <path d="M56.2 57.8 C56.5 54.4 58 53.5 60 53.5 C62 53.5 63.5 54.4 63.8 57.8 Z" fill="#FAF6EC" opacity="0.92"/>
+
+    <!-- Top Zelda compass star -->
+    <path d="M60 19 L62 24.5 L67.5 26.5 L62 28.5 L60 34 L58 28.5 L52.5 26.5 L58 24.5 Z" fill="#F3CE72"/>
+
+    <!-- Stylized sea waves -->
+    <path d="M26 95 Q38 91 50 95 T74 95 T94 95" fill="none" stroke="#6BC4CB" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+    <path d="M40 102 Q50 99 60 102 T80 102" fill="none" stroke="#DFB459" stroke-width="1.5" stroke-linecap="round" opacity="0.68"/>
+  </g>
+</svg>
