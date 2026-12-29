@@ -901,7 +901,7 @@ export function renderSubpageMarkup(stageKey, locale = 'zh', options = {}) {
             </div>
           </div>
           <figure class="qd-lightbox-figure">
-            <img src="" alt="" data-lightbox-img />
+            <img alt="" data-lightbox-img />
             <figcaption data-lightbox-caption></figcaption>
           </figure>
         </div>

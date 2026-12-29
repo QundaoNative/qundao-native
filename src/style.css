@@ -419,12 +419,17 @@ body:has(#overworld) {
 @media (max-width: 640px) {
   .mood-switcher { order: 1; margin-left: auto; font-size: 12px; }
   .map-title {
-    top: max(104px, 12.5vh);
+    top: max(108px, 13.5vh);
     width: calc(100% - 24px);
     white-space: normal;
   }
   .map-title h1 { font-size: 28px; }
   .map-title p { font-size: 11px; }
+  #overworld .island-pin { font-size: 12px; gap: 5px; padding: 6px; }
+  .island-pin b { padding: 4px; font-size: 10px; }
+  .island-pin small { font-size: 8px; }
+  .island-pin.visited span::after { right: 3px; top: 2px; font-size: 10px; }
+  #route-signpost { font-size: 11px; }
 }
 
 @media (max-width: 440px) {
@@ -433,13 +438,6 @@ body:has(#overworld) {
   #exploration-log { padding: 7px 9px; font-size: 10.5px; }
   .mood-switcher button { padding: 6px 8px; font-size: 11.5px; }
   .dock-btn { font-size: 11px; }
-}
-  .map-title { top: max(116px, 15vh); }
-  #overworld .island-pin { font-size: 12px; gap: 5px; padding: 6px; }
-  .island-pin b { padding: 4px; font-size: 10px; }
-  .island-pin small { font-size: 8px; }
-  .island-pin.visited span::after { right: 3px; top: 2px; font-size: 10px; }
-  #route-signpost { font-size: 11px; }
 }
 
 @media (max-width: 365px) {
