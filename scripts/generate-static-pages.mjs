@@ -1,0 +1,69 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { SITE_META, STAGE_ORDER } from '../src/data/siteData.js';
+import { getStageMeta, renderSubpageMarkup } from '../src/subpages.js';
+
+const __dirname = fileURLToPath(new URL('.', import.meta.url));
+const rootDir = resolve(__dirname, '..');
+
+function escapeAttr(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function buildHtmlDocument(stageKey) {
+  const meta = getStageMeta(stageKey, 'zh');
+  const canonicalUrl = `${SITE_META.baseUrl}${meta.route}`;
+  const bodyHtml = renderSubpageMarkup(stageKey, 'zh');
+
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escapeAttr(meta.seoTitle)}</title>
+    <meta name="description" content="${escapeAttr(meta.seoDescription)}" />
+    <meta name="theme-color" content="#F9F6EF" />
+    <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="${escapeAttr(SITE_META.fullTitle.zh)}" />
+    <meta property="og:title" content="${escapeAttr(meta.seoTitle)}" />
+    <meta property="og:description" content="${escapeAttr(meta.seoDescription)}" />
+    <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
+    <meta property="og:image" content="${escapeAttr(meta.ogImage)}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeAttr(meta.seoTitle)}" />
+    <meta name="twitter:description" content="${escapeAttr(meta.seoDescription)}" />
+    <meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="qd-standalone" data-stage="${escapeAttr(stageKey)}">
+    <div id="subpage-root" class="subpage-root" data-stage="${escapeAttr(stageKey)}">
+${bodyHtml}
+    </div>
+    <script type="module" src="/src/subpage-entry.js"></script>
+  </body>
+</html>
+`;
+}
+
+let generated = 0;
+for (const stageKey of STAGE_ORDER) {
+  const outPath = resolve(rootDir, stageKey, 'index.html');
+  mkdirSync(dirname(outPath), { recursive: true });
+  const html = buildHtmlDocument(stageKey);
+  writeFileSync(outPath, html, 'utf8');
+  generated += 1;
+  console.log(`[generate-static-pages] wrote ${stageKey}/index.html (${Buffer.byteLength(html, 'utf8')} bytes)`);
+}
+
+console.log(`[generate-static-pages] done: ${generated} static subpages generated.`);
