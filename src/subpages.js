@@ -168,15 +168,19 @@ function withRef(baseText, refCode) {
 }
 
 /* ============================================================================
-   ISLAND 01 RENDERER · /manifesto (High-Density Above-the-Fold Split)
+   ISLAND 01 RENDERER · /manifesto (Restored v3 Grand Swiss Hero + v5 Principles)
    ============================================================================ */
 function renderManifestoStage(locale) {
   const data = MANIFESTO_DATA;
   const lines = data.manifestoLines[locale] || data.manifestoLines['zh-HK'];
 
+  const mottoLinesHtml = data.mottoLines
+    .map((line) => `<span class="qd-motto-line">${escapeHtml(line)}</span>`)
+    .join('');
+
   const manifestoLinesHtml = lines
     .map((line, idx) => {
-      const cls = idx === lines.length - 1 ? 'qd-m-line is-closing' : 'qd-m-line';
+      const cls = idx === lines.length - 1 ? 'qd-manifesto-line is-closing' : 'qd-manifesto-line';
       return `<p class="${cls}">${escapeHtml(line)}</p>`;
     })
     .join('');
@@ -184,20 +188,27 @@ function renderManifestoStage(locale) {
   const metricsHtml = data.metrics
     .map(
       (item) => `
-        <div class="qd-m-metric">
-          <strong>${escapeHtml(t(item.value, locale))}</strong>
-          <span>${escapeHtml(t(item.label, locale))}</span>
+        <div class="qd-metric-cell">
+          <strong class="qd-metric-val">${escapeHtml(t(item.value, locale))}</strong>
+          <span class="qd-metric-label">${escapeHtml(t(item.label, locale))}</span>
         </div>
       `
     )
     .join('');
 
-  const areItemsHtml = data.whatWeAre.items
-    .map((item) => `<li>${escapeHtml(t(item, locale))}</li>`)
-    .join('');
-
-  const areNotItemsHtml = data.whatWeAreNot.items
-    .map((item) => `<li>${escapeHtml(t(item, locale))}</li>`)
+  const principlesHtml = data.principles
+    .map(
+      (p) => `
+        <article class="qd-p-cell">
+          <div class="qd-p-index-row">
+            <span class="qd-mono-signal">${escapeHtml(p.no)}</span>
+            <span class="qd-mono-dim">${escapeHtml(p.enKicker)}</span>
+          </div>
+          <h3 class="qd-p-title">${escapeHtml(t(p.title, locale))}</h3>
+          <p class="qd-p-desc">${escapeHtml(t(p.desc, locale))}</p>
+        </article>
+      `
+    )
     .join('');
 
   const creatorsHtml = data.creators
@@ -232,80 +243,51 @@ function renderManifestoStage(locale) {
     })
     .join('');
 
-  const principlesHtml = data.principles
-    .map(
-      (p) => `
-        <article class="qd-p-cell">
-          <div class="qd-p-head">
-            <span class="qd-mono-signal">${escapeHtml(p.no)}</span>
-            <h3>${escapeHtml(t(p.title, locale))}</h3>
-          </div>
-          <p>${escapeHtml(t(p.desc, locale))}</p>
-        </article>
-      `
-    )
-    .join('');
-
   return `
     <section class="qd-band qd-manifesto-hero" aria-label="Brand Manifesto">
-      <div class="qd-manifesto-split">
-        <div class="qd-manifesto-left">
-          <span class="qd-eyebrow">${escapeHtml(data.eyebrow)}</span>
-          <h1 class="qd-motto-display">${escapeHtml(SITE_META.motto)}</h1>
-          <p class="qd-slogan-line">${escapeHtml(SITE_META.slogan)}</p>
-          <div class="qd-m-metrics" aria-label="Key Signals">
-            ${metricsHtml}
-          </div>
-        </div>
+      <div class="qd-manifesto-topmeta">
+        <span class="qd-eyebrow">${escapeHtml(data.eyebrow)}</span>
+        <span class="qd-status-chip">
+          <i class="qd-signal-dot" aria-hidden="true"></i>
+          <span>${escapeHtml(data.statusLabel)}</span>
+        </span>
+      </div>
 
-        <div class="qd-manifesto-right">
-          <div class="qd-m-statement-bar">
-            <span class="qd-mono-dim">${escapeHtml(t(SITE_META.fullTitle, locale))}</span>
-            <span class="qd-mono-dim">${escapeHtml(SITE_META.coordinates)}</span>
-          </div>
-          <div class="qd-m-statement-body">
-            ${manifestoLinesHtml}
-          </div>
+      <h1 class="qd-motto-display">${mottoLinesHtml}</h1>
+      <p class="qd-slogan-sub">${escapeHtml(SITE_META.slogan)}</p>
+
+      <div class="qd-manifesto-statement">
+        <div class="qd-statement-index">
+          <span class="qd-mono-dim">${escapeHtml(data.statementIndex)}</span>
+          <span class="qd-statement-brand">${escapeHtml(t(SITE_META.fullTitle, locale))}</span>
         </div>
+        <div class="qd-statement-body">
+          ${manifestoLinesHtml}
+        </div>
+      </div>
+
+      <div class="qd-metrics-strip" aria-label="Community Signals">
+        ${metricsHtml}
       </div>
     </section>
 
-    <section class="qd-band" aria-label="Positioning">
-      <div class="qd-contrast-grid">
-        <article class="qd-contrast-col is-yes">
-          <h2 class="qd-contrast-title">
-            <i class="qd-signal-dot" aria-hidden="true"></i>
-            ${escapeHtml(t(data.whatWeAre.label, locale))}
-          </h2>
-          <ul class="qd-contrast-list">${areItemsHtml}</ul>
-        </article>
-        <article class="qd-contrast-col is-no">
-          <h2 class="qd-contrast-title">
-            <span class="qd-dash" aria-hidden="true">—</span>
-            ${escapeHtml(t(data.whatWeAreNot.label, locale))}
-          </h2>
-          <ul class="qd-contrast-list">${areNotItemsHtml}</ul>
-        </article>
+    <section class="qd-band" aria-label="Core Principles">
+      <div class="qd-band-head">
+        <h2 class="qd-h2">${escapeHtml(t(data.principlesHeading, locale))}</h2>
+        <span class="qd-mono-dim">01 — 04 · PRINCIPLES</span>
+      </div>
+      <div class="qd-p-grid">
+        ${principlesHtml}
       </div>
     </section>
 
-    <section class="qd-band" aria-label="Curators & Co-Creators">
+    <section class="qd-band qd-band-last" aria-label="Curators & Co-Creators">
       <div class="qd-band-head">
         <h2 class="qd-h2">${escapeHtml(t(data.creatorsHeading, locale))}</h2>
         <span class="qd-mono-dim">03 · HONG KONG</span>
       </div>
       <div class="qd-c-grid">
         ${creatorsHtml}
-      </div>
-    </section>
-
-    <section class="qd-band qd-band-last" aria-label="Core Principles">
-      <div class="qd-band-head">
-        <h2 class="qd-h2">${escapeHtml(t(data.principlesHeading, locale))}</h2>
-        <span class="qd-mono-dim">01 — 03</span>
-      </div>
-      <div class="qd-p-grid">
-        ${principlesHtml}
       </div>
     </section>
   `;
@@ -398,9 +380,55 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
 }
 
 /* ============================================================================
-   ISLAND 03 RENDERER · /journal (Claude / Anthropic Articles Index Style)
+   ISLAND 03 RENDERER · /journal (Claude / Anthropic Editorial Article System)
    ============================================================================ */
+function renderEditorialGeometricSvg(altText) {
+  return `
+    <svg
+      class="qd-j-geo-svg"
+      viewBox="0 0 640 400"
+      role="img"
+      aria-label="${escapeHtml(altText)}"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect width="640" height="400" fill="#F3F1EA" />
+      <g stroke="#DFDCD1" stroke-width="1">
+        <line x1="0" y1="100" x2="640" y2="100" />
+        <line x1="0" y1="200" x2="640" y2="200" />
+        <line x1="0" y1="300" x2="640" y2="300" />
+        <line x1="160" y1="0" x2="160" y2="400" />
+        <line x1="320" y1="0" x2="320" y2="400" />
+        <line x1="480" y1="0" x2="480" y2="400" />
+      </g>
+      <path d="M 88 264 A 72 72 0 0 1 232 264 Z" fill="#1A1A18" />
+      <rect x="88" y="128" width="68" height="68" fill="#E3E0D5" stroke="#1A1A18" stroke-width="1.5" />
+      <circle cx="122" cy="162" r="10" fill="#1A1A18" />
+      <line x1="156" y1="162" x2="262" y2="162" stroke="#1A1A18" stroke-width="1.5" stroke-dasharray="4 4" />
+      <circle cx="320" cy="200" r="78" fill="#FAF9F6" stroke="#1A1A18" stroke-width="1.5" />
+      <circle cx="320" cy="200" r="46" fill="#E85D3F" />
+      <circle cx="320" cy="200" r="14" fill="#FAF9F6" />
+      <line x1="398" y1="200" x2="452" y2="200" stroke="#1A1A18" stroke-width="1.5" />
+      <polygon points="452,195 462,200 452,205" fill="#1A1A18" />
+      <rect x="472" y="126" width="84" height="36" fill="#1A1A18" />
+      <rect x="472" y="176" width="84" height="36" fill="#D5D1C5" stroke="#1A1A18" stroke-width="1.5" />
+      <rect x="472" y="226" width="54" height="36" fill="#FAF9F6" stroke="#1A1A18" stroke-width="1.5" />
+      <circle cx="542" cy="244" r="10" fill="#E85D3F" />
+      <text x="32" y="42" fill="#6F6E68" font-family="JetBrains Mono, monospace" font-size="12" letter-spacing="1.6">PLAYBOOK · 01 → 03</text>
+      <text x="454" y="366" fill="#6F6E68" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1.4">120 MIN · WORKFLOW</text>
+    </svg>
+  `;
+}
+
+function renderArticleCover(cover, locale, isHero = false) {
+  const altText = t(cover?.alt, locale);
+  if (cover?.type === 'geometric') {
+    return renderEditorialGeometricSvg(altText);
+  }
+  return `<img src="${escapeHtml(cover?.src || '')}" alt="${escapeHtml(altText)}" loading="${isHero ? 'eager' : 'lazy'}" />`;
+}
+
 function renderJournalStage(locale, activeCategory = 'all') {
+  const copy = UI_COPY[locale];
   const catMap = new Map(JOURNAL_CATEGORIES.map((c) => [c.id, c]));
 
   const counts = {};
@@ -416,98 +444,192 @@ function renderJournalStage(locale, activeCategory = 'all') {
     return `
       <button
         type="button"
-        class="qd-filter-btn${active ? ' is-active' : ''}"
+        class="qd-j-tab${active ? ' is-active' : ''}"
         data-journal-filter="${escapeHtml(cat.id)}"
         aria-pressed="${active ? 'true' : 'false'}"
       >
         <span>${escapeHtml(t(cat.label, locale))}</span>
-        <span class="qd-filter-num">(${counts[cat.id] ?? 0})</span>
+        <span class="qd-j-tab-num">${counts[cat.id] ?? 0}</span>
       </button>
     `;
   }).join('');
 
-  const visibleIssues =
+  const featuredIssue = JOURNAL_ISSUES.find((i) => i.featured) || JOURNAL_ISSUES[0];
+  const showFeaturedHero = activeCategory === 'all' && Boolean(featuredIssue);
+
+  const featuredCat = featuredIssue ? catMap.get(featuredIssue.category) : null;
+  const featuredHeroHtml = showFeaturedHero
+    ? `
+      <section class="qd-j-hero-band" aria-label="Featured Article">
+        <button
+          type="button"
+          class="qd-j-hero-card"
+          data-open-article="${escapeHtml(featuredIssue.id)}"
+        >
+          <div class="qd-j-hero-media">
+            ${renderArticleCover(featuredIssue.cover, locale, true)}
+            <span class="qd-j-media-fig">${escapeHtml(featuredIssue.cover.fig)}</span>
+          </div>
+          <div class="qd-j-hero-body">
+            <div class="qd-j-hero-kicker">
+              <i class="qd-signal-dot" aria-hidden="true"></i>
+              <span class="qd-mono-signal">${escapeHtml(featuredCat ? t(featuredCat.label, locale) : '')}</span>
+              <span class="qd-mono-dim">· ${escapeHtml(featuredIssue.issueNo)}</span>
+            </div>
+            <h2 class="qd-j-hero-title">${escapeHtml(t(featuredIssue.title, locale))}</h2>
+            <p class="qd-j-hero-excerpt">${escapeHtml(t(featuredIssue.excerpt, locale))}</p>
+            <div class="qd-j-hero-foot">
+              <span class="qd-mono-dim">${escapeHtml(featuredIssue.date)} · ${escapeHtml(t(featuredIssue.readTime, locale))}</span>
+              <span class="qd-j-read-cta">${escapeHtml(copy.readFullArticle)} <span class="qd-j-arrow" aria-hidden="true">→</span></span>
+            </div>
+          </div>
+        </button>
+      </section>
+    `
+    : '';
+
+  const gridIssues = showFeaturedHero
+    ? JOURNAL_ISSUES.filter((issue) => issue.id !== featuredIssue.id)
+    : JOURNAL_ISSUES.filter((issue) => issue.category === activeCategory);
+
+  const cardsHtml = gridIssues
+    .map((issue) => {
+      const cat = catMap.get(issue.category);
+      const statusHtml = issue.statusBadge
+        ? `<span class="qd-j-status-pill">${escapeHtml(t(issue.statusBadge, locale))}</span>`
+        : '';
+      return `
+        <article class="qd-j-card">
+          <button
+            type="button"
+            class="qd-j-card-trigger"
+            data-open-article="${escapeHtml(issue.id)}"
+          >
+            <div class="qd-j-card-media">
+              ${renderArticleCover(issue.cover, locale, false)}
+              ${statusHtml}
+            </div>
+            <div class="qd-j-card-body">
+              <div class="qd-j-card-meta">
+                <span class="qd-j-card-cat">${escapeHtml(cat ? t(cat.label, locale) : '')}</span>
+                <time class="qd-j-card-date">${escapeHtml(issue.date)}</time>
+              </div>
+              <h3 class="qd-j-card-title">${escapeHtml(t(issue.title, locale))}</h3>
+              <p class="qd-j-card-excerpt">${escapeHtml(t(issue.excerpt, locale))}</p>
+              <div class="qd-j-card-foot">
+                <span class="qd-mono-dim">${escapeHtml(t(issue.readTime, locale))}</span>
+                <span class="qd-j-card-arrow" aria-hidden="true">→</span>
+              </div>
+            </div>
+          </button>
+        </article>
+      `;
+    })
+    .join('');
+
+  const archiveIssues =
     activeCategory === 'all'
       ? JOURNAL_ISSUES
       : JOURNAL_ISSUES.filter((issue) => issue.category === activeCategory);
 
-  const listHtml =
-    visibleIssues.length > 0
-      ? visibleIssues
-          .map((issue) => {
-            const cat = catMap.get(issue.category);
-            return `
-              <button
-                type="button"
-                class="qd-a-row"
-                data-open-article="${escapeHtml(issue.id)}"
-              >
-                <div class="qd-a-meta">
-                  <time class="qd-a-date">${escapeHtml(issue.date)}</time>
-                  <span class="qd-a-cat">${escapeHtml(cat ? t(cat.label, locale) : '')}</span>
-                </div>
-                <div class="qd-a-main">
-                  <h2 class="qd-a-title">${escapeHtml(t(issue.title, locale))}</h2>
-                  <p class="qd-a-excerpt">${escapeHtml(t(issue.excerpt, locale))}</p>
-                </div>
-                <div class="qd-a-read">
-                  <span>${escapeHtml(t(issue.readTime, locale))}</span>
-                  <span class="qd-a-arrow" aria-hidden="true">→</span>
-                </div>
-              </button>
-            `;
-          })
-          .join('')
-      : `
-        <div class="qd-a-empty">
-          <span>${escapeHtml(t(JOURNAL_META.emptyLine, locale))}</span>
-          <button type="button" class="qd-inline-btn" data-journal-filter="all">
-            ${escapeHtml(locale === 'en' ? 'Show All' : '查看全部')}
-          </button>
-        </div>
+  const archiveRowsHtml = archiveIssues
+    .map((issue) => {
+      const cat = catMap.get(issue.category);
+      return `
+        <button
+          type="button"
+          class="qd-a-row"
+          data-open-article="${escapeHtml(issue.id)}"
+        >
+          <div class="qd-a-meta">
+            <time class="qd-a-date">${escapeHtml(issue.date)}</time>
+            <span class="qd-a-cat">${escapeHtml(cat ? t(cat.label, locale) : '')}</span>
+          </div>
+          <div class="qd-a-main">
+            <h3 class="qd-a-title">${escapeHtml(t(issue.title, locale))}</h3>
+          </div>
+          <div class="qd-a-read">
+            <span>${escapeHtml(t(issue.readTime, locale))}</span>
+            <span class="qd-a-arrow" aria-hidden="true">→</span>
+          </div>
+        </button>
       `;
+    })
+    .join('');
+
+  const gridCountLabel = String(gridIssues.length).padStart(2, '0');
+  const archiveCountLabel = String(archiveIssues.length).padStart(2, '0');
 
   return `
-    <section class="qd-compact-top">
-      <div class="qd-top-bar-row">
-        <div class="qd-top-title-group is-stacked">
-          <h1 class="qd-h1-compact">${escapeHtml(t(JOURNAL_META.title, locale))}</h1>
-          <p class="qd-top-sub">${escapeHtml(t(JOURNAL_META.subtitle, locale))}</p>
+    <section class="qd-j-header">
+      <div class="qd-j-header-row">
+        <div class="qd-j-header-copy">
+          <span class="qd-eyebrow">${escapeHtml(JOURNAL_META.eyebrow)}</span>
+          <h1 class="qd-j-h1">${escapeHtml(t(JOURNAL_META.title, locale))}</h1>
+          <p class="qd-j-sub">${escapeHtml(t(JOURNAL_META.subtitle, locale))}</p>
         </div>
-        <div class="qd-filter-bar" role="group" aria-label="Filter articles">
+        <div class="qd-j-tabs" role="group" aria-label="Filter articles">
           ${filterBarHtml}
         </div>
       </div>
     </section>
 
-    <section class="qd-band qd-band-last qd-articles-wrap" aria-label="Articles List">
-      <div class="qd-a-list">
-        ${listHtml}
+    ${featuredHeroHtml}
+
+    <section class="qd-band qd-j-grid-band" aria-label="Editorial Grid">
+      <div class="qd-band-head">
+        <h2 class="qd-h2">${escapeHtml(t(JOURNAL_META.gridHeading, locale))}</h2>
+        <span class="qd-mono-dim">${escapeHtml(gridCountLabel)} · ARTICLES</span>
       </div>
-      <p class="qd-a-colophon">
-        <i class="qd-signal-dot" aria-hidden="true"></i>
-        <span>${escapeHtml(t(JOURNAL_META.colophon, locale))}</span>
-      </p>
+      <div class="qd-j-grid">
+        ${cardsHtml}
+      </div>
+    </section>
+
+    <section class="qd-band qd-band-last qd-j-archive-band" aria-label="Chronological Archive">
+      <div class="qd-band-head">
+        <h2 class="qd-h2">${escapeHtml(t(JOURNAL_META.archiveHeading, locale))}</h2>
+        <span class="qd-mono-dim">${escapeHtml(archiveCountLabel)} · INDEX</span>
+      </div>
+      <div class="qd-a-list">
+        ${archiveRowsHtml}
+      </div>
     </section>
   `;
 }
 
-function renderArticleModalBody(articleId, locale) {
+function renderFullArticleReader(articleId, locale) {
   const copy = UI_COPY[locale];
   const issue = JOURNAL_ISSUES.find((item) => item.id === articleId);
   if (!issue) return '';
 
   const cat = JOURNAL_CATEGORIES.find((c) => c.id === issue.category);
 
+  const localeBtnsHtml = LOCALE_ORDER.map((code) => {
+    const isActive = code === locale;
+    return `
+      <button
+        type="button"
+        class="qd-locale-btn${isActive ? ' is-active' : ''}"
+        data-set-locale="${escapeHtml(code)}"
+        aria-pressed="${isActive ? 'true' : 'false'}"
+      >${escapeHtml(LOCALE_LABELS[code])}</button>
+    `;
+  }).join('<span class="qd-locale-sep" aria-hidden="true">|</span>');
+
+  const statusHtml = issue.statusBadge
+    ? `<span class="qd-reader-status">${escapeHtml(t(issue.statusBadge, locale))}</span>`
+    : '';
+
   const blocksHtml = issue.blocks
     .map((blk) => {
       if (blk.type === 'heading') {
-        return `<h3 class="qd-article-h3">${escapeHtml(t(blk.text, locale))}</h3>`;
+        return `<h2 class="qd-reader-h2">${escapeHtml(t(blk.text, locale))}</h2>`;
       }
       if (blk.type === 'figure') {
         return `
-          <figure class="qd-article-figure">
-            <img src="${escapeHtml(blk.src)}" alt="${escapeHtml(t(blk.caption, locale))}" />
+          <figure class="qd-reader-inline-fig">
+            <img src="${escapeHtml(blk.src)}" alt="${escapeHtml(t(blk.caption, locale))}" loading="lazy" />
             <figcaption class="qd-fig-bar">
               <span>${escapeHtml(blk.fig)}</span>
               <span>${escapeHtml(t(blk.caption, locale))}</span>
@@ -517,72 +639,117 @@ function renderArticleModalBody(articleId, locale) {
       }
       if (blk.type === 'quote') {
         return `
-          <blockquote class="qd-article-quote">
-            <p>“${escapeHtml(t(blk.text, locale))}”</p>
+          <blockquote class="qd-reader-quote">
+            <p>${escapeHtml(t(blk.text, locale))}</p>
             <cite>— ${escapeHtml(t(blk.cite, locale))}</cite>
           </blockquote>
         `;
       }
       if (blk.type === 'callout') {
         return `
-          <aside class="qd-article-callout">
+          <aside class="qd-reader-callout">
             <span class="qd-mono-signal">${escapeHtml(t(blk.label, locale))}</span>
             <p>${escapeHtml(t(blk.text, locale))}</p>
           </aside>
         `;
       }
-      return `<p class="qd-article-p">${escapeHtml(t(blk.text, locale))}</p>`;
+      return `<p class="qd-reader-p">${escapeHtml(t(blk.text, locale))}</p>`;
+    })
+    .join('');
+
+  const relatedArticles = JOURNAL_ISSUES.filter((item) => item.id !== issue.id).slice(0, 2);
+  const relatedHtml = relatedArticles
+    .map((rel) => {
+      const relCat = JOURNAL_CATEGORIES.find((c) => c.id === rel.category);
+      return `
+        <button
+          type="button"
+          class="qd-related-card"
+          data-open-article="${escapeHtml(rel.id)}"
+        >
+          <div class="qd-related-meta">
+            <span class="qd-j-card-cat">${escapeHtml(relCat ? t(relCat.label, locale) : '')}</span>
+            <span class="qd-mono-dim">${escapeHtml(rel.date)} · ${escapeHtml(t(rel.readTime, locale))}</span>
+          </div>
+          <strong class="qd-related-title">${escapeHtml(t(rel.title, locale))}</strong>
+          <span class="qd-related-more">${escapeHtml(copy.readFullArticle)} →</span>
+        </button>
+      `;
     })
     .join('');
 
   return `
-    <div class="qd-modal-header">
-      <div class="qd-modal-meta">
-        <span class="qd-code-badge">${escapeHtml(issue.issueNo)}</span>
-        <span class="qd-mono-dim">${escapeHtml(cat ? t(cat.label, locale) : '')} · ${escapeHtml(issue.date)} · ${escapeHtml(t(issue.readTime, locale))}</span>
+    <header class="qd-reader-topbar">
+      <div class="qd-reader-topbar-inner">
+        <button type="button" class="qd-reader-back" data-modal-close>
+          <span aria-hidden="true">←</span>
+          <span>${escapeHtml(copy.backToArticles)}</span>
+        </button>
+        <span class="qd-reader-crumb">${escapeHtml(JOURNAL_META.eyebrow)} · ${escapeHtml(issue.issueNo)}</span>
+        <div class="qd-reader-topbar-right">
+          <div class="qd-locale-switch" role="group" aria-label="${escapeHtml(copy.localeLabel)}">
+            ${localeBtnsHtml}
+          </div>
+          <button type="button" class="qd-modal-close" data-modal-close aria-label="${escapeHtml(copy.close)}">
+            <span>${escapeHtml(copy.modalCloseHint)}</span>
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
       </div>
-      <button type="button" class="qd-modal-close" data-modal-close aria-label="${escapeHtml(copy.close)}">
-        <span>${escapeHtml(copy.modalCloseHint)}</span>
-        <span aria-hidden="true">✕</span>
-      </button>
-    </div>
+    </header>
 
-    <div class="qd-modal-scroll">
-      <article class="qd-article-reader">
-        <header class="qd-article-header">
-          <div class="qd-mono-signal">${escapeHtml(t(issue.author, locale))}</div>
-          <h2 class="qd-article-title">${escapeHtml(t(issue.title, locale))}</h2>
-          <p class="qd-article-subtitle">${escapeHtml(t(issue.subtitle, locale))}</p>
+    <div class="qd-reader-scroll" data-reader-scroll>
+      <article class="qd-reader-article">
+        <header class="qd-reader-head">
+          <div class="qd-reader-meta-row">
+            <span class="qd-reader-cat">${escapeHtml(cat ? t(cat.label, locale) : '')}</span>
+            <span class="qd-mono-dim">${escapeHtml(issue.date)}</span>
+            <span class="qd-mono-dim">·</span>
+            <span class="qd-mono-dim">${escapeHtml(t(issue.readTime, locale))}</span>
+            ${statusHtml}
+          </div>
+          <h1 class="qd-reader-title">${escapeHtml(t(issue.title, locale))}</h1>
+          <p class="qd-reader-lead">${escapeHtml(t(issue.subtitle, locale))}</p>
+          <div class="qd-reader-byline">${escapeHtml(t(issue.author, locale))}</div>
         </header>
 
-        <figure class="qd-article-figure">
-          <img src="${escapeHtml(issue.cover.src)}" alt="${escapeHtml(t(issue.cover.alt, locale))}" />
+        <figure class="qd-reader-cover">
+          <div class="qd-reader-cover-frame">
+            ${renderArticleCover(issue.cover, locale, true)}
+          </div>
           <figcaption class="qd-fig-bar">
             <span>${escapeHtml(issue.cover.fig)}</span>
             <span>${escapeHtml(issue.date)}</span>
           </figcaption>
         </figure>
 
-        <div class="qd-article-pullquote">
-          <p>${escapeHtml(t(issue.pullQuote.text, locale))}</p>
-          <span>${escapeHtml(t(issue.pullQuote.attribution, locale))}</span>
-        </div>
-
-        <div class="qd-article-body">
+        <div class="qd-reader-body">
           ${blocksHtml}
         </div>
 
-        <footer class="qd-article-footer">
-          <a
-            class="qd-btn qd-btn-primary"
-            href="${escapeHtml(STAGE_ROUTES[issue.relatedStage] || '/field-notes')}"
-            data-stage-link="${escapeHtml(issue.relatedStage || 'field-notes')}"
-          >
-            ${escapeHtml(t(issue.relatedLabel, locale))}
-          </a>
-          <button type="button" class="qd-btn qd-btn-outline" data-modal-close>
-            ${escapeHtml(copy.backToArticles)}
-          </button>
+        <footer class="qd-reader-footer">
+          <div class="qd-reader-actions">
+            <button type="button" class="qd-btn qd-btn-outline" data-modal-close>
+              ← ${escapeHtml(copy.backToArticles)}
+            </button>
+            <a
+              class="qd-btn qd-btn-primary"
+              href="${escapeHtml(STAGE_ROUTES[issue.relatedStage] || '/field-notes')}"
+              data-stage-link="${escapeHtml(issue.relatedStage || 'field-notes')}"
+            >
+              ${escapeHtml(t(issue.relatedLabel, locale))}
+            </a>
+          </div>
+
+          <section class="qd-reader-related" aria-label="Related Articles">
+            <div class="qd-band-head">
+              <h2 class="qd-h2">${escapeHtml(copy.relatedArticles)}</h2>
+              <span class="qd-mono-dim">NEXT READ</span>
+            </div>
+            <div class="qd-related-grid">
+              ${relatedHtml}
+            </div>
+          </section>
         </footer>
       </article>
     </div>
@@ -590,9 +757,22 @@ function renderArticleModalBody(articleId, locale) {
 }
 
 /* ============================================================================
-   ISLAND 04 RENDERER · /connect (Single-Screen Minimalist Contact + 4 QR Cards)
+   ISLAND 04 RENDERER · /connect (Single-Screen Minimalist Contact + Real QR)
    ============================================================================ */
-function renderQrGraphic(card) {
+function renderQrGraphic(card, locale) {
+  if (card.qrType === 'image' && card.qrSrc) {
+    return `
+      <div class="qd-qr-box is-real-qr">
+        <img
+          class="qd-qr-img"
+          src="${escapeHtml(card.qrSrc)}"
+          alt="${escapeHtml(t(card.qrAlt, locale))}"
+          loading="eager"
+        />
+      </div>
+    `;
+  }
+
   if (card.qrType === 'svg') {
     const qr = QR_SVG_DATA[card.qrKey];
     if (qr) {
@@ -615,17 +795,11 @@ function renderQrGraphic(card) {
   }
 
   return `
-    <div class="qd-qr-box is-plate" aria-label="${escapeHtml(`${card.plateTag} ${card.plateCode}`)}">
-      <svg class="qd-qr-plate-corners" viewBox="0 0 120 120" aria-hidden="true">
-        <path d="M8 8h22v22H8zM12 12v14h14V12zM16 16h6v6h-6z" fill="#0d0d0d" />
-        <path d="M90 8h22v22H90zM94 12v14h14V12zM98 16h6v6h-6z" fill="#0d0d0d" />
-        <path d="M8 90h22v22H8zM12 94v14h14V94zM16 98h6v6h-6z" fill="#0d0d0d" />
-        <rect x="94" y="94" width="14" height="14" fill="none" stroke="#e85d3f" stroke-width="2.5" />
-        <rect x="99" y="99" width="4" height="4" fill="#e85d3f" />
-      </svg>
-      <div class="qd-qr-plate-center">
-        <span class="qd-qr-plate-tag">${escapeHtml(card.plateTag)}</span>
-        <strong class="qd-qr-plate-code">${escapeHtml(card.plateCode)}</strong>
+    <div class="qd-qr-box is-pending" aria-label="${escapeHtml(`${card.pendingTag} ${t(card.pendingLabel, locale)}`)}">
+      <div class="qd-qr-pending-inner">
+        <span class="qd-qr-pending-tag">${escapeHtml(card.pendingTag)}</span>
+        <span class="qd-qr-pending-dash" aria-hidden="true"></span>
+        <span class="qd-qr-pending-label">${escapeHtml(t(card.pendingLabel, locale))}</span>
       </div>
     </div>
   `;
@@ -656,44 +830,12 @@ function renderConnectStage(locale, refCode = '') {
         actionHtml = `
           <button
             type="button"
-            class="qd-btn qd-btn-outline qd-btn-sm qd-btn-full"
+            class="qd-btn qd-btn-primary qd-btn-sm qd-btn-full"
             data-copy-text="${escapeHtml(card.copyValue)}"
             data-copy-toast="${escapeHtml(wechatToast)}"
           >
             ${escapeHtml(t(card.actionLabel, locale))}
           </button>
-        `;
-      } else if (card.actionType === 'link') {
-        actionHtml = `
-          <a
-            class="qd-btn qd-btn-outline qd-btn-sm qd-btn-full"
-            href="${escapeHtml(card.url)}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            ${escapeHtml(t(card.actionLabel, locale))}
-          </a>
-        `;
-      } else if (card.actionType === 'copy-and-link') {
-        actionHtml = `
-          <div class="qd-qr-btn-pair">
-            <button
-              type="button"
-              class="qd-btn qd-btn-outline qd-btn-sm"
-              data-copy-text="${escapeHtml(card.copyValue)}"
-            >
-              ${escapeHtml(t(card.actionLabel, locale))}
-            </button>
-            <a
-              class="qd-btn qd-btn-outline qd-btn-sm qd-btn-icon"
-              href="${escapeHtml(card.url)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="${escapeHtml(t(card.title, locale))}"
-            >
-              ${escapeHtml(card.linkLabel)}
-            </a>
-          </div>
         `;
       } else if (card.actionType === 'stage') {
         actionHtml = `
@@ -705,15 +847,27 @@ function renderConnectStage(locale, refCode = '') {
             ${escapeHtml(t(card.actionLabel, locale))}
           </a>
         `;
+      } else {
+        actionHtml = `
+          <span class="qd-qr-pending-pill">${escapeHtml(t(card.actionLabel, locale))}</span>
+        `;
       }
 
+      const cardClasses = [
+        'qd-qr-card',
+        card.featured ? 'is-featured' : '',
+        card.actionType === 'pending' ? 'is-pending-card' : '',
+      ]
+        .filter(Boolean)
+        .join(' ');
+
       return `
-        <article class="qd-qr-card">
+        <article class="${cardClasses}">
           <div class="qd-qr-head">
-            <span class="qd-mono-signal">${escapeHtml(card.no)}</span>
+            <span class="${card.actionType === 'pending' ? 'qd-mono-dim' : 'qd-mono-signal'}">${escapeHtml(card.no)}</span>
             <h3>${escapeHtml(t(card.title, locale))}</h3>
           </div>
-          ${renderQrGraphic(card)}
+          ${renderQrGraphic(card, locale)}
           <div class="qd-qr-caption">${escapeHtml(t(card.caption, locale))}</div>
           <div class="qd-qr-foot">${actionHtml}</div>
         </article>
@@ -914,9 +1068,8 @@ export function renderSubpageMarkup(stageKey, locale = 'zh-HK', options = {}) {
 
       <div class="qd-toast" data-toast role="status" aria-live="polite" hidden></div>
 
-      <div class="qd-modal" data-content-modal role="dialog" aria-modal="true" aria-label="Article Reader" hidden>
-        <div class="qd-modal-backdrop" data-modal-close></div>
-        <div class="qd-modal-sheet" data-modal-content></div>
+      <div class="qd-reader-view" data-content-modal role="dialog" aria-modal="true" aria-label="Article Reader" hidden>
+        <div class="qd-reader-shell" data-modal-content></div>
       </div>
 
       <div class="qd-lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Gallery Detail" hidden>
@@ -993,6 +1146,46 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
   const visitedStages = markStageVisited(key);
   const refCode = getReferralCode();
 
+  function readArticleFromUrl() {
+    if (!isBrowser() || key !== 'journal') return null;
+    try {
+      const slug = new URLSearchParams(window.location.search).get('article');
+      if (slug && JOURNAL_ISSUES.some((item) => item.id === slug)) {
+        return slug;
+      }
+    } catch {
+      // ignore URL errors
+    }
+    return null;
+  }
+
+  function syncArticleUrl(articleId, { replace = false } = {}) {
+    if (!isBrowser() || key !== 'journal') return;
+    try {
+      const url = new URL(window.location.href);
+      if (articleId) {
+        url.searchParams.set('article', articleId);
+      } else {
+        url.searchParams.delete('article');
+      }
+      const nextHref = url.pathname + url.search + url.hash;
+      const curHref = window.location.pathname + window.location.search + window.location.hash;
+      if (nextHref !== curHref) {
+        if (replace) {
+          window.history.replaceState(window.history.state, '', nextHref);
+        } else {
+          window.history.pushState({ stage: key, article: articleId || null }, '', nextHref);
+        }
+      }
+    } catch {
+      // ignore history errors
+    }
+  }
+
+  if (key === 'journal') {
+    activeArticleId = readArticleFromUrl();
+  }
+
   function getVisibleEditions() {
     if (activeFilter === 'all') return FIELD_NOTES_DATA.editions;
     return FIELD_NOTES_DATA.editions.filter((ed) => ed.track === activeFilter);
@@ -1003,6 +1196,9 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       document.documentElement.dataset.lightboxOpen = 'true';
     } else {
       delete document.documentElement.dataset.lightboxOpen;
+    }
+    if (isBrowser()) {
+      document.body.style.overflow = activeArticleId ? 'hidden' : '';
     }
   }
 
@@ -1025,8 +1221,10 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     if (!modal || !sheet) return;
 
     if (activeArticleId) {
-      sheet.innerHTML = renderArticleModalBody(activeArticleId, activeLocale);
+      sheet.innerHTML = renderFullArticleReader(activeArticleId, activeLocale);
       modal.hidden = false;
+      const scrollEl = sheet.querySelector('[data-reader-scroll]');
+      if (scrollEl) scrollEl.scrollTop = 0;
     } else {
       modal.hidden = true;
       sheet.innerHTML = '';
@@ -1034,8 +1232,17 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     syncDialogFlag();
   }
 
-  function closeModal() {
+  function openArticle(articleId, { syncUrl = true } = {}) {
+    if (!JOURNAL_ISSUES.some((item) => item.id === articleId)) return;
+    activeGalleryId = null;
+    activeArticleId = articleId;
+    if (syncUrl) syncArticleUrl(articleId);
+    updateModalView();
+  }
+
+  function closeModal({ syncUrl = true } = {}) {
     activeArticleId = null;
+    if (syncUrl) syncArticleUrl(null);
     updateModalView();
   }
 
@@ -1135,7 +1342,7 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     if (backBtn) {
       event.preventDefault();
       closeLightbox();
-      closeModal();
+      closeModal({ syncUrl: false });
       if (typeof options.onBackToMap === 'function') {
         options.onBackToMap(event);
       } else {
@@ -1150,7 +1357,7 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       const nextStage = stageLink.getAttribute('data-stage-link');
       if (nextStage && STAGE_ORDER.includes(nextStage)) {
         closeLightbox();
-        closeModal();
+        closeModal({ syncUrl: false });
         if (nextStage === key) {
           event.preventDefault();
           return;
@@ -1210,16 +1417,15 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       return;
     }
 
-    // 7. Open Article reader modal
+    // 7. Open Full-Screen Article reader
     const articleTrigger = target.closest('[data-open-article]');
     if (articleTrigger) {
-      activeGalleryId = null;
-      activeArticleId = articleTrigger.getAttribute('data-open-article');
-      updateModalView();
+      const nextArticleId = articleTrigger.getAttribute('data-open-article');
+      if (nextArticleId) openArticle(nextArticleId);
       return;
     }
 
-    // 8. Close article modal
+    // 8. Close article reader
     if (target.closest('[data-modal-close]')) {
       closeModal();
       return;
@@ -1279,17 +1485,29 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     }
   }
 
+  function handlePopstate() {
+    if (key !== 'journal') return;
+    const fromUrl = readArticleFromUrl();
+    if (fromUrl !== activeArticleId) {
+      activeArticleId = fromUrl;
+      updateModalView();
+    }
+  }
+
   render();
   containerEl.addEventListener('click', handleClick);
   window.addEventListener('keydown', handleKeydown, true);
+  window.addEventListener('popstate', handlePopstate);
 
   return {
     unmount() {
       unmounted = true;
       if (toastTimer) window.clearTimeout(toastTimer);
       delete document.documentElement.dataset.lightboxOpen;
+      if (isBrowser()) document.body.style.overflow = '';
       containerEl.removeEventListener('click', handleClick);
       window.removeEventListener('keydown', handleKeydown, true);
+      window.removeEventListener('popstate', handlePopstate);
       containerEl.innerHTML = '';
     },
   };

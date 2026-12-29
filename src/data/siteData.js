@@ -37,11 +37,9 @@ export const SITE_META = {
     en: 'Causeway Bay, Hong Kong',
   },
   coordinates: '22.28°N · HONG KONG',
-  wechatId: 'QundaoNative',
+  wechatId: 'PoetCoderJun',
   email: 'huzujun1024@gmail.com',
   githubOrgUrl: 'https://github.com/QundaoNative',
-  rednoteUrl: 'https://www.xiaohongshu.com/user/profile/5b40fe744eacab72c9f480ef',
-  douyinSearchUrl: 'https://www.douyin.com/search/%E7%BE%A4%E5%B2%9BNative',
 };
 
 export const STAGE_ORDER = ['manifesto', 'field-notes', 'journal', 'connect'];
@@ -152,9 +150,9 @@ export const STAGES = {
         en: '03 Articles · Qundao Native · Hong Kong Youth Community',
       },
       description: {
-        'zh-HK': '群島 Native 深度手記頻道：ISSUE 00 創刊號編者按，持續沉澱深度復盤、實戰方法論與香港青年實幹者觀察。',
-        'zh-CN': '群岛 Native 深度手记频道：ISSUE 00 创刊号编者按，持续沉淀深度复盘、实战方法论与香港青年实干者观察。',
-        en: 'Qundao Native Articles: Issue 00 Inaugural Note, field recaps, playbooks, and Hong Kong community dispatches.',
+        'zh-HK': '群島 Native 深度手記頻道：深度復盤、實戰方法論與香港 AI 創造者社群觀察，完整收錄創刊編者按、Vol.04 實踐復盤、Vol.02 開放麥回顧與實戰 Workshop 設計手記。',
+        'zh-CN': '群岛 Native 深度手记频道：深度复盘、实战方法论与香港 AI 创造者社群观察，完整收录创刊编者按、Vol.04 实践复盘、Vol.02 开放麦回顾与实战 Workshop 设计手记。',
+        en: 'Qundao Native Articles: field recaps, hands-on workshop playbooks, and Hong Kong AI builder community essays.',
       },
       ogImage: 'https://qundao.world/images/event-after-chat.jpg',
     },
@@ -187,9 +185,9 @@ export const STAGES = {
         en: '04 Connect · Qundao Native · Hong Kong Youth Community',
       },
       description: {
-        'zh-HK': '聯絡群島 Native：微信 QundaoNative、郵箱 huzujun1024@gmail.com、小紅書、抖音與銅鑼灣活動日曆入口。',
-        'zh-CN': '联络群岛 Native：微信 QundaoNative、邮箱 huzujun1024@gmail.com、小红书、抖音与铜锣湾活动日历入口。',
-        en: 'Reach Qundao Native via WeChat (QundaoNative), email (huzujun1024@gmail.com), RedNote, Douyin, or our Causeway Bay calendar.',
+        'zh-HK': '聯絡群島 Native：微信 PoetCoderJun（附實掃二維碼）、郵箱 huzujun1024@gmail.com 與銅鑼灣活動日曆入口。',
+        'zh-CN': '联络群岛 Native：微信 PoetCoderJun（附实扫二维码）、邮箱 huzujun1024@gmail.com 与铜锣湾活动日历入口。',
+        en: 'Reach Qundao Native via WeChat (PoetCoderJun with scannable QR), email (huzujun1024@gmail.com), or our Causeway Bay calendar.',
       },
       ogImage: 'https://qundao.world/images/event-after-chat.jpg',
     },
@@ -210,7 +208,9 @@ export const UI_COPY = {
     copyWechat: '複製微信號',
     copyEmail: '複製郵箱',
     sendEmail: '發送郵件 ↗',
-    backToArticles: '返回列表',
+    backToArticles: '返回全部手記',
+    readFullArticle: '閱讀全文',
+    relatedArticles: '相關手記',
     modalCloseHint: 'ESC',
     refLabel: '來源歸因',
   },
@@ -227,7 +227,9 @@ export const UI_COPY = {
     copyWechat: '复制微信号',
     copyEmail: '复制邮箱',
     sendEmail: '发送邮件 ↗',
-    backToArticles: '返回列表',
+    backToArticles: '返回全部手记',
+    readFullArticle: '阅读全文',
+    relatedArticles: '相关手记',
     modalCloseHint: 'ESC',
     refLabel: '来源归因',
   },
@@ -244,7 +246,9 @@ export const UI_COPY = {
     copyWechat: 'Copy WeChat ID',
     copyEmail: 'Copy Email',
     sendEmail: 'Send Email ↗',
-    backToArticles: 'Back to List',
+    backToArticles: 'All Articles',
+    readFullArticle: 'Read article',
+    relatedArticles: 'Related Articles',
     modalCloseHint: 'ESC',
     refLabel: 'Ref',
   },
@@ -255,6 +259,9 @@ export const UI_COPY = {
    ============================================================================ */
 export const MANIFESTO_DATA = {
   eyebrow: '01 / MANIFESTO',
+  statusLabel: 'HONG KONG · 22.28°N',
+  statementIndex: 'STATEMENT · 01',
+  mottoLines: ['The future is artificial.', 'The connection is human.'],
   /* Verbatim locked manifesto lines (zh-HK locked character-for-character) */
   manifestoLines: {
     'zh-HK': [
@@ -297,44 +304,69 @@ export const MANIFESTO_DATA = {
       label: { 'zh-HK': '零推銷與焦慮賣課', 'zh-CN': '零推销与焦虑卖课', en: 'Zero Pitches' },
     },
   ],
-  whatWeAre: {
-    label: {
-      'zh-HK': '我們是什麼 · WHAT WE ARE',
-      'zh-CN': '我们是什么 · WHAT WE ARE',
-      en: 'WHAT WE ARE',
-    },
-    items: [
-      {
-        'zh-HK': '扎根香港的青年實幹者社群：把正在親手做產品、跑工作流、保持好奇的人聚在同一張桌前。',
-        'zh-CN': '扎根香港的青年实干者社群：把正在亲手做产品、跑工作流、保持好奇的人聚在同一张桌前。',
-        en: 'A Hong Kong community of young builders actively shipping products, workflows, and experiments.',
-      },
-      {
-        'zh-HK': '卸下頭銜的真實協作現場：用公開的案例、坦誠的復盤與開源 Skill 建立長期信任。',
-        'zh-CN': '卸下头衔的真实协作现场：用公开的案例、坦诚的复盘与开源 Skill 建立长期信任。',
-        en: 'A title-free room for real collaboration built on live cases, candid recaps, and open-source Skills.',
-      },
-    ],
+  principlesHeading: {
+    'zh-HK': '核心原則',
+    'zh-CN': '核心原则',
+    en: 'Core Principles',
   },
-  whatWeAreNot: {
-    label: {
-      'zh-HK': '我們不是什麼 · WHAT WE ARE NOT',
-      'zh-CN': '我们不是什么 · WHAT WE ARE NOT',
-      en: 'WHAT WE ARE NOT',
+  principles: [
+    {
+      no: '01',
+      enKicker: 'Builders, Not Bystanders',
+      title: {
+        'zh-HK': '創造者，而非工具人',
+        'zh-CN': '创造者，而非工具人',
+        en: 'Builders, Not Bystanders',
+      },
+      desc: {
+        'zh-HK': '我們聚在一起不是為了焦慮「AI 會不會取代我」，而是帶著問題意識動手把想法做成真實可跑的產品、Agent 與工作流。',
+        'zh-CN': '我们聚在一起不是为了焦虑「AI 会不会取代我」，而是带着问题意识动手把想法做成真实可跑的产品、Agent 与工作流。',
+        en: 'We gather not to dwell on whether AI will replace us, but to bring sharp questions and turn ideas into real products, agents, and live workflows.',
+      },
     },
-    items: [
-      {
-        'zh-HK': '不是單向佈道場，也不是靠販賣技術焦慮、賣課變現維繫的流量局。',
-        'zh-CN': '不是单向布道场，也不是靠贩卖技术焦虑、卖课变现维系的流量局。',
-        en: 'Not a one-way hype stage or a funnel selling tech anxiety and upsell courses.',
+    {
+      no: '02',
+      enKicker: 'Workshop × AI Night Club',
+      title: {
+        'zh-HK': '雙軌現場：實戰與夜談',
+        'zh-CN': '双轨现场：实战与夜谈',
+        en: 'Dual-Track Rooms: Workshop × Night Club',
       },
-      {
-        'zh-HK': '不是交換名片、按頭銜排座的應酬局，現場嚴禁任何硬廣與推銷。',
-        'zh-CN': '不是交换名片、按头衔排座的应酬局，现场严禁任何硬广与推销。',
-        en: 'Not a badge-scanning networking mixer—strictly zero commercial pitches on site.',
+      desc: {
+        'zh-HK': '一條線是打開電腦、當場跑通工具的「實戰 Workshop」；一條線是卸下頭銜、跨行業坦誠碰撞的「AI Night Club」——零賣課、零焦慮話術、零名片應酬。',
+        'zh-CN': '一条线是打开电脑、当场跑通工具的「实战 Workshop」；一条线是卸下头衔、跨行业坦诚碰撞的「AI Night Club」——零卖课、零焦虑话术、零名片应酬。',
+        en: 'One track is hands-on Workshops where laptops open and tools ship on site; the other is AI Night Club for candid, title-free dialogue—zero upsells, zero anxiety rhetoric, zero badge-scanning.',
       },
-    ],
-  },
+    },
+    {
+      no: '03',
+      enKicker: 'Real Work, Shared Openly',
+      title: {
+        'zh-HK': '真實作品，開源沉澱',
+        'zh-CN': '真实作品，开源沉淀',
+        en: 'Real Work, Shared Openly',
+      },
+      desc: {
+        'zh-HK': '現場只聊真正在跑的案例、半成品與真實踩坑，不唸空洞 PPT；有價值的實踐與工具持續寫成手記或開源沉澱，讓每次相聚留下可複用的痕跡。',
+        'zh-CN': '现场只聊真正在跑的案例、半成品与真实踩坑，不念空洞 PPT；有价值的实践与工具持续写成手记或开源沉淀，让每次相聚留下可复用的痕迹。',
+        en: 'We share live workflows, rough prototypes, and honest pitfalls instead of hollow slides—distilling durable takeaways into open-source tools and published field notes.',
+      },
+    },
+    {
+      no: '04',
+      enKicker: 'Human Connection First',
+      title: {
+        'zh-HK': '先成同行者，再談連接',
+        'zh-CN': '先成同行者，再谈连接',
+        en: 'Human Connection First',
+      },
+      desc: {
+        'zh-HK': '模型每天都在迭代，但願意相信你天馬行空、並陪你一起實現的人始終稀缺。我們在香港用長期、高信任的線下場域，把一座座孤島連成群島。',
+        'zh-CN': '模型每天都在迭代，但愿意相信你天马行空、并陪你一起实现的人始终稀缺。我们在香港用长期、高信任的线下场域，把一座座孤岛连成群岛。',
+        en: 'Models evolve every week, yet people willing to take your wildest ideas seriously—and build alongside you—remain rare. We cultivate long-term, high-trust spaces in Hong Kong that turn isolated islands into an archipelago.',
+      },
+    },
+  ],
   creatorsHeading: {
     'zh-HK': '主理人與共創者',
     'zh-CN': '主理人与共创者',
@@ -425,40 +457,6 @@ export const MANIFESTO_DATA = {
           url: 'https://www.xiaohongshu.com/user/profile/62581a10000000001000e836',
         },
       ],
-    },
-  ],
-  principlesHeading: {
-    'zh-HK': '核心原則',
-    'zh-CN': '核心原则',
-    en: 'Core Principles',
-  },
-  principles: [
-    {
-      no: '01',
-      title: { 'zh-HK': '獨立個體', 'zh-CN': '独立个体', en: 'Independent Minds' },
-      desc: {
-        'zh-HK': '保留獨立判斷與問題意識；跨行業視角本身是連結的起點，而非合群的代價。',
-        'zh-CN': '保留独立判断与问题意识；跨行业视角本身是连接的起点，而非合群的代价。',
-        en: 'Keep independent judgment and sharp questions—diverse perspectives spark real connection.',
-      },
-    },
-    {
-      no: '02',
-      title: { 'zh-HK': '真實發生', 'zh-CN': '真实发生', en: 'Real Builds' },
-      desc: {
-        'zh-HK': '只展示真正在跑的工作流、半成品與真實踩坑，把經驗沉澱為可複用的開源公共資產。',
-        'zh-CN': '只展示真正在跑的工作流、半成品与真实踩坑，把经验沉淀为可复用的开源公共资产。',
-        en: 'Only live workflows, honest prototypes, and reusable open-source assets—never hollow decks.',
-      },
-    },
-    {
-      no: '03',
-      title: { 'zh-HK': '人的溫度', 'zh-CN': '人的温度', en: 'Human Warmth' },
-      desc: {
-        'zh-HK': '工具加速產出，但信任、並肩實現與週三晚的深度對談始終屬於真實的人。',
-        'zh-CN': '工具加速产出，但信任、并肩实现与周三晚的深度对谈始终属于真实的人。',
-        en: 'Tools accelerate output, while trust, companionship, and Wednesday nights remain deeply human.',
-      },
     },
   ],
 };
@@ -624,14 +622,9 @@ export const FIELD_NOTES_DATA = {
 };
 
 /* ============================================================================
-   ISLAND 04 · /connect (Single-Screen Minimalist Contact + QR Grid)
-   Real CoreImage-generated scannable QR SVG paths for RedNote & Field Notes
+   ISLAND 04 · /connect (Single-Screen Minimalist Contact + Real WeChat QR)
    ============================================================================ */
 export const QR_SVG_DATA = {
-  rednote: {
-    size: 39,
-    path: 'M1 1h7v1h-7zM11 1h5v1h-5zM17 1h1v1h-1zM19 1h1v1h-1zM21 1h3v1h-3zM25 1h3v1h-3zM31 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM16 2h2v1h-2zM19 2h2v1h-2zM26 2h4v1h-4zM31 2h1v1h-1zM37 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h1v1h-1zM14 3h3v1h-3zM19 3h5v1h-5zM25 3h1v1h-1zM27 3h1v1h-1zM31 3h1v1h-1zM33 3h3v1h-3zM37 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM17 4h2v1h-2zM20 4h2v1h-2zM23 4h1v1h-1zM25 4h4v1h-4zM31 4h1v1h-1zM33 4h3v1h-3zM37 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h2v1h-2zM12 5h1v1h-1zM16 5h1v1h-1zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM29 5h1v1h-1zM31 5h1v1h-1zM33 5h3v1h-3zM37 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM11 6h1v1h-1zM14 6h4v1h-4zM19 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM25 6h1v1h-1zM28 6h2v1h-2zM31 6h1v1h-1zM37 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM25 7h1v1h-1zM27 7h1v1h-1zM29 7h1v1h-1zM31 7h7v1h-7zM9 8h1v1h-1zM11 8h1v1h-1zM14 8h1v1h-1zM16 8h2v1h-2zM20 8h2v1h-2zM24 8h1v1h-1zM27 8h2v1h-2zM1 9h1v1h-1zM3 9h5v1h-5zM11 9h2v1h-2zM14 9h3v1h-3zM19 9h10v1h-10zM31 9h5v1h-5zM1 10h1v1h-1zM4 10h2v1h-2zM9 10h3v1h-3zM13 10h5v1h-5zM26 10h1v1h-1zM29 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM36 10h1v1h-1zM2 11h2v1h-2zM5 11h1v1h-1zM7 11h2v1h-2zM10 11h1v1h-1zM13 11h1v1h-1zM18 11h2v1h-2zM21 11h1v1h-1zM23 11h3v1h-3zM28 11h1v1h-1zM30 11h3v1h-3zM34 11h1v1h-1zM36 11h2v1h-2zM2 12h2v1h-2zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h2v1h-2zM15 12h1v1h-1zM17 12h1v1h-1zM19 12h1v1h-1zM22 12h3v1h-3zM30 12h1v1h-1zM32 12h1v1h-1zM37 12h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM10 13h3v1h-3zM14 13h1v1h-1zM17 13h2v1h-2zM23 13h6v1h-6zM30 13h8v1h-8zM1 14h2v1h-2zM8 14h2v1h-2zM11 14h1v1h-1zM18 14h3v1h-3zM22 14h1v1h-1zM24 14h2v1h-2zM29 14h2v1h-2zM32 14h1v1h-1zM36 14h1v1h-1zM3 15h1v1h-1zM6 15h3v1h-3zM13 15h1v1h-1zM15 15h4v1h-4zM22 15h1v1h-1zM26 15h4v1h-4zM31 15h4v1h-4zM37 15h1v1h-1zM2 16h2v1h-2zM6 16h1v1h-1zM8 16h3v1h-3zM14 16h2v1h-2zM17 16h4v1h-4zM22 16h2v1h-2zM28 16h1v1h-1zM30 16h4v1h-4zM37 16h1v1h-1zM1 17h1v1h-1zM3 17h3v1h-3zM7 17h2v1h-2zM10 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM22 17h1v1h-1zM25 17h2v1h-2zM29 17h3v1h-3zM33 17h1v1h-1zM35 17h3v1h-3zM1 18h1v1h-1zM3 18h2v1h-2zM6 18h1v1h-1zM8 18h2v1h-2zM16 18h1v1h-1zM18 18h2v1h-2zM21 18h1v1h-1zM23 18h1v1h-1zM25 18h3v1h-3zM32 18h1v1h-1zM36 18h1v1h-1zM2 19h2v1h-2zM5 19h3v1h-3zM10 19h1v1h-1zM14 19h5v1h-5zM20 19h1v1h-1zM22 19h2v1h-2zM25 19h7v1h-7zM34 19h4v1h-4zM2 20h2v1h-2zM6 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM16 20h1v1h-1zM20 20h5v1h-5zM27 20h1v1h-1zM29 20h2v1h-2zM32 20h1v1h-1zM37 20h1v1h-1zM2 21h1v1h-1zM6 21h4v1h-4zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h1v1h-1zM18 21h1v1h-1zM20 21h2v1h-2zM26 21h3v1h-3zM30 21h2v1h-2zM33 21h3v1h-3zM1 22h2v1h-2zM5 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM19 22h3v1h-3zM24 22h1v1h-1zM29 22h2v1h-2zM34 22h1v1h-1zM36 22h1v1h-1zM1 23h1v1h-1zM4 23h7v1h-7zM12 23h3v1h-3zM16 23h2v1h-2zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM25 23h1v1h-1zM27 23h2v1h-2zM31 23h4v1h-4zM37 23h1v1h-1zM2 24h1v1h-1zM4 24h2v1h-2zM11 24h3v1h-3zM15 24h3v1h-3zM21 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM32 24h2v1h-2zM3 25h1v1h-1zM7 25h5v1h-5zM13 25h1v1h-1zM15 25h2v1h-2zM19 25h1v1h-1zM21 25h6v1h-6zM29 25h5v1h-5zM35 25h1v1h-1zM37 25h1v1h-1zM1 26h2v1h-2zM4 26h1v1h-1zM8 26h4v1h-4zM13 26h2v1h-2zM16 26h2v1h-2zM24 26h1v1h-1zM26 26h2v1h-2zM1 27h1v1h-1zM3 27h2v1h-2zM7 27h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h3v1h-3zM30 27h2v1h-2zM36 27h2v1h-2zM1 28h1v1h-1zM3 28h2v1h-2zM8 28h1v1h-1zM11 28h3v1h-3zM15 28h1v1h-1zM17 28h1v1h-1zM19 28h1v1h-1zM22 28h2v1h-2zM30 28h1v1h-1zM32 28h1v1h-1zM34 28h1v1h-1zM36 28h2v1h-2zM1 29h1v1h-1zM6 29h2v1h-2zM9 29h3v1h-3zM13 29h3v1h-3zM18 29h1v1h-1zM23 29h1v1h-1zM25 29h9v1h-9zM35 29h1v1h-1zM37 29h1v1h-1zM9 30h5v1h-5zM15 30h1v1h-1zM17 30h8v1h-8zM26 30h1v1h-1zM29 30h1v1h-1zM33 30h2v1h-2zM1 31h7v1h-7zM13 31h1v1h-1zM15 31h2v1h-2zM18 31h1v1h-1zM21 31h2v1h-2zM29 31h1v1h-1zM31 31h1v1h-1zM33 31h1v1h-1zM35 31h3v1h-3zM1 32h1v1h-1zM7 32h1v1h-1zM9 32h3v1h-3zM13 32h1v1h-1zM16 32h5v1h-5zM22 32h4v1h-4zM29 32h1v1h-1zM33 32h2v1h-2zM36 32h2v1h-2zM1 33h1v1h-1zM3 33h3v1h-3zM7 33h1v1h-1zM9 33h2v1h-2zM12 33h3v1h-3zM17 33h1v1h-1zM22 33h1v1h-1zM25 33h2v1h-2zM28 33h6v1h-6zM35 33h3v1h-3zM1 34h1v1h-1zM3 34h3v1h-3zM7 34h1v1h-1zM9 34h2v1h-2zM12 34h3v1h-3zM16 34h1v1h-1zM18 34h2v1h-2zM21 34h4v1h-4zM27 34h3v1h-3zM31 34h1v1h-1zM33 34h1v1h-1zM37 34h1v1h-1zM1 35h1v1h-1zM3 35h3v1h-3zM7 35h1v1h-1zM9 35h1v1h-1zM12 35h2v1h-2zM16 35h2v1h-2zM19 35h2v1h-2zM22 35h2v1h-2zM25 35h3v1h-3zM29 35h1v1h-1zM35 35h3v1h-3zM1 36h1v1h-1zM7 36h1v1h-1zM10 36h2v1h-2zM16 36h1v1h-1zM20 36h4v1h-4zM25 36h1v1h-1zM27 36h3v1h-3zM31 36h1v1h-1zM33 36h2v1h-2zM37 36h1v1h-1zM1 37h7v1h-7zM9 37h3v1h-3zM14 37h1v1h-1zM16 37h1v1h-1zM18 37h1v1h-1zM20 37h2v1h-2zM23 37h1v1h-1zM26 37h2v1h-2zM30 37h2v1h-2zM33 37h1v1h-1zM35 37h3v1h-3z',
-  },
   calendar: {
     size: 31,
     path: 'M1 1h7v1h-7zM10 1h1v1h-1zM14 1h3v1h-3zM18 1h4v1h-4zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM14 2h4v1h-4zM19 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h3v1h-3zM13 3h2v1h-2zM16 3h1v1h-1zM20 3h2v1h-2zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h3v1h-3zM15 4h2v1h-2zM18 4h1v1h-1zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h3v1h-3zM16 5h2v1h-2zM19 5h3v1h-3zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h3v1h-3zM13 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h2v1h-2zM1 9h1v1h-1zM3 9h5v1h-5zM10 9h1v1h-1zM17 9h2v1h-2zM20 9h1v1h-1zM23 9h5v1h-5zM1 10h1v1h-1zM4 10h1v1h-1zM9 10h2v1h-2zM13 10h4v1h-4zM18 10h3v1h-3zM22 10h4v1h-4zM29 10h1v1h-1zM1 11h1v1h-1zM7 11h3v1h-3zM14 11h4v1h-4zM22 11h1v1h-1zM25 11h1v1h-1zM2 12h2v1h-2zM6 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM24 12h3v1h-3zM28 12h1v1h-1zM1 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h4v1h-4zM15 13h2v1h-2zM18 13h1v1h-1zM26 13h2v1h-2zM2 14h4v1h-4zM8 14h5v1h-5zM16 14h2v1h-2zM19 14h7v1h-7zM29 14h1v1h-1zM1 15h1v1h-1zM3 15h3v1h-3zM7 15h1v1h-1zM9 15h1v1h-1zM13 15h1v1h-1zM23 15h1v1h-1zM26 15h2v1h-2zM1 16h1v1h-1zM6 16h1v1h-1zM8 16h2v1h-2zM11 16h3v1h-3zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h2v1h-2zM28 16h1v1h-1zM1 17h1v1h-1zM5 17h4v1h-4zM12 17h2v1h-2zM18 17h3v1h-3zM22 17h1v1h-1zM26 17h2v1h-2zM1 18h1v1h-1zM3 18h3v1h-3zM10 18h2v1h-2zM13 18h4v1h-4zM18 18h8v1h-8zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h5v1h-5zM9 19h3v1h-3zM14 19h4v1h-4zM23 19h3v1h-3zM27 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM13 20h2v1h-2zM20 20h1v1h-1zM22 20h4v1h-4zM28 20h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h3v1h-3zM15 21h4v1h-4zM21 21h5v1h-5zM27 21h3v1h-3zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h5v1h-5zM25 22h5v1h-5zM1 23h7v1h-7zM10 23h1v1h-1zM13 23h1v1h-1zM16 23h3v1h-3zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h3v1h-3zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM13 24h1v1h-1zM15 24h3v1h-3zM19 24h3v1h-3zM25 24h1v1h-1zM28 24h1v1h-1zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h3v1h-3zM16 25h1v1h-1zM18 25h1v1h-1zM21 25h5v1h-5zM27 25h2v1h-2zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM9 26h1v1h-1zM11 26h3v1h-3zM15 26h1v1h-1zM17 26h5v1h-5zM24 26h1v1h-1zM26 26h4v1h-4zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM9 27h1v1h-1zM12 27h2v1h-2zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h2v1h-2zM23 27h6v1h-6zM1 28h1v1h-1zM7 28h1v1h-1zM11 28h2v1h-2zM15 28h3v1h-3zM21 28h1v1h-1zM24 28h3v1h-3zM28 28h1v1h-1zM1 29h7v1h-7zM9 29h6v1h-6zM16 29h3v1h-3zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h3v1h-3z',
@@ -647,11 +640,11 @@ export const CONNECT_DATA = {
   subtitle: {
     'zh-HK': '活動報名、社群加入與合作直連入口。',
     'zh-CN': '活动报名、社群加入与合作直连入口。',
-    en: 'Direct contact, social channels & QR codes.',
+    en: 'Direct contact, WeChat QR & event calendar.',
   },
   direct: {
     wechatLabel: { 'zh-HK': '微信 / WeChat', 'zh-CN': '微信 / WeChat', en: 'WeChat' },
-    wechatValue: 'QundaoNative',
+    wechatValue: 'PoetCoderJun',
     emailLabel: { 'zh-HK': '郵箱 / Email', 'zh-CN': '邮箱 / Email', en: 'Email' },
     emailValue: 'huzujun1024@gmail.com',
     mailtoSubject: {
@@ -664,43 +657,24 @@ export const CONNECT_DATA = {
     {
       id: 'wechat',
       no: '01',
-      title: { 'zh-HK': '微信聯繫', 'zh-CN': '微信联系', en: 'WeChat' },
-      caption: 'WeChat ID: QundaoNative',
-      qrType: 'plate',
-      plateTag: 'WECHAT',
-      plateCode: 'QundaoNative',
+      featured: true,
+      title: { 'zh-HK': '微信直連 · 掃碼加入', 'zh-CN': '微信直连 · 扫码加入', en: 'WeChat · Scan to Join' },
+      caption: 'WeChat ID: PoetCoderJun',
+      qrType: 'image',
+      qrSrc: '/images/wechat-qr-poetcoderjun.png',
+      qrAlt: {
+        'zh-HK': '主理人微信二維碼 PoetCoderJun',
+        'zh-CN': '主理人微信二维码 PoetCoderJun',
+        en: 'WeChat QR code for PoetCoderJun',
+      },
       actionType: 'copy',
-      copyValue: 'QundaoNative',
-      actionLabel: { 'zh-HK': '複製微信號', 'zh-CN': '复制微信号', en: 'Copy ID' },
-    },
-    {
-      id: 'rednote',
-      no: '02',
-      title: { 'zh-HK': '小紅書 / RedNote', 'zh-CN': '小红书 / RedNote', en: 'RedNote' },
-      caption: { 'zh-HK': '現場圖文與活動回顧', 'zh-CN': '现场图文与活动回顾', en: 'Field Visuals & Recaps' },
-      qrType: 'svg',
-      qrKey: 'rednote',
-      actionType: 'link',
-      url: 'https://www.xiaohongshu.com/user/profile/5b40fe744eacab72c9f480ef',
-      actionLabel: { 'zh-HK': '打開主頁 ↗', 'zh-CN': '打开主页 ↗', en: 'Open Profile ↗' },
-    },
-    {
-      id: 'douyin',
-      no: '03',
-      title: { 'zh-HK': '抖音 / Douyin', 'zh-CN': '抖音 / Douyin', en: 'Douyin' },
-      caption: { 'zh-HK': '搜索詞：群岛Native', 'zh-CN': '搜索词：群岛Native', en: 'Search: 群岛Native' },
-      qrType: 'plate',
-      plateTag: 'DOUYIN',
-      plateCode: '群岛Native',
-      actionType: 'copy-and-link',
-      copyValue: '群岛Native',
-      url: 'https://www.douyin.com/search/%E7%BE%A4%E5%B2%9BNative',
-      actionLabel: { 'zh-HK': '複製搜索詞', 'zh-CN': '复制搜索词', en: 'Copy Handle' },
-      linkLabel: '↗',
+      copyValue: 'PoetCoderJun',
+      actionLabel: { 'zh-HK': '複製微信號 PoetCoderJun', 'zh-CN': '复制微信号 PoetCoderJun', en: 'Copy PoetCoderJun' },
     },
     {
       id: 'calendar',
-      no: '04',
+      no: '02',
+      featured: true,
       title: { 'zh-HK': '活動日曆 / Calendar', 'zh-CN': '活动日历 / Calendar', en: 'Event Calendar' },
       caption: { 'zh-HK': '週三晚 · 香港銅鑼灣', 'zh-CN': '周三晚 · 香港铜锣湾', en: 'Wed Nights · Causeway Bay' },
       qrType: 'svg',
@@ -708,6 +682,28 @@ export const CONNECT_DATA = {
       actionType: 'stage',
       stageTarget: 'field-notes',
       actionLabel: { 'zh-HK': '前往現場檔案 →', 'zh-CN': '前往现场档案 →', en: 'View Gallery →' },
+    },
+    {
+      id: 'rednote',
+      no: '03',
+      title: { 'zh-HK': '小紅書 / RedNote', 'zh-CN': '小红书 / RedNote', en: 'RedNote' },
+      caption: { 'zh-HK': '官方社群號籌備中', 'zh-CN': '官方社群号筹备中', en: 'Official account pending' },
+      qrType: 'pending',
+      pendingTag: 'REDNOTE',
+      pendingLabel: { 'zh-HK': '即將公佈', 'zh-CN': '即将公布', en: 'Coming Soon' },
+      actionType: 'pending',
+      actionLabel: { 'zh-HK': '待補充 · Coming Soon', 'zh-CN': '待补充 · Coming Soon', en: 'Coming Soon' },
+    },
+    {
+      id: 'douyin',
+      no: '04',
+      title: { 'zh-HK': '抖音 / Douyin', 'zh-CN': '抖音 / Douyin', en: 'Douyin' },
+      caption: { 'zh-HK': '官方社群號籌備中', 'zh-CN': '官方社群号筹备中', en: 'Official account pending' },
+      qrType: 'pending',
+      pendingTag: 'DOUYIN',
+      pendingLabel: { 'zh-HK': '即將公佈', 'zh-CN': '即将公布', en: 'Coming Soon' },
+      actionType: 'pending',
+      actionLabel: { 'zh-HK': '待補充 · Coming Soon', 'zh-CN': '待补充 · Coming Soon', en: 'Coming Soon' },
     },
   ],
 };
