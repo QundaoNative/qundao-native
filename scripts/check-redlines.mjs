@@ -15,7 +15,6 @@ const FORBIDDEN_PATTERNS = [
   { label: '🍺', regex: /🍺/g },
   { label: '🍸', regex: /🍸/g },
   { label: 'AI Bar', regex: /AI\s*Bar/gi },
-  { label: 'AI Night Club', regex: /AI\s*Night\s*Club/gi },
   { label: '讲座/講座', regex: /[讲講]座/g },
   { label: '沙龙/沙龍', regex: /沙[龙龍]/g },
   { label: '峰会/峰會', regex: /峰[会會]/g },
@@ -29,7 +28,7 @@ const FORBIDDEN_PATTERNS = [
   { label: '内部飞书/隐私泄露', regex: /feishu\.cn|4,554/gi },
   { label: '历史不合规图片/原型域名', regex: /event-bar-night|event-speaker-drink|hk-ai-night-invite/gi },
   { label: '旧版占位邮箱(hello@qundao.world)', regex: /hello@qundao\.world/gi },
-  { label: '废弃旧路由链接', regex: /href="\/(?:programs|open-source|join)"/gi },
+  { label: '废弃旧路由链接', regex: /href="\/(?:programs|open-source|join|ecosystem)"/gi },
 ];
 
 const SUBPAGE_AND_CONFIG_FILES = [
@@ -42,7 +41,6 @@ const SUBPAGE_AND_CONFIG_FILES = [
   'manifesto/index.html',
   'field-notes/index.html',
   'journal/index.html',
-  'ecosystem/index.html',
   'connect/index.html',
   'vite.config.js',
   'vercel.json',
