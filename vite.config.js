@@ -16,7 +16,6 @@ export default defineConfig({
         manifesto: resolve(__dirname, 'manifesto/index.html'),
         'field-notes': resolve(__dirname, 'field-notes/index.html'),
         journal: resolve(__dirname, 'journal/index.html'),
-        ecosystem: resolve(__dirname, 'ecosystem/index.html'),
         connect: resolve(__dirname, 'connect/index.html'),
       },
     },

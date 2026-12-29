@@ -4,8 +4,9 @@
   "framework": "vite",
   "cleanUrls": true,
   "redirects": [
+    { "source": "/ecosystem", "destination": "/manifesto", "permanent": true },
     { "source": "/programs", "destination": "/field-notes", "permanent": true },
-    { "source": "/open-source", "destination": "/ecosystem", "permanent": true },
+    { "source": "/open-source", "destination": "/manifesto", "permanent": true },
     { "source": "/join", "destination": "/connect", "permanent": true }
   ],
   "headers": [
