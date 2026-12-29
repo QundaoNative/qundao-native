@@ -1088,16 +1088,24 @@ export function renderSubpageMarkup(stageKey, locale = 'zh-HK', options = {}) {
           <div class="qd-lightbox-bar">
             <span class="qd-mono-light" data-lightbox-meta></span>
             <div class="qd-lightbox-controls">
-              <button type="button" class="qd-lb-btn" data-lightbox-prev aria-label="${escapeHtml(copy.prev)}">←</button>
-              <button type="button" class="qd-lb-btn" data-lightbox-next aria-label="${escapeHtml(copy.next)}">→</button>
+              <span class="qd-lb-counter" data-lightbox-counter hidden></span>
+              <button type="button" class="qd-lb-btn" data-lightbox-photo-prev aria-label="${escapeHtml(copy.prev)}">←</button>
+              <button type="button" class="qd-lb-btn" data-lightbox-photo-next aria-label="${escapeHtml(copy.next)}">→</button>
               <button type="button" class="qd-lb-btn qd-lb-close" data-lightbox-close aria-label="${escapeHtml(copy.close)}">${escapeHtml(copy.close)} ✕</button>
             </div>
           </div>
           <div class="qd-lightbox-body">
-            <div class="qd-lightbox-media">
-              <button type="button" class="qd-lb-stage-arrow is-prev" data-lightbox-prev aria-label="${escapeHtml(copy.prev)}">←</button>
-              <img alt="" data-lightbox-img />
-              <button type="button" class="qd-lb-stage-arrow is-next" data-lightbox-next aria-label="${escapeHtml(copy.next)}">→</button>
+            <div class="qd-lightbox-stage">
+              <div class="qd-lightbox-media" data-lightbox-swipe-area>
+                <button type="button" class="qd-lb-stage-arrow is-prev" data-lightbox-photo-prev aria-label="${escapeHtml(copy.prev)}">←</button>
+                <img alt="" data-lightbox-img />
+                <button type="button" class="qd-lb-stage-arrow is-next" data-lightbox-photo-next aria-label="${escapeHtml(copy.next)}">→</button>
+              </div>
+              <div class="qd-lb-photo-bar">
+                <span class="qd-lb-photo-index" data-lightbox-photo-index></span>
+                <span class="qd-lb-photo-caption" data-lightbox-photo-caption></span>
+              </div>
+              <div class="qd-lb-filmstrip" data-lightbox-filmstrip role="listbox" aria-label="Event photos" hidden></div>
             </div>
             <div class="qd-lightbox-info">
               <div class="qd-lightbox-top">
@@ -1108,7 +1116,19 @@ export function renderSubpageMarkup(stageKey, locale = 'zh-HK', options = {}) {
               <div class="qd-mono-light-dim" data-lightbox-attendance></div>
               <p class="qd-lightbox-desc" data-lightbox-desc></p>
               <a class="qd-lb-link" data-lightbox-link target="_blank" rel="noopener noreferrer" hidden></a>
-              <div class="qd-lightbox-keys">← / → · ESC</div>
+              <div class="qd-lb-edition-foot">
+                <div class="qd-lb-edition-nav">
+                  <button type="button" class="qd-lb-ed-btn" data-lightbox-edition-prev>
+                    <span class="qd-lb-ed-dir">← ${escapeHtml(copy.prevEdition)}</span>
+                    <strong class="qd-lb-ed-vol" data-lightbox-prev-vol></strong>
+                  </button>
+                  <button type="button" class="qd-lb-ed-btn is-next" data-lightbox-edition-next>
+                    <span class="qd-lb-ed-dir">${escapeHtml(copy.nextEdition)} →</span>
+                    <strong class="qd-lb-ed-vol" data-lightbox-next-vol></strong>
+                  </button>
+                </div>
+                <div class="qd-lightbox-keys" data-lightbox-keys></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1154,6 +1174,9 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
   let activeJournalCategory = 'all';
   let activeArticleId = null;
   let activeGalleryId = null;
+  let activePhotoIndex = 0;
+  let touchStartX = null;
+  let touchStartY = null;
   let toastTimer = null;
   let unmounted = false;
 
@@ -1260,6 +1283,13 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     updateModalView();
   }
 
+  function getEditionPhotos(ed) {
+    if (Array.isArray(ed.photos) && ed.photos.length > 0) {
+      return ed.photos;
+    }
+    return [{ src: ed.photo, caption: ed.title }];
+  }
+
   function updateLightboxView() {
     const lb = containerEl.querySelector('[data-lightbox]');
     if (!lb) return;
@@ -1268,27 +1298,95 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     if (idx < 0) {
       lb.hidden = true;
       activeGalleryId = null;
+      activePhotoIndex = 0;
       syncDialogFlag();
       return;
     }
 
     const ed = pool[idx];
+    const photos = getEditionPhotos(ed);
+    const totalPhotos = photos.length;
+    const isMultiPhoto = totalPhotos > 1;
+    if (activePhotoIndex < 0 || activePhotoIndex >= totalPhotos) {
+      activePhotoIndex = 0;
+    }
+    const activePhoto = photos[activePhotoIndex];
+    const photoCounterStr = `PHOTO ${String(activePhotoIndex + 1).padStart(2, '0')} / ${String(totalPhotos).padStart(2, '0')}`;
+    const copy = UI_COPY[activeLocale];
+
     const metaEl = lb.querySelector('[data-lightbox-meta]');
+    const counterEl = lb.querySelector('[data-lightbox-counter]');
     const imgEl = lb.querySelector('[data-lightbox-img]');
+    const photoIdxEl = lb.querySelector('[data-lightbox-photo-index]');
+    const photoCaptionEl = lb.querySelector('[data-lightbox-photo-caption]');
+    const filmstripEl = lb.querySelector('[data-lightbox-filmstrip]');
     const figEl = lb.querySelector('[data-lightbox-fig]');
     const badgeEl = lb.querySelector('[data-lightbox-badge]');
     const attEl = lb.querySelector('[data-lightbox-attendance]');
     const titleEl = lb.querySelector('[data-lightbox-title]');
     const descEl = lb.querySelector('[data-lightbox-desc]');
     const linkEl = lb.querySelector('[data-lightbox-link]');
+    const keysEl = lb.querySelector('[data-lightbox-keys]');
+    const prevVolEl = lb.querySelector('[data-lightbox-prev-vol]');
+    const nextVolEl = lb.querySelector('[data-lightbox-next-vol]');
+    const prevEdBtn = lb.querySelector('[data-lightbox-edition-prev]');
+    const nextEdBtn = lb.querySelector('[data-lightbox-edition-next]');
 
     if (metaEl) {
-      metaEl.textContent = `${ed.date} · ${t(ed.location, activeLocale)} · ${String(idx + 1).padStart(2, '0')} / ${String(pool.length).padStart(2, '0')}`;
+      metaEl.textContent = `${ed.vol} · ${ed.date} · ${t(ed.location, activeLocale)}`;
     }
+    if (counterEl) {
+      counterEl.textContent = photoCounterStr;
+      counterEl.hidden = !isMultiPhoto;
+    }
+
+    lb.querySelectorAll('[data-lightbox-photo-prev], [data-lightbox-photo-next]').forEach((btn) => {
+      btn.hidden = !isMultiPhoto;
+    });
+
     if (imgEl) {
-      imgEl.src = ed.photo;
-      imgEl.alt = `${ed.vol} ${t(ed.title, activeLocale)}`;
+      imgEl.src = activePhoto.src;
+      imgEl.alt = `${ed.vol} · ${t(activePhoto.caption, activeLocale) || t(ed.title, activeLocale)}`;
     }
+    if (photoIdxEl) {
+      photoIdxEl.textContent = photoCounterStr;
+    }
+    if (photoCaptionEl) {
+      photoCaptionEl.textContent = t(activePhoto.caption, activeLocale) || t(ed.title, activeLocale);
+    }
+
+    if (filmstripEl) {
+      if (isMultiPhoto) {
+        filmstripEl.innerHTML = photos
+          .map((item, i) => {
+            const active = i === activePhotoIndex;
+            const num = String(i + 1).padStart(2, '0');
+            return `
+              <button
+                type="button"
+                class="qd-lb-thumb${active ? ' is-active' : ''}"
+                data-lightbox-thumb="${i}"
+                role="option"
+                aria-selected="${active ? 'true' : 'false'}"
+                aria-label="${escapeHtml(`${ed.vol} ${num} / ${String(totalPhotos).padStart(2, '0')}`)}"
+              >
+                <img src="${escapeHtml(item.src)}" alt="" loading="lazy" />
+                <span class="qd-lb-thumb-no">${num}</span>
+              </button>
+            `;
+          })
+          .join('');
+        filmstripEl.hidden = false;
+        const activeThumb = filmstripEl.querySelector('.qd-lb-thumb.is-active');
+        if (activeThumb && typeof activeThumb.scrollIntoView === 'function') {
+          activeThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      } else {
+        filmstripEl.innerHTML = '';
+        filmstripEl.hidden = true;
+      }
+    }
+
     if (figEl) {
       figEl.textContent = ed.fig || ed.vol;
     }
@@ -1317,21 +1415,44 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       }
     }
 
+    const prevEdition = pool[(idx - 1 + pool.length) % pool.length];
+    const nextEdition = pool[(idx + 1) % pool.length];
+    if (prevVolEl && prevEdition) prevVolEl.textContent = prevEdition.vol;
+    if (nextVolEl && nextEdition) nextVolEl.textContent = nextEdition.vol;
+    if (prevEdBtn) prevEdBtn.hidden = pool.length <= 1;
+    if (nextEdBtn) nextEdBtn.hidden = pool.length <= 1;
+
+    if (keysEl) {
+      keysEl.textContent = isMultiPhoto ? copy.keysMulti : copy.keysSingle;
+    }
+
     lb.hidden = false;
     syncDialogFlag();
   }
 
-  function stepLightbox(delta) {
+  function stepLightboxPhoto(delta) {
     const pool = getVisibleEditions();
-    if (pool.length === 0) return;
+    const ed = pool.find((item) => item.id === activeGalleryId);
+    if (!ed) return;
+    const photos = getEditionPhotos(ed);
+    if (photos.length <= 1) return;
+    activePhotoIndex = (activePhotoIndex + delta + photos.length) % photos.length;
+    updateLightboxView();
+  }
+
+  function stepLightboxEdition(delta) {
+    const pool = getVisibleEditions();
+    if (pool.length <= 1) return;
     const currentIdx = pool.findIndex((ed) => ed.id === activeGalleryId);
     const nextIdx = (currentIdx + delta + pool.length) % pool.length;
     activeGalleryId = pool[nextIdx].id;
+    activePhotoIndex = 0;
     updateLightboxView();
   }
 
   function closeLightbox() {
     activeGalleryId = null;
+    activePhotoIndex = 0;
     updateLightboxView();
   }
 
@@ -1426,6 +1547,7 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     if (galleryTrigger) {
       activeArticleId = null;
       activeGalleryId = galleryTrigger.getAttribute('data-open-gallery');
+      activePhotoIndex = 0;
       updateLightboxView();
       return;
     }
@@ -1444,19 +1566,39 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       return;
     }
 
-    // 9. Gallery Lightbox controls
+    // 9. Gallery Lightbox controls (multi-photo + filmstrip + cross-edition)
     if (target.closest('[data-lightbox-close]')) {
       closeLightbox();
       return;
     }
 
-    if (target.closest('[data-lightbox-prev]')) {
-      stepLightbox(-1);
+    const thumbBtn = target.closest('[data-lightbox-thumb]');
+    if (thumbBtn) {
+      const idx = Number.parseInt(thumbBtn.getAttribute('data-lightbox-thumb') || '0', 10);
+      if (Number.isFinite(idx)) {
+        activePhotoIndex = idx;
+        updateLightboxView();
+      }
       return;
     }
 
-    if (target.closest('[data-lightbox-next]')) {
-      stepLightbox(1);
+    if (target.closest('[data-lightbox-photo-prev]')) {
+      stepLightboxPhoto(-1);
+      return;
+    }
+
+    if (target.closest('[data-lightbox-photo-next]')) {
+      stepLightboxPhoto(1);
+      return;
+    }
+
+    if (target.closest('[data-lightbox-edition-prev]')) {
+      stepLightboxEdition(-1);
+      return;
+    }
+
+    if (target.closest('[data-lightbox-edition-next]')) {
+      stepLightboxEdition(1);
       return;
     }
 
@@ -1481,10 +1623,10 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
         closeLightbox();
       } else if (event.key === 'ArrowLeft') {
         event.preventDefault();
-        stepLightbox(-1);
+        stepLightboxPhoto(-1);
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
-        stepLightbox(1);
+        stepLightboxPhoto(1);
       }
       return;
     }
@@ -1495,6 +1637,31 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
         event.stopImmediatePropagation();
         closeModal();
       }
+    }
+  }
+
+  function handleTouchStart(event) {
+    if (!activeGalleryId) return;
+    const target = event.target;
+    if (!(target instanceof Element) || !target.closest('[data-lightbox-swipe-area]')) return;
+    const touch = event.touches?.[0];
+    if (!touch) return;
+    touchStartX = touch.clientX;
+    touchStartY = touch.clientY;
+  }
+
+  function handleTouchEnd(event) {
+    if (!activeGalleryId || touchStartX == null || touchStartY == null) return;
+    const touch = event.changedTouches?.[0];
+    const startX = touchStartX;
+    const startY = touchStartY;
+    touchStartX = null;
+    touchStartY = null;
+    if (!touch) return;
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      stepLightboxPhoto(dx < 0 ? 1 : -1);
     }
   }
 
@@ -1509,6 +1676,8 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
 
   render();
   containerEl.addEventListener('click', handleClick);
+  containerEl.addEventListener('touchstart', handleTouchStart, { passive: true });
+  containerEl.addEventListener('touchend', handleTouchEnd, { passive: true });
   window.addEventListener('keydown', handleKeydown, true);
   window.addEventListener('popstate', handlePopstate);
 
@@ -1519,6 +1688,8 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       delete document.documentElement.dataset.lightboxOpen;
       if (isBrowser()) document.body.style.overflow = '';
       containerEl.removeEventListener('click', handleClick);
+      containerEl.removeEventListener('touchstart', handleTouchStart);
+      containerEl.removeEventListener('touchend', handleTouchEnd);
       window.removeEventListener('keydown', handleKeydown, true);
       window.removeEventListener('popstate', handlePopstate);
       containerEl.innerHTML = '';
