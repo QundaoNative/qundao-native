@@ -80,8 +80,13 @@ export function setLocale(loc) {
   if (isBrowser()) {
     try {
       window.localStorage.setItem(LOCALE_STORAGE_KEY, normalized);
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        url.searchParams.delete('lang');
+        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+      }
     } catch {
-      // ignore storage errors
+      // ignore storage/history errors
     }
     document.documentElement.lang = normalized;
     try {
@@ -829,7 +834,7 @@ function renderJournalStage(locale, activeCategory = 'all') {
           .join('')
       : `
         <article class="qd-empty-desk">
-          <span class="qd-mono-signal">${escapeHtml(JOURNAL_META.emptyCategory.code)}</span>
+          <span class="qd-mono-signal">${escapeHtml(t(JOURNAL_META.emptyCategory.code, locale))}</span>
           <h3>${escapeHtml(t(JOURNAL_META.emptyCategory.title, locale))}</h3>
           <p>${escapeHtml(t(JOURNAL_META.emptyCategory.desc, locale))}</p>
           <div class="qd-empty-actions">
@@ -1160,7 +1165,7 @@ function renderConnectStage(locale, refCode = '', selectedIntent = 'attend') {
         <article class="qd-channel-card">
           <span class="qd-mono-signal">${escapeHtml(ch.no)}</span>
           <h3 class="qd-channel-title">${escapeHtml(t(ch.title, locale))}</h3>
-          <div class="qd-channel-handle">${escapeHtml(ch.handle)}</div>
+          <div class="qd-channel-handle">${escapeHtml(t(ch.handle, locale))}</div>
           <p class="qd-body-text">${escapeHtml(t(ch.desc, locale))}</p>
           <div class="qd-channel-foot">${actionHtml}</div>
         </article>

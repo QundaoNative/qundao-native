@@ -1274,7 +1274,11 @@ export const CONNECT_DATA = {
     {
       no: '01 / REDNOTE',
       title: { 'zh-HK': '小紅書 / RedNote', 'zh-CN': '小红书 / RedNote', en: 'RedNote / Xiaohongshu' },
-      handle: 'Qundao Native · 現場圖文與回顧',
+      handle: {
+        'zh-HK': 'Qundao Native · 現場圖文與回顧',
+        'zh-CN': 'Qundao Native · 现场图文与回顾',
+        en: 'Qundao Native · Field Visuals & Recaps',
+      },
       desc: {
         'zh-HK': '追蹤每期銅鑼灣現場紀實、實戰工作流圖卡與創作者切片。',
         'zh-CN': '追踪每期铜锣湾现场纪实、实战工作流图卡与创作者切片。',
@@ -1287,7 +1291,11 @@ export const CONNECT_DATA = {
     {
       no: '02 / DOUYIN',
       title: { 'zh-HK': '抖音 / Douyin', 'zh-CN': '抖音 / Douyin', en: 'Douyin' },
-      handle: '搜索「群島Native」',
+      handle: {
+        'zh-HK': '搜索「群島Native」',
+        'zh-CN': '搜索「群岛Native」',
+        en: 'Search "QundaoNative"',
+      },
       handleCopy: '群岛Native',
       desc: {
         'zh-HK': '觀看開放麥高光片段、實戰演示短片與香港青年創作者訪談。',

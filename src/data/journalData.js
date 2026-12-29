@@ -57,7 +57,11 @@ export const JOURNAL_META = {
     },
   },
   emptyCategory: {
-    code: 'FORTHCOMING · 專題排期中',
+    code: {
+      'zh-HK': 'FORTHCOMING · 專題排期中',
+      'zh-CN': 'FORTHCOMING · 专题排期中',
+      en: 'FORTHCOMING · IN PREPARATION',
+    },
     title: {
       'zh-HK': '該欄目首批深度專題正在編輯排期中',
       'zh-CN': '该栏目首批深度专题正在编辑排期中',
