@@ -1,31 +1,35 @@
 import {
+  LOCALE_ORDER,
+  LOCALE_LABELS,
   SITE_META,
   STAGE_ORDER,
   STAGE_ROUTES,
   STAGES,
-  UPCOMING_STAGE_DLC,
   UI_COPY,
   MANIFESTO_DATA,
   FIELD_NOTES_DATA,
-  PROGRAMS_DATA,
-  OPEN_SOURCE_DATA,
-  JOIN_DATA,
+  ECOSYSTEM_DATA,
+  CONNECT_DATA,
 } from './data/siteData.js';
+import { JOURNAL_CATEGORIES, JOURNAL_META, JOURNAL_ISSUES } from './data/journalData.js';
 
-export { STAGE_ORDER, STAGE_ROUTES };
+export { STAGE_ORDER, STAGE_ROUTES, LOCALE_ORDER };
 
 const LOCALE_STORAGE_KEY = 'qundao-locale';
 const VISITED_STORAGE_KEY = 'qundao-visited-stages';
 const REF_STORAGE_KEY = 'qundao-ref';
 
-let currentLocaleCache = 'zh';
+let currentLocaleCache = 'zh-HK';
 
 function isBrowser() {
   return typeof window !== 'undefined' && typeof document !== 'undefined';
 }
 
 function normalizeLocale(loc) {
-  return loc === 'en' ? 'en' : 'zh';
+  if (loc === 'en') return 'en';
+  if (loc === 'zh-CN' || loc === 'zh-Hans' || loc === 'zh-SG') return 'zh-CN';
+  if (loc === 'zh-HK' || loc === 'zh-TW' || loc === 'zh-Hant' || loc === 'zh') return 'zh-HK';
+  return 'zh-HK';
 }
 
 function normalizeStageKey(stageKey) {
@@ -44,16 +48,25 @@ function escapeHtml(str) {
 function t(field, locale) {
   if (field == null) return '';
   if (typeof field === 'string') return field;
-  return field[locale] ?? field.zh ?? field.en ?? '';
+  return field[locale] ?? field['zh-HK'] ?? field['zh-CN'] ?? field.en ?? '';
 }
 
 export function getLocale() {
   if (!isBrowser()) return currentLocaleCache;
   try {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get('lang');
+    if (fromUrl && LOCALE_ORDER.includes(normalizeLocale(fromUrl))) {
+      const normalized = normalizeLocale(fromUrl);
+      currentLocaleCache = normalized;
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, normalized);
+      return normalized;
+    }
     const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-    if (saved === 'zh' || saved === 'en') {
-      currentLocaleCache = saved;
-      return saved;
+    if (saved) {
+      const normalized = normalizeLocale(saved);
+      currentLocaleCache = normalized;
+      return normalized;
     }
   } catch {
     // ignore storage errors
@@ -70,12 +83,17 @@ export function setLocale(loc) {
     } catch {
       // ignore storage errors
     }
-    document.documentElement.lang = normalized === 'en' ? 'en' : 'zh-CN';
+    document.documentElement.lang = normalized;
+    try {
+      window.dispatchEvent(new CustomEvent('qundao:locale-change', { detail: { locale: normalized } }));
+    } catch {
+      // ignore event errors
+    }
   }
   return normalized;
 }
 
-export function getStageMeta(stageKey, locale = 'zh') {
+export function getStageMeta(stageKey, locale = 'zh-HK') {
   const key = normalizeStageKey(stageKey);
   const loc = normalizeLocale(locale);
   const stage = STAGES[key];
@@ -83,10 +101,11 @@ export function getStageMeta(stageKey, locale = 'zh') {
     key: stage.key,
     no: stage.no,
     route: stage.route,
-    name: t(stage.name, loc),
     en: stage.en,
+    eyebrow: stage.eyebrow,
+    name: t(stage.name, loc),
+    navLabel: t(stage.navLabel, loc),
     subtitle: t(stage.subtitle, loc),
-    railLabel: t(stage.railLabel, loc),
     seoTitle: t(stage.seo.title, loc),
     seoDescription: t(stage.seo.description, loc),
     ogImage: stage.seo.ogImage,
@@ -139,156 +158,256 @@ export function getReferralCode() {
   }
 }
 
-function buildAttendRemark(locale, refCode) {
-  const base = t(JOIN_DATA.layers.attend.defaultRemark, locale);
-  return refCode ? `${base} [ref:${refCode}]` : base;
+function withRef(baseText, refCode) {
+  return refCode ? `${baseText} [ref:${refCode}]` : baseText;
 }
 
-function buildSpeakerRemark(locale, privacyId, refCode) {
-  const opt =
-    JOIN_DATA.layers.cocreate.privacyOptions.find((item) => item.id === privacyId) ||
-    JOIN_DATA.layers.cocreate.privacyOptions[0];
-  const base = t(opt.remark, locale);
-  return refCode ? `${base} [ref:${refCode}]` : base;
+function buildConnectRemark(locale, intentId, refCode) {
+  const found =
+    CONNECT_DATA.wechatChannel.intents.find((item) => item.id === intentId) ||
+    CONNECT_DATA.wechatChannel.intents[0];
+  return withRef(t(found.remark, locale), refCode);
 }
 
+/* ============================================================================
+   ISLAND 01 RENDERER · /manifesto
+   ============================================================================ */
 function renderManifestoStage(locale) {
-  const copy = UI_COPY[locale];
   const data = MANIFESTO_DATA;
+  const lines = data.manifestoLines[locale] || data.manifestoLines['zh-HK'];
 
-  const signalsHtml = data.signals
-    .map((sig) => {
-      const displayVal = locale === 'en' && sig.valueEn ? sig.valueEn : sig.value;
-      return `
-        <article class="qd-signal-cell">
-          <div class="qd-signal-value">${escapeHtml(displayVal)}</div>
-          <div class="qd-signal-label">${escapeHtml(t(sig.label, locale))}</div>
-          <p class="qd-signal-note">${escapeHtml(t(sig.note, locale))}</p>
-        </article>
-      `;
+  const manifestoParagraphsHtml = lines
+    .map((line, idx) => {
+      const cls = idx === lines.length - 1 ? 'qd-manifesto-line is-closing' : 'qd-manifesto-line';
+      return `<p class="${cls}">${escapeHtml(line)}</p>`;
     })
     .join('');
 
-  const pillarsHtml = data.pillars
+  const metricsHtml = data.metrics
     .map(
-      (pillar) => `
-        <article class="qd-card qd-pillar-card">
-          <div class="qd-mono-tag">${escapeHtml(pillar.no)}</div>
-          <h3 class="qd-card-title">${escapeHtml(t(pillar.title, locale))} <span class="qd-title-en">${escapeHtml(pillar.enTag)}</span></h3>
-          <p class="qd-card-text">${escapeHtml(t(pillar.desc, locale))}</p>
+      (item) => `
+        <article class="qd-metric-cell">
+          <span class="qd-mono-dim">${escapeHtml(item.code)}</span>
+          <strong class="qd-metric-val">${escapeHtml(item.value)}</strong>
+          <span class="qd-metric-label">${escapeHtml(t(item.label, locale))}</span>
         </article>
+      `
+    )
+    .join('');
+
+  const areItemsHtml = data.whatWeAre.items
+    .map(
+      (item) => `
+        <li class="qd-contrast-item">
+          <span class="qd-mono-signal">${escapeHtml(item.no)}</span>
+          <p>${escapeHtml(t(item.text, locale))}</p>
+        </li>
+      `
+    )
+    .join('');
+
+  const areNotItemsHtml = data.whatWeAreNot.items
+    .map(
+      (item) => `
+        <li class="qd-contrast-item">
+          <span class="qd-mono-dim">${escapeHtml(item.no)}</span>
+          <p>${escapeHtml(t(item.text, locale))}</p>
+        </li>
+      `
+    )
+    .join('');
+
+  const principlesHtml = data.principles
+    .map(
+      (p, idx) => `
+        <details class="qd-principle-accordion"${idx === 0 ? ' open' : ''}>
+          <summary class="qd-principle-summary">
+            <div class="qd-principle-head">
+              <span class="qd-mono-signal">${escapeHtml(p.no)}</span>
+              <h3 class="qd-principle-title">${escapeHtml(t(p.title, locale))}</h3>
+            </div>
+            <p class="qd-principle-teaser">${escapeHtml(t(p.summary, locale))}</p>
+            <span class="qd-accordion-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="qd-principle-body">
+            <p>${escapeHtml(t(p.detail, locale))}</p>
+          </div>
+        </details>
       `
     )
     .join('');
 
   const creatorsHtml = data.creators
     .map((creator) => {
-      const avatarClass = creator.cropBeigeEdge ? 'qd-avatar-img qd-avatar-jun' : 'qd-avatar-img';
-      const highlightsHtml = creator.highlights
-        .map((hl) => `<span class="qd-chip">${escapeHtml(t(hl, locale))}</span>`)
+      const imgCls = creator.cropBeigeEdge ? 'qd-portrait-img qd-portrait-jun' : 'qd-portrait-img';
+      const tagsHtml = creator.tags
+        .map((tg) => `<span class="qd-tag">${escapeHtml(t(tg, locale))}</span>`)
         .join('');
       const linksHtml = creator.links
         .map(
           (lnk) => `
-            <a class="qd-inline-link" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">
+            <a class="qd-text-link" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">
               ${escapeHtml(t(lnk.label, locale))}
             </a>
           `
         )
         .join('');
+
       return `
-        <article class="qd-card qd-creator-card">
-          <div class="qd-creator-head">
-            <div class="qd-avatar-frame">
-              <img class="${avatarClass}" src="${escapeHtml(creator.avatar)}" alt="${escapeHtml(t(creator.name, locale))}" loading="lazy" />
+        <article class="qd-curator-card">
+          <figure class="qd-portrait-figure">
+            <div class="qd-portrait-frame">
+              <img class="${imgCls}" src="${escapeHtml(creator.avatar)}" alt="${escapeHtml(t(creator.name, locale))}" loading="lazy" />
             </div>
-            <div class="qd-creator-meta">
-              <span class="qd-mono-pill">${escapeHtml(t(creator.badge, locale))}</span>
-              <h3 class="qd-card-title">${escapeHtml(t(creator.name, locale))}</h3>
-              <div class="qd-creator-role">${escapeHtml(t(creator.role, locale))}</div>
-            </div>
+            <figcaption class="qd-fig-bar">${escapeHtml(creator.figCode)}</figcaption>
+          </figure>
+          <div class="qd-curator-body">
+            <h3 class="qd-curator-name">${escapeHtml(t(creator.name, locale))}</h3>
+            <div class="qd-curator-role">${escapeHtml(t(creator.role, locale))}</div>
+            <p class="qd-body-text">${escapeHtml(t(creator.bio, locale))}</p>
+            <div class="qd-tag-row">${tagsHtml}</div>
+            <div class="qd-curator-links">${linksHtml}</div>
           </div>
-          <p class="qd-card-text">${escapeHtml(t(creator.bio, locale))}</p>
-          <div class="qd-chip-row">${highlightsHtml}</div>
-          <div class="qd-creator-links">${linksHtml}</div>
         </article>
       `;
     })
     .join('');
 
   return `
-    <section class="qd-stage-hero">
-      <div class="qd-eyebrow">${escapeHtml(t(data.eyebrow, locale))}</div>
-      <h1 class="qd-h1">${escapeHtml(t(data.title, locale))}</h1>
-      <p class="qd-lead">${escapeHtml(t(data.lead, locale))}</p>
-      <div class="qd-slogan-bar">
-        <span class="qd-slogan-dot" aria-hidden="true"></span>
-        <span class="qd-slogan-text">${escapeHtml(SITE_META.slogan)}</span>
-        <span class="qd-slogan-loc">${escapeHtml(t(SITE_META.location, locale))}</span>
+    <section class="qd-hero qd-hero-manifesto">
+      <div class="qd-hero-top">
+        <span class="qd-eyebrow">${escapeHtml(data.eyebrow)}</span>
+        <span class="qd-status-pill">
+          <i class="qd-signal-dot" aria-hidden="true"></i>
+          ${escapeHtml(t(data.statusLabel, locale))}
+        </span>
       </div>
-    </section>
 
-    <section class="qd-manifesto-quote-box" aria-label="Manifesto">
-      <blockquote class="qd-blockquote">「${escapeHtml(t(data.quote, locale))}」</blockquote>
-      <p class="qd-quote-sub">${escapeHtml(t(data.quoteSub, locale))}</p>
-    </section>
+      <h1 class="qd-motto-display">${escapeHtml(SITE_META.motto)}</h1>
+      <p class="qd-slogan-sub">${escapeHtml(SITE_META.slogan)}</p>
 
-    <section class="qd-section" aria-label="Live Community Signals">
-      <div class="qd-signal-grid">
-        ${signalsHtml}
+      <div class="qd-manifesto-statement" aria-label="Brand Manifesto">
+        <div class="qd-statement-index">
+          <span class="qd-mono-dim">STATEMENT · 01</span>
+          <span class="qd-mono-dim">${escapeHtml(t(SITE_META.fullTitle, locale))}</span>
+        </div>
+        <div class="qd-statement-body">
+          ${manifestoParagraphsHtml}
+        </div>
       </div>
-    </section>
 
-    <section class="qd-section">
-      <div class="qd-section-head">
-        <span class="qd-mono-tag">01.2 · TEMPERAMENT</span>
-        <h2 class="qd-h2">${escapeHtml(t(data.pillarsHeading, locale))}</h2>
-      </div>
-      <div class="qd-grid-3">
-        ${pillarsHtml}
+      <div class="qd-metrics-strip" aria-label="Community Signals">
+        ${metricsHtml}
       </div>
     </section>
 
     <section class="qd-section">
       <div class="qd-section-head">
-        <span class="qd-mono-tag">01.3 · CO-CREATORS &amp; NODES</span>
+        <span class="qd-eyebrow">${escapeHtml(data.contrastEyebrow)}</span>
+        <h2 class="qd-h2">${escapeHtml(t(data.contrastHeading, locale))}</h2>
+      </div>
+
+      <div class="qd-contrast-grid">
+        <article class="qd-contrast-col qd-contrast-yes">
+          <div class="qd-contrast-head">
+            <i class="qd-signal-dot" aria-hidden="true"></i>
+            <span>${escapeHtml(t(data.whatWeAre.label, locale))}</span>
+          </div>
+          <ul class="qd-contrast-list">${areItemsHtml}</ul>
+          <div class="qd-contrast-axiom">${escapeHtml(t(data.whatWeAre.axiom, locale))}</div>
+        </article>
+
+        <article class="qd-contrast-col qd-contrast-no">
+          <div class="qd-contrast-head">
+            <span class="qd-contrast-dash" aria-hidden="true">—</span>
+            <span>${escapeHtml(t(data.whatWeAreNot.label, locale))}</span>
+          </div>
+          <ul class="qd-contrast-list">${areNotItemsHtml}</ul>
+          <div class="qd-contrast-axiom">${escapeHtml(t(data.whatWeAreNot.axiom, locale))}</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="qd-section">
+      <div class="qd-section-head">
+        <span class="qd-eyebrow">${escapeHtml(data.principlesEyebrow)}</span>
+        <h2 class="qd-h2">${escapeHtml(t(data.principlesHeading, locale))}</h2>
+      </div>
+
+      <div class="qd-principles-list">
+        ${principlesHtml}
+      </div>
+    </section>
+
+    <section class="qd-section">
+      <div class="qd-section-head">
+        <span class="qd-eyebrow">${escapeHtml(data.creatorsEyebrow)}</span>
         <h2 class="qd-h2">${escapeHtml(t(data.creatorsHeading, locale))}</h2>
         <p class="qd-section-lead">${escapeHtml(t(data.creatorsLead, locale))}</p>
       </div>
-      <div class="qd-grid-3">
+
+      <div class="qd-curators-grid">
         ${creatorsHtml}
-      </div>
-      <div class="qd-callout-bar">
-        <p>${escapeHtml(t(data.ecosystemOpenNote, locale))}</p>
-        <a class="qd-btn qd-btn-secondary" href="/join" data-stage-link="join">${escapeHtml(copy.goJoinPartner)}</a>
       </div>
     </section>
   `;
 }
 
+/* ============================================================================
+   ISLAND 02 RENDERER · /field-notes
+   ============================================================================ */
 function renderFieldNotesStage(locale, activeFilter = 'all') {
+  const copy = UI_COPY[locale];
   const data = FIELD_NOTES_DATA;
   const photoMap = new Map(data.photos.map((p) => [p.id, p]));
+
+  const formatsHtml = data.formats
+    .map(
+      (fmt) => `
+        <article class="qd-format-cell">
+          <span class="qd-mono-signal">${escapeHtml(fmt.code)}</span>
+          <h3 class="qd-format-title">${escapeHtml(t(fmt.title, locale))}</h3>
+          <p class="qd-format-desc">${escapeHtml(t(fmt.desc, locale))}</p>
+        </article>
+      `
+    )
+    .join('');
+
+  const charterBadgesHtml = data.charter.badges
+    .map((b) => `<span class="qd-tag qd-tag-strong">${escapeHtml(t(b, locale))}</span>`)
+    .join('');
+
+  const sopBlocksHtml = data.charter.sopBlocks
+    .map(
+      (blk) => `
+        <div class="qd-sop-cell">
+          <span class="qd-mono-signal">${escapeHtml(blk.no)}</span>
+          <h4>${escapeHtml(t(blk.title, locale))}</h4>
+          <p>${escapeHtml(t(blk.body, locale))}</p>
+        </div>
+      `
+    )
+    .join('');
 
   const counts = {
     all: data.editions.length,
     'open-mic': data.editions.filter((e) => e.category === 'open-mic').length,
     workshop: data.editions.filter((e) => e.category === 'workshop').length,
-    christmas: data.editions.filter((e) => e.category === 'christmas').length,
+    special: data.editions.filter((e) => e.category === 'special').length,
   };
 
-  const filterChipsHtml = data.filters
+  const filtersHtml = data.filters
     .map((f) => {
-      const isActive = activeFilter === f.id;
+      const active = activeFilter === f.id;
       return `
         <button
           type="button"
-          class="qd-filter-chip${isActive ? ' is-active' : ''}"
+          class="qd-filter-btn${active ? ' is-active' : ''}"
           data-filter="${escapeHtml(f.id)}"
-          aria-pressed="${isActive ? 'true' : 'false'}"
+          aria-pressed="${active ? 'true' : 'false'}"
         >
           <span>${escapeHtml(t(f.label, locale))}</span>
-          <span class="qd-filter-count">(${counts[f.id] ?? 0})</span>
+          <span class="qd-filter-num">(${counts[f.id] ?? 0})</span>
         </button>
       `;
     })
@@ -297,65 +416,74 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
   const editionsHtml = data.editions
     .map((ed) => {
       const photo = ed.photoId ? photoMap.get(ed.photoId) : null;
-      const isHidden = activeFilter !== 'all' && ed.category !== activeFilter;
-      const toneClass =
-        ed.tone === 'dark-insert'
-          ? 'qd-edition-dark'
-          : ed.tone === 'warm-festive'
-            ? 'qd-edition-festive'
-            : 'qd-edition-paper';
-      const spanClass = ed.featured ? 'qd-edition-wide' : '';
-
+      const hidden = activeFilter !== 'all' && ed.category !== activeFilter;
       const tagsHtml = ed.tags
-        .map((tg) => `<span class="qd-chip">${escapeHtml(t(tg, locale))}</span>`)
+        .map((tg) => `<span class="qd-tag">${escapeHtml(t(tg, locale))}</span>`)
         .join('');
 
-      const photoHtml = photo
+      const mediaHtml = photo
         ? `
-          <button
-            type="button"
-            class="qd-photo-trigger"
-            data-lightbox-id="${escapeHtml(photo.id)}"
-            aria-label="${escapeHtml(t(photo.caption, locale))}"
-          >
+          <div class="qd-fig-media">
             <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(t(photo.caption, locale))}" loading="lazy" />
-            <span class="qd-photo-badge">${escapeHtml(photo.vol)} · ${escapeHtml(t(photo.tag, locale))}</span>
-          </button>
+          </div>
+          <div class="qd-fig-bar">
+            <span>${escapeHtml(ed.fig)}</span>
+            <span>${escapeHtml(ed.date)}</span>
+          </div>
         `
-        : '';
-
-      const linksHtml = [ed.artifactLink, ed.link]
-        .filter(Boolean)
-        .map(
-          (lnk) => `
-            <a class="qd-inline-link" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">
-              ${escapeHtml(t(lnk.label, locale))}
-            </a>
-          `
-        )
-        .join('');
+        : `
+          <div class="qd-fig-media qd-specimen-plate">
+            <div class="qd-specimen-inner">
+              <span class="qd-mono-signal">${escapeHtml(ed.code)}</span>
+              <strong>${escapeHtml(ed.vol)}</strong>
+              <span class="qd-mono-dim">${escapeHtml(ed.specimenCode || 'ARCHIVAL RECORD')}</span>
+            </div>
+          </div>
+          <div class="qd-fig-bar">
+            <span>${escapeHtml(ed.fig)}</span>
+            <span>${escapeHtml(ed.date)}</span>
+          </div>
+        `;
 
       return `
         <article
-          class="qd-card qd-edition-card ${toneClass} ${spanClass}"
+          class="qd-fn-card"
           data-category="${escapeHtml(ed.category)}"
-          ${isHidden ? 'hidden' : ''}
+          ${hidden ? 'hidden' : ''}
         >
-          ${photoHtml}
-          <div class="qd-edition-body">
-            <div class="qd-edition-meta">
-              <span class="qd-vol-badge">${escapeHtml(ed.vol)}</span>
-              <span class="qd-mono-muted">${escapeHtml(ed.date)} · ${escapeHtml(t(ed.weekday, locale))}</span>
-              <span class="qd-mono-muted">${escapeHtml(t(ed.location, locale))}</span>
+          <button
+            type="button"
+            class="qd-fn-media-trigger"
+            data-open-dossier="${escapeHtml(ed.id)}"
+            aria-label="${escapeHtml(`${ed.code} ${t(ed.title, locale)}`)}"
+          >
+            ${mediaHtml}
+          </button>
+
+          <div class="qd-fn-body">
+            <div class="qd-fn-meta">
+              <span class="qd-code-badge">${escapeHtml(ed.code)}</span>
+              <span class="qd-mono-dim">${escapeHtml(t(ed.categoryLabel, locale))}</span>
             </div>
-            <h3 class="qd-edition-title">${escapeHtml(t(ed.title, locale))}</h3>
-            <p class="qd-card-text">${escapeHtml(t(ed.summary, locale))}</p>
-            <div class="qd-edition-footer">
-              <div class="qd-chip-row">
-                <span class="qd-chip qd-chip-accent">${escapeHtml(t(ed.attendance, locale))}</span>
-                ${tagsHtml}
-              </div>
-              ${linksHtml ? `<div class="qd-edition-links">${linksHtml}</div>` : ''}
+            <h3 class="qd-fn-title">${escapeHtml(t(ed.title, locale))}</h3>
+            <p class="qd-body-text">${escapeHtml(t(ed.summary, locale))}</p>
+            <div class="qd-tag-row">
+              <span class="qd-tag qd-tag-signal">${escapeHtml(t(ed.attendance, locale))}</span>
+              ${tagsHtml}
+            </div>
+            <div class="qd-fn-foot">
+              <button
+                type="button"
+                class="qd-btn qd-btn-outline"
+                data-open-dossier="${escapeHtml(ed.id)}"
+              >
+                ${escapeHtml(copy.openDossier)}
+              </button>
+              ${
+                photo
+                  ? `<button type="button" class="qd-text-btn" data-lightbox-id="${escapeHtml(photo.id)}">${escapeHtml(copy.openPhoto)}</button>`
+                  : ''
+              }
             </div>
           </div>
         </article>
@@ -363,416 +491,811 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
     })
     .join('');
 
-  const spread = data.vol04Spread;
-  const legendHtml = spread.privacyLegend
+  const dark = data.vol04Darkroom;
+  const legendHtml = dark.privacyLegend
     .map(
       (item) => `
-        <div class="qd-privacy-legend-item">
-          <span class="qd-privacy-badge qd-privacy-${escapeHtml(item.tier)}">${escapeHtml(t(item.label, locale))}</span>
-          <span class="qd-privacy-legend-desc">${escapeHtml(t(item.desc, locale))}</span>
+        <div class="qd-privacy-item">
+          <span class="qd-privacy-pill is-${escapeHtml(item.tier)}">${escapeHtml(t(item.label, locale))}</span>
+          <span class="qd-privacy-note">${escapeHtml(t(item.desc, locale))}</span>
         </div>
       `
     )
     .join('');
 
-  const speakersHtml = spread.speakers
+  const speakersHtml = dark.speakers
     .map(
       (sp) => `
-        <article class="qd-speaker-card">
-          <div class="qd-speaker-top">
-            <span class="qd-speaker-no">${escapeHtml(sp.no)}</span>
-            <span class="qd-privacy-badge qd-privacy-${escapeHtml(sp.privacyLevel)}">${escapeHtml(sp.privacyLevel)}</span>
+        <article class="qd-darkroom-card">
+          <div class="qd-darkroom-top">
+            <span class="qd-mono-signal">${escapeHtml(sp.no)}</span>
+            <span class="qd-privacy-pill is-${escapeHtml(sp.privacyLevel)}">${escapeHtml(sp.privacyLevel.toUpperCase())}</span>
           </div>
-          <h4 class="qd-speaker-name">${escapeHtml(t(sp.displayName, locale))}</h4>
-          <div class="qd-speaker-industry">${escapeHtml(sp.industry)}</div>
-          <div class="qd-speaker-topic">${escapeHtml(t(sp.topic, locale))}</div>
-          <p class="qd-speaker-takeaway">“${escapeHtml(t(sp.takeaway, locale))}”</p>
+          <h4 class="qd-darkroom-actor">${escapeHtml(t(sp.actor, locale))}</h4>
+          <div class="qd-darkroom-domain">${escapeHtml(sp.domain)}</div>
+          <div class="qd-darkroom-project">${escapeHtml(t(sp.project, locale))}</div>
+          <p class="qd-darkroom-takeaway">“${escapeHtml(t(sp.takeaway, locale))}”</p>
         </article>
       `
     )
     .join('');
 
-  const galleryStripHtml = data.photos
+  const contactSheetHtml = data.photos
     .map(
       (photo) => `
         <button
           type="button"
-          class="qd-gallery-thumb"
+          class="qd-contact-item"
           data-lightbox-id="${escapeHtml(photo.id)}"
           aria-label="${escapeHtml(t(photo.caption, locale))}"
         >
-          <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(t(photo.caption, locale))}" loading="lazy" />
-          <span class="qd-gallery-thumb-meta">
-            <strong>${escapeHtml(photo.vol)}</strong>
-            <span>${escapeHtml(t(photo.tag, locale))}</span>
-          </span>
+          <div class="qd-contact-img-wrap">
+            <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(t(photo.caption, locale))}" loading="lazy" />
+          </div>
+          <div class="qd-fig-bar">
+            <span>${escapeHtml(photo.fig)}</span>
+            <span aria-hidden="true">↗</span>
+          </div>
         </button>
       `
     )
     .join('');
 
   return `
-    <section class="qd-stage-hero">
-      <div class="qd-eyebrow">${escapeHtml(t(data.eyebrow, locale))}</div>
+    <section class="qd-hero">
+      <div class="qd-hero-top">
+        <span class="qd-eyebrow">${escapeHtml(data.eyebrow)}</span>
+        <span class="qd-mono-dim">${escapeHtml(t(SITE_META.location, locale))}</span>
+      </div>
       <h1 class="qd-h1">${escapeHtml(t(data.title, locale))}</h1>
       <p class="qd-lead">${escapeHtml(t(data.lead, locale))}</p>
+
+      <div class="qd-formats-strip" aria-label="Field Formats">
+        ${formatsHtml}
+      </div>
+
+      <div class="qd-charter-bar">
+        <div class="qd-charter-main">
+          <span class="qd-mono-signal">${escapeHtml(data.charter.code)}</span>
+          <p>${escapeHtml(t(data.charter.summary, locale))}</p>
+        </div>
+        <div class="qd-charter-badges">${charterBadgesHtml}</div>
+      </div>
+
+      <details class="qd-sop-drawer">
+        <summary class="qd-sop-summary">
+          <span>${escapeHtml(copy.sopToggle)}</span>
+          <span class="qd-accordion-plus" aria-hidden="true">+</span>
+        </summary>
+        <div class="qd-sop-grid">
+          ${sopBlocksHtml}
+        </div>
+      </details>
     </section>
 
-    <section class="qd-section" aria-label="Field Notes Gallery">
-      <div class="qd-filter-bar" role="group" aria-label="Filter editions">
-        ${filterChipsHtml}
+    <section class="qd-section" aria-label="Event Archive">
+      <div class="qd-section-head qd-section-head-row">
+        <div>
+          <span class="qd-eyebrow">${escapeHtml(data.archiveEyebrow)}</span>
+          <h2 class="qd-h2">${escapeHtml(locale === 'en' ? 'Causeway Bay Field Archive' : locale === 'zh-CN' ? '活动现场档案库' : '活動現場檔案庫')}</h2>
+        </div>
+        <div class="qd-filter-bar" role="group" aria-label="Filter archive">
+          ${filtersHtml}
+        </div>
       </div>
-      <div class="qd-magazine-grid" data-editions-grid>
+
+      <div class="qd-fn-grid" data-editions-grid>
         ${editionsHtml}
       </div>
     </section>
 
-    <section class="qd-section qd-night-insert" aria-label="Vol.04 Privacy-Tiered Practitioners">
-      <div class="qd-night-insert-head">
-        <div class="qd-eyebrow qd-eyebrow-light">${escapeHtml(t(spread.eyebrow, locale))}</div>
-        <h2 class="qd-h2 qd-h2-light">${escapeHtml(t(spread.title, locale))}</h2>
-        <p class="qd-night-desc">${escapeHtml(t(spread.desc, locale))}</p>
-        <div class="qd-privacy-legend">
-          ${legendHtml}
+    <section class="qd-darkroom-band" aria-label="Vol.04 Darkroom Archive">
+      <div class="qd-container">
+        <div class="qd-darkroom-head">
+          <span class="qd-eyebrow qd-eyebrow-light">${escapeHtml(dark.eyebrow)}</span>
+          <h2 class="qd-h2 qd-h2-light">${escapeHtml(t(dark.title, locale))}</h2>
+          <p class="qd-darkroom-desc">${escapeHtml(t(dark.desc, locale))}</p>
+          <div class="qd-privacy-legend">${legendHtml}</div>
         </div>
-      </div>
-      <div class="qd-speakers-grid">
-        ${speakersHtml}
+        <div class="qd-darkroom-grid">
+          ${speakersHtml}
+        </div>
       </div>
     </section>
 
-    <section class="qd-section" aria-label="Field Photography Contact Sheet">
+    <section class="qd-section" aria-label="Contact Sheet">
       <div class="qd-section-head">
-        <span class="qd-mono-tag">CONTACT SHEET · 04 REAL SCENES</span>
-        <h2 class="qd-h2">${escapeHtml(locale === 'en' ? 'Causeway Bay Field Contact Sheet' : '铜锣湾现场实拍底片')}</h2>
+        <span class="qd-eyebrow">02.4 / CONTACT SHEET · 04 VERIFIED FRAMES</span>
+        <h2 class="qd-h2">${escapeHtml(locale === 'en' ? 'Field Photography Index' : locale === 'zh-CN' ? '现场影展实拍索引' : '現場影展實拍索引')}</h2>
       </div>
-      <div class="qd-gallery-strip">
-        ${galleryStripHtml}
+      <div class="qd-contact-grid">
+        ${contactSheetHtml}
       </div>
     </section>
   `;
 }
 
-function renderProgramsStage(locale) {
-  const data = PROGRAMS_DATA;
+function renderDossierModalBody(editionId, locale) {
+  const copy = UI_COPY[locale];
+  const data = FIELD_NOTES_DATA;
+  const ed = data.editions.find((item) => item.id === editionId);
+  if (!ed) return '';
 
-  const trackAHtml = data.trackA.items
-    .map((item) => {
-      const chipsHtml = item.chips
-        .map((c) => `<span class="qd-chip">${escapeHtml(t(c, locale))}</span>`)
-        .join('');
-      return `
-        <article class="qd-card qd-program-card">
-          <div class="qd-program-top">
-            <span class="qd-mono-tag">${escapeHtml(item.no)}</span>
-            <span class="qd-mono-pill qd-pill-harbour">${escapeHtml(t(item.tag, locale))}</span>
-          </div>
-          <h3 class="qd-card-title">${escapeHtml(t(item.name, locale))}</h3>
-          <p class="qd-card-text">${escapeHtml(t(item.desc, locale))}</p>
-          <div class="qd-chip-row">${chipsHtml}</div>
-        </article>
-      `;
-    })
-    .join('');
+  const photo = ed.photoId ? data.photos.find((p) => p.id === ed.photoId) : null;
+  const cases = ed.useVol04Speakers ? data.vol04Darkroom.speakers : ed.cases || [];
 
-  const trackBHtml = data.trackB.items
+  const galleryHtml = photo
+    ? `
+      <figure class="qd-dossier-figure">
+        <button type="button" class="qd-dossier-photo-btn" data-lightbox-id="${escapeHtml(photo.id)}">
+          <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(t(photo.caption, locale))}" />
+        </button>
+        <figcaption class="qd-fig-bar">
+          <span>${escapeHtml(photo.fig)}</span>
+          <span>${escapeHtml(t(photo.caption, locale))}</span>
+        </figcaption>
+      </figure>
+    `
+    : '';
+
+  const casesRowsHtml = cases
     .map(
-      (item) => `
-        <article class="qd-card qd-trackb-card">
-          <div class="qd-mono-tag">${escapeHtml(item.no)}</div>
-          <h3 class="qd-card-title">${escapeHtml(t(item.name, locale))}</h3>
-          <p class="qd-card-text">${escapeHtml(t(item.desc, locale))}</p>
-        </article>
+      (c) => `
+        <tr>
+          <td class="qd-td-mono">${escapeHtml(c.no)}</td>
+          <td>
+            <strong>${escapeHtml(t(c.actor, locale))}</strong>
+            <div class="qd-td-sub">${escapeHtml(c.domain)}</div>
+          </td>
+          <td><span class="qd-privacy-pill is-${escapeHtml(c.privacyLevel)}">${escapeHtml(c.privacyLevel)}</span></td>
+          <td>
+            <div class="qd-td-project">${escapeHtml(t(c.project, locale))}</div>
+            <div class="qd-td-takeaway">${escapeHtml(t(c.takeaway, locale))}</div>
+          </td>
+        </tr>
       `
     )
     .join('');
 
-  const faqHtml = data.faqs
-    .map(
-      (faq, idx) => `
-        <details class="qd-faq-item"${idx === 0 ? ' open' : ''}>
-          <summary class="qd-faq-summary">
-            <span class="qd-faq-no">Q${idx + 1}</span>
-            <span class="qd-faq-q">${escapeHtml(t(faq.q, locale))}</span>
-            <span class="qd-faq-chevron" aria-hidden="true">+</span>
-          </summary>
-          <div class="qd-faq-body">
-            <p>${escapeHtml(t(faq.a, locale))}</p>
-          </div>
-        </details>
-      `
-    )
-    .join('');
+  const artifactBtnHtml = ed.artifactLink
+    ? `
+      <div class="qd-dossier-actions">
+        <a class="qd-btn qd-btn-primary" href="${escapeHtml(ed.artifactLink.url)}" target="_blank" rel="noopener noreferrer">
+          ${escapeHtml(t(ed.artifactLink.label, locale))}
+        </a>
+      </div>
+    `
+    : '';
 
   return `
-    <section class="qd-stage-hero">
-      <div class="qd-eyebrow">${escapeHtml(t(data.eyebrow, locale))}</div>
-      <h1 class="qd-h1">${escapeHtml(t(data.title, locale))}</h1>
-      <p class="qd-lead">${escapeHtml(t(data.lead, locale))}</p>
-    </section>
+    <div class="qd-modal-header">
+      <div class="qd-modal-meta">
+        <span class="qd-code-badge">${escapeHtml(ed.code)}</span>
+        <span class="qd-mono-dim">${escapeHtml(ed.date)} · ${escapeHtml(t(ed.location, locale))} · ${escapeHtml(t(ed.attendance, locale))}</span>
+      </div>
+      <button type="button" class="qd-modal-close" data-modal-close aria-label="${escapeHtml(copy.close)}">
+        <span>${escapeHtml(copy.modalCloseHint)}</span>
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
 
-    <section class="qd-section">
-      <div class="qd-track-header qd-track-a-header">
-        <span class="qd-track-badge qd-badge-coral">${escapeHtml(t(data.trackA.badge, locale))}</span>
-        <h2 class="qd-h2">${escapeHtml(t(data.trackA.title, locale))}</h2>
-        <p class="qd-section-lead">${escapeHtml(t(data.trackA.subtitle, locale))}</p>
+    <div class="qd-modal-scroll">
+      <div class="qd-dossier-intro">
+        <span class="qd-mono-signal">${escapeHtml(t(ed.categoryLabel, locale))}</span>
+        <h2 class="qd-dossier-title">${escapeHtml(t(ed.title, locale))}</h2>
+        <p class="qd-lead">${escapeHtml(t(ed.summary, locale))}</p>
       </div>
-      <div class="qd-grid-2">
-        ${trackAHtml}
-      </div>
-    </section>
 
-    <section class="qd-section qd-track-b-wrap">
-      <div class="qd-track-header">
-        <span class="qd-track-badge qd-badge-dashed">${escapeHtml(t(data.trackB.badge, locale))}</span>
-        <h2 class="qd-h2">${escapeHtml(t(data.trackB.title, locale))}</h2>
-        <p class="qd-section-lead">${escapeHtml(t(data.trackB.subtitle, locale))}</p>
-      </div>
-      <div class="qd-grid-3">
-        ${trackBHtml}
-      </div>
-    </section>
+      ${galleryHtml}
 
-    <section class="qd-section">
-      <div class="qd-section-head">
-        <span class="qd-mono-tag">FAQ · ZERO BARRIER</span>
-        <h2 class="qd-h2">${escapeHtml(t(data.faqHeading, locale))}</h2>
+      <div class="qd-dossier-block">
+        <span class="qd-eyebrow">FIELD RECAP</span>
+        <p class="qd-body-text">${escapeHtml(t(ed.recap, locale))}</p>
       </div>
-      <div class="qd-faq-list">
-        ${faqHtml}
-      </div>
-    </section>
+
+      ${
+        cases.length > 0
+          ? `
+        <div class="qd-dossier-block">
+          <span class="qd-eyebrow">${escapeHtml(locale === 'en' ? 'VERIFIED PARTICIPANT CASES' : locale === 'zh-CN' ? '现场真实实战案例' : '現場真實實戰案例')}</span>
+          <div class="qd-table-wrap">
+            <table class="qd-dossier-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>${escapeHtml(locale === 'en' ? 'Practitioner' : locale === 'zh-CN' ? '实践者 / 角色' : '實踐者 / 角色')}</th>
+                  <th>${escapeHtml(locale === 'en' ? 'Tier' : locale === 'zh-CN' ? '隐私级别' : '隱私級別')}</th>
+                  <th>${escapeHtml(locale === 'en' ? 'Case & Key Takeaway' : locale === 'zh-CN' ? '实战项目与方法论' : '實戰項目與方法論')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${casesRowsHtml}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+          : ''
+      }
+
+      ${artifactBtnHtml}
+    </div>
   `;
 }
 
-function renderOpenSourceStage(locale) {
+/* ============================================================================
+   ISLAND 03 RENDERER · /journal (Magazine Editorial Blog)
+   ============================================================================ */
+function renderJournalStage(locale, activeCategory = 'all') {
   const copy = UI_COPY[locale];
-  const data = OPEN_SOURCE_DATA;
+  const feature = JOURNAL_ISSUES.find((i) => i.featured) || JOURNAL_ISSUES[0];
+  const catMap = new Map(JOURNAL_CATEGORIES.map((c) => [c.id, c]));
 
-  const statsHtml = data.orgStats
-    .map(
-      (st) => `
-        <div class="qd-org-stat">
-          <span class="qd-org-stat-label">${escapeHtml(t(st.label, locale))}</span>
-          <strong class="qd-org-stat-val">${escapeHtml(st.value)}</strong>
-        </div>
-      `
-    )
-    .join('');
+  const counts = {};
+  for (const cat of JOURNAL_CATEGORIES) {
+    counts[cat.id] =
+      cat.id === 'all'
+        ? JOURNAL_ISSUES.length
+        : JOURNAL_ISSUES.filter((issue) => issue.category === cat.id).length;
+  }
 
-  const reposHtml = data.repos
-    .map((repo) => {
-      const outputsHtml = repo.outputs
-        .map((out) => `<span class="qd-chip qd-chip-harbour">${escapeHtml(t(out, locale))}</span>`)
-        .join('');
-      return `
-        <article class="qd-card qd-repo-card">
-          <div class="qd-repo-top">
-            <span class="qd-mono-tag qd-tag-coral">${escapeHtml(repo.pin)}</span>
-            <span class="qd-mono-muted">${escapeHtml(t(repo.category, locale))}</span>
+  const filterBarHtml = JOURNAL_CATEGORIES.map((cat) => {
+    const active = activeCategory === cat.id;
+    return `
+      <button
+        type="button"
+        class="qd-filter-btn${active ? ' is-active' : ''}"
+        data-journal-filter="${escapeHtml(cat.id)}"
+        aria-pressed="${active ? 'true' : 'false'}"
+      >
+        <span>${escapeHtml(t(cat.label, locale))}</span>
+        <span class="qd-filter-num">(${counts[cat.id] ?? 0})</span>
+      </button>
+    `;
+  }).join('');
+
+  const visibleIssues =
+    activeCategory === 'all'
+      ? JOURNAL_ISSUES
+      : JOURNAL_ISSUES.filter((issue) => issue.category === activeCategory);
+
+  const featureCat = catMap.get(feature.category);
+
+  const featureHtml = feature
+    ? `
+      <article class="qd-feature-spread">
+        <button
+          type="button"
+          class="qd-feature-media"
+          data-open-article="${escapeHtml(feature.id)}"
+          aria-label="${escapeHtml(t(feature.title, locale))}"
+        >
+          <div class="qd-fig-media">
+            <img src="${escapeHtml(feature.cover.src)}" alt="${escapeHtml(t(feature.cover.alt, locale))}" />
           </div>
-          <h3 class="qd-repo-name">QundaoNative / <span>${escapeHtml(repo.name)}</span></h3>
-          <p class="qd-card-text">${escapeHtml(t(repo.desc, locale))}</p>
-          <div class="qd-chip-row">${outputsHtml}</div>
-          <div class="qd-repo-actions">
-            <a class="qd-btn qd-btn-secondary" href="${escapeHtml(repo.url)}" target="_blank" rel="noopener noreferrer">
-              ${escapeHtml(copy.openGithub)}
+          <div class="qd-fig-bar">
+            <span>${escapeHtml(feature.cover.fig)}</span>
+            <span>${escapeHtml(feature.issueNo)}</span>
+          </div>
+        </button>
+
+        <div class="qd-feature-content">
+          <div class="qd-feature-meta">
+            <span class="qd-code-badge">FEATURE STORY</span>
+            <span class="qd-mono-signal">${escapeHtml(featureCat ? t(featureCat.label, locale) : '')}</span>
+            <span class="qd-mono-dim">${escapeHtml(feature.date)} · ${escapeHtml(t(feature.readTime, locale))}</span>
+          </div>
+          <h2 class="qd-feature-title">${escapeHtml(t(feature.title, locale))}</h2>
+          <p class="qd-feature-sub">${escapeHtml(t(feature.subtitle, locale))}</p>
+          <p class="qd-body-text">${escapeHtml(t(feature.excerpt, locale))}</p>
+          <div class="qd-feature-actions">
+            <button type="button" class="qd-btn qd-btn-primary" data-open-article="${escapeHtml(feature.id)}">
+              ${escapeHtml(copy.readArticle)}
+            </button>
+            <a class="qd-btn qd-btn-outline" href="/field-notes" data-stage-link="field-notes">
+              ${escapeHtml(copy.viewFieldNotes)}
+            </a>
+          </div>
+        </div>
+      </article>
+    `
+    : '';
+
+  const listHtml =
+    visibleIssues.length > 0
+      ? visibleIssues
+          .map((issue) => {
+            const cat = catMap.get(issue.category);
+            return `
+              <article class="qd-journal-row">
+                <div class="qd-journal-row-meta">
+                  <span class="qd-mono-signal">${escapeHtml(issue.issueNo)}</span>
+                  <span class="qd-mono-dim">${escapeHtml(issue.date)}</span>
+                  <span class="qd-tag">${escapeHtml(cat ? t(cat.label, locale) : '')}</span>
+                </div>
+                <div class="qd-journal-row-main">
+                  <h3>${escapeHtml(t(issue.title, locale))}</h3>
+                  <p>${escapeHtml(t(issue.excerpt, locale))}</p>
+                </div>
+                <div class="qd-journal-row-action">
+                  <span class="qd-mono-dim">${escapeHtml(t(issue.readTime, locale))}</span>
+                  <button type="button" class="qd-btn qd-btn-outline" data-open-article="${escapeHtml(issue.id)}">
+                    ${escapeHtml(copy.readArticle)}
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('')
+      : `
+        <article class="qd-empty-desk">
+          <span class="qd-mono-signal">${escapeHtml(JOURNAL_META.emptyCategory.code)}</span>
+          <h3>${escapeHtml(t(JOURNAL_META.emptyCategory.title, locale))}</h3>
+          <p>${escapeHtml(t(JOURNAL_META.emptyCategory.desc, locale))}</p>
+          <div class="qd-empty-actions">
+            <button type="button" class="qd-btn qd-btn-outline" data-journal-filter="all">
+              ${escapeHtml(locale === 'en' ? 'View All Issues' : locale === 'zh-CN' ? '查看全部手记' : '查看全部手記')}
+            </button>
+            <a class="qd-btn qd-btn-primary" href="/connect" data-stage-link="connect">
+              ${escapeHtml(copy.goConnect)}
             </a>
           </div>
         </article>
       `;
-    })
-    .join('');
 
   return `
-    <section class="qd-stage-hero">
-      <div class="qd-eyebrow">${escapeHtml(t(data.eyebrow, locale))}</div>
-      <h1 class="qd-h1">${escapeHtml(t(data.title, locale))}</h1>
-      <p class="qd-lead">${escapeHtml(t(data.lead, locale))}</p>
-      <div class="qd-org-banner">
-        <div class="qd-org-stats">${statsHtml}</div>
-        <a class="qd-btn qd-btn-primary" href="${escapeHtml(SITE_META.githubOrgUrl)}" target="_blank" rel="noopener noreferrer">
-          github.com/QundaoNative ↗
-        </a>
+    <section class="qd-hero">
+      <div class="qd-hero-top">
+        <span class="qd-eyebrow">${escapeHtml(JOURNAL_META.eyebrow)}</span>
+        <span class="qd-mono-dim">MAGAZINE ARCHIVE · ISSUE 00</span>
+      </div>
+      <h1 class="qd-h1">${escapeHtml(t(JOURNAL_META.title, locale))}</h1>
+      <p class="qd-lead">${escapeHtml(t(JOURNAL_META.lead, locale))}</p>
+
+      <div class="qd-notice-strip">
+        <span class="qd-mono-signal">
+          <i class="qd-signal-dot" aria-hidden="true"></i>
+          ${escapeHtml(JOURNAL_META.architectureNotice.code)}
+        </span>
+        <p>${escapeHtml(t(JOURNAL_META.architectureNotice.text, locale))}</p>
       </div>
     </section>
 
-    <section class="qd-section">
-      <div class="qd-section-head">
-        <span class="qd-mono-tag">PINNED TOP 06 · PUBLIC REPOSITORIES</span>
-        <h2 class="qd-h2">${escapeHtml(locale === 'en' ? 'Pinned Top 6 Repositories' : 'Pinned Top 6 公开仓库矩阵')}</h2>
-      </div>
-      <div class="qd-grid-2">
-        ${reposHtml}
-      </div>
+    <section class="qd-section" aria-label="Feature Story">
+      ${featureHtml}
     </section>
 
-    <section class="qd-section">
-      <div class="qd-boundary-box">
-        <div class="qd-mono-tag">PRIVACY &amp; OPEN BOUNDARY</div>
-        <h3>${escapeHtml(t(data.boundaryNote.title, locale))}</h3>
-        <p>${escapeHtml(t(data.boundaryNote.desc, locale))}</p>
+    <section class="qd-section" aria-label="Editorial Index">
+      <div class="qd-section-head qd-section-head-row">
+        <div>
+          <span class="qd-eyebrow">03.1 / EDITORIAL DESKS</span>
+          <h2 class="qd-h2">${escapeHtml(t(JOURNAL_META.indexHeading, locale))}</h2>
+        </div>
+        <div class="qd-filter-bar" role="group" aria-label="Filter journal categories">
+          ${filterBarHtml}
+        </div>
+      </div>
+
+      <div class="qd-journal-list">
+        ${listHtml}
       </div>
     </section>
   `;
 }
 
-function renderJoinStage(locale, refCode = '', selectedPrivacy = 'role-only') {
+function renderArticleModalBody(articleId, locale) {
   const copy = UI_COPY[locale];
-  const data = JOIN_DATA;
-  const { attend, cocreate, partner } = data.layers;
+  const issue = JOURNAL_ISSUES.find((item) => item.id === articleId);
+  if (!issue) return '';
 
-  const attendRemark = buildAttendRemark(locale, refCode);
-  const speakerRemark = buildSpeakerRemark(locale, selectedPrivacy, refCode);
-  const mailtoSubject = encodeURIComponent(
-    refCode ? `${t(partner.mailtoSubject, locale)} [ref:${refCode}]` : t(partner.mailtoSubject, locale)
-  );
-  const mailtoHref = `mailto:${partner.email}?subject=${mailtoSubject}`;
+  const cat = JOURNAL_CATEGORIES.find((c) => c.id === issue.category);
 
-  const attendMetaHtml = attend.meta
-    .map((m) => `<span class="qd-chip">${escapeHtml(t(m, locale))}</span>`)
+  const blocksHtml = issue.blocks
+    .map((blk) => {
+      if (blk.type === 'heading') {
+        return `<h3 class="qd-article-h3">${escapeHtml(t(blk.text, locale))}</h3>`;
+      }
+      if (blk.type === 'figure') {
+        return `
+          <figure class="qd-article-figure">
+            <img src="${escapeHtml(blk.src)}" alt="${escapeHtml(t(blk.caption, locale))}" />
+            <figcaption class="qd-fig-bar">
+              <span>${escapeHtml(blk.fig)}</span>
+              <span>${escapeHtml(t(blk.caption, locale))}</span>
+            </figcaption>
+          </figure>
+        `;
+      }
+      if (blk.type === 'quote') {
+        return `
+          <blockquote class="qd-article-quote">
+            <p>“${escapeHtml(t(blk.text, locale))}”</p>
+            <cite>— ${escapeHtml(t(blk.cite, locale))}</cite>
+          </blockquote>
+        `;
+      }
+      if (blk.type === 'callout') {
+        return `
+          <aside class="qd-article-callout">
+            <span class="qd-mono-signal">${escapeHtml(t(blk.label, locale))}</span>
+            <p>${escapeHtml(t(blk.text, locale))}</p>
+          </aside>
+        `;
+      }
+      return `<p class="qd-article-p">${escapeHtml(t(blk.text, locale))}</p>`;
+    })
     .join('');
 
-  const privacyBtnsHtml = cocreate.privacyOptions
-    .map((opt) => {
-      const active = opt.id === selectedPrivacy;
+  return `
+    <div class="qd-modal-header">
+      <div class="qd-modal-meta">
+        <span class="qd-code-badge">${escapeHtml(issue.issueNo)}</span>
+        <span class="qd-mono-dim">${escapeHtml(cat ? t(cat.label, locale) : '')} · ${escapeHtml(issue.date)} · ${escapeHtml(t(issue.readTime, locale))}</span>
+      </div>
+      <button type="button" class="qd-modal-close" data-modal-close aria-label="${escapeHtml(copy.close)}">
+        <span>${escapeHtml(copy.modalCloseHint)}</span>
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+
+    <div class="qd-modal-scroll">
+      <article class="qd-article-reader">
+        <header class="qd-article-header">
+          <div class="qd-mono-signal">${escapeHtml(t(issue.author, locale))}</div>
+          <h2 class="qd-article-title">${escapeHtml(t(issue.title, locale))}</h2>
+          <p class="qd-article-subtitle">${escapeHtml(t(issue.subtitle, locale))}</p>
+        </header>
+
+        <figure class="qd-article-figure qd-article-cover">
+          <img src="${escapeHtml(issue.cover.src)}" alt="${escapeHtml(t(issue.cover.alt, locale))}" />
+          <figcaption class="qd-fig-bar">
+            <span>${escapeHtml(issue.cover.fig)}</span>
+            <span>${escapeHtml(issue.date)}</span>
+          </figcaption>
+        </figure>
+
+        <div class="qd-article-pullquote">
+          <p>${escapeHtml(t(issue.pullQuote.text, locale))}</p>
+          <span>${escapeHtml(t(issue.pullQuote.attribution, locale))}</span>
+        </div>
+
+        <div class="qd-article-body">
+          ${blocksHtml}
+        </div>
+
+        <footer class="qd-article-footer">
+          <a
+            class="qd-btn qd-btn-primary"
+            href="${escapeHtml(STAGE_ROUTES[issue.relatedStage] || '/field-notes')}"
+            data-stage-link="${escapeHtml(issue.relatedStage || 'field-notes')}"
+          >
+            ${escapeHtml(t(issue.relatedLabel, locale))}
+          </a>
+          <button type="button" class="qd-btn qd-btn-outline" data-modal-close>
+            ${escapeHtml(copy.backToJournal)}
+          </button>
+        </footer>
+      </article>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   ISLAND 04 RENDERER · /ecosystem
+   ============================================================================ */
+function renderEcosystemStage(locale, refCode = '') {
+  const data = ECOSYSTEM_DATA;
+
+  const dimensionsHtml = data.dimensions
+    .map(
+      (dim) => `
+        <article class="qd-eco-card">
+          <div class="qd-eco-top">
+            <span class="qd-mono-signal">${escapeHtml(dim.no)}</span>
+            <span class="qd-mono-dim">${escapeHtml(t(dim.status, locale))}</span>
+          </div>
+          <h3 class="qd-eco-title">${escapeHtml(t(dim.title, locale))}</h3>
+          <p class="qd-body-text">${escapeHtml(t(dim.desc, locale))}</p>
+          <div class="qd-eco-slot">
+            <span class="qd-slot-cross" aria-hidden="true">+</span>
+            <span>${escapeHtml(dim.slotLabel)}</span>
+          </div>
+        </article>
+      `
+    )
+    .join('');
+
+  const axesHtml = data.matchingAxes
+    .map(
+      (ax) => `
+        <div class="qd-axis-cell">
+          <span class="qd-mono-signal">${escapeHtml(ax.code)}</span>
+          <strong>${escapeHtml(t(ax.label, locale))}</strong>
+          <p>${escapeHtml(t(ax.note, locale))}</p>
+        </div>
+      `
+    )
+    .join('');
+
+  const matchingRemark = withRef(t(data.matchingCta.remarkBase, locale), refCode);
+  const emailSubject = encodeURIComponent(
+    withRef(t(data.matchingCta.emailSubject, locale), refCode)
+  );
+  const mailtoHref = `mailto:${SITE_META.email}?subject=${emailSubject}`;
+
+  return `
+    <section class="qd-hero">
+      <div class="qd-hero-top">
+        <span class="qd-eyebrow">${escapeHtml(data.eyebrow)}</span>
+        <span class="qd-mono-dim">CO-BUILD NETWORK · STANDBY</span>
+      </div>
+      <h1 class="qd-h1">${escapeHtml(t(data.title, locale))}</h1>
+      <p class="qd-lead">${escapeHtml(t(data.lead, locale))}</p>
+    </section>
+
+    <section class="qd-section" aria-label="No Logo Without a Story">
+      <div class="qd-nologo-banner">
+        <span class="qd-eyebrow">${escapeHtml(data.noLogoEyebrow)}</span>
+        <h2 class="qd-h2">${escapeHtml(t(data.noLogoHeading, locale))}</h2>
+        <p class="qd-nologo-statement">${escapeHtml(t(data.noLogoStatement, locale))}</p>
+        <div class="qd-nologo-note">
+          <i class="qd-signal-dot" aria-hidden="true"></i>
+          <span>${escapeHtml(t(data.noLogoSubnote, locale))}</span>
+        </div>
+      </div>
+
+      <div class="qd-eco-grid">
+        ${dimensionsHtml}
+      </div>
+    </section>
+
+    <section class="qd-section" aria-label="AI Resonance Matching Preview">
+      <article class="qd-matching-lab">
+        <div class="qd-matching-head">
+          <div class="qd-matching-badge">
+            <i class="qd-signal-dot" aria-hidden="true"></i>
+            <span>${escapeHtml(data.matchingBadge)}</span>
+          </div>
+          <span class="qd-mono-dim">LAB PREVIEW · 04 DIMENSIONS</span>
+        </div>
+
+        <div class="qd-matching-body">
+          <div class="qd-matching-copy">
+            <span class="qd-eyebrow">${escapeHtml(data.matchingEyebrow)}</span>
+            <h2 class="qd-h2">${escapeHtml(t(data.matchingTitle, locale))}</h2>
+            <p class="qd-body-text">${escapeHtml(t(data.matchingDesc, locale))}</p>
+            <div class="qd-matching-actions">
+              <button
+                type="button"
+                class="qd-btn qd-btn-primary"
+                data-copy-text="${escapeHtml(`${SITE_META.wechatId} (${matchingRemark})`)}"
+                data-copy-toast="${escapeHtml(
+                  locale === 'en'
+                    ? `Copied WeChat & Note: ${SITE_META.wechatId} (${matchingRemark})`
+                    : locale === 'zh-CN'
+                      ? `已复制微信与备注：${SITE_META.wechatId}（${matchingRemark}）`
+                      : `已複製微信與備註：${SITE_META.wechatId}（${matchingRemark}）`
+                )}"
+              >
+                ${escapeHtml(t(data.matchingCta.wechatBtn, locale))}
+              </button>
+              <a class="qd-btn qd-btn-outline" href="${escapeHtml(mailtoHref)}">
+                ${escapeHtml(t(data.matchingCta.emailBtn, locale))}
+              </a>
+            </div>
+            <div class="qd-remark-preview">
+              <span class="qd-mono-dim">${escapeHtml(locale === 'en' ? 'WeChat Note:' : locale === 'zh-CN' ? '建议备注：' : '建議備註：')}</span>
+              <code>${escapeHtml(`${SITE_META.wechatId} · ${matchingRemark}`)}</code>
+            </div>
+          </div>
+
+          <div class="qd-axes-grid">
+            ${axesHtml}
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="qd-section" aria-label="Open Source Entry">
+      <div class="qd-oss-bar">
+        <div class="qd-oss-copy">
+          <span class="qd-eyebrow">${escapeHtml(data.openSourceBar.eyebrow)}</span>
+          <h3>${escapeHtml(t(data.openSourceBar.title, locale))}</h3>
+          <p>${escapeHtml(t(data.openSourceBar.desc, locale))}</p>
+        </div>
+        <a
+          class="qd-btn qd-btn-outline"
+          href="${escapeHtml(SITE_META.githubOrgUrl)}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ${escapeHtml(data.openSourceBar.cta)}
+        </a>
+      </div>
+    </section>
+  `;
+}
+
+/* ============================================================================
+   ISLAND 05 RENDERER · /connect
+   ============================================================================ */
+function renderConnectStage(locale, refCode = '', selectedIntent = 'attend') {
+  const copy = UI_COPY[locale];
+  const data = CONNECT_DATA;
+  const remark = buildConnectRemark(locale, selectedIntent, refCode);
+  const mailtoSubject = encodeURIComponent(
+    withRef(t(data.emailChannel.mailtoSubject, locale), refCode)
+  );
+  const mailtoHref = `mailto:${data.emailChannel.email}?subject=${mailtoSubject}`;
+
+  const channelsHtml = data.channels
+    .map((ch) => {
+      let actionHtml = '';
+      if (ch.actionType === 'link') {
+        actionHtml = `
+          <a class="qd-btn qd-btn-outline" href="${escapeHtml(ch.url)}" target="_blank" rel="noopener noreferrer">
+            ${escapeHtml(t(ch.actionLabel, locale))}
+          </a>
+        `;
+      } else if (ch.actionType === 'link-and-copy') {
+        actionHtml = `
+          <div class="qd-channel-actions">
+            <a class="qd-btn qd-btn-outline" href="${escapeHtml(ch.url)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(t(ch.actionLabel, locale))}
+            </a>
+            <button type="button" class="qd-text-btn" data-copy-text="${escapeHtml(ch.handleCopy)}">
+              ${escapeHtml(t(ch.copyLabel, locale))}
+            </button>
+          </div>
+        `;
+      } else if (ch.actionType === 'stage') {
+        actionHtml = `
+          <a class="qd-btn qd-btn-outline" href="${escapeHtml(STAGE_ROUTES[ch.stageTarget])}" data-stage-link="${escapeHtml(ch.stageTarget)}">
+            ${escapeHtml(t(ch.actionLabel, locale))}
+          </a>
+        `;
+      }
+
+      return `
+        <article class="qd-channel-card">
+          <span class="qd-mono-signal">${escapeHtml(ch.no)}</span>
+          <h3 class="qd-channel-title">${escapeHtml(t(ch.title, locale))}</h3>
+          <div class="qd-channel-handle">${escapeHtml(ch.handle)}</div>
+          <p class="qd-body-text">${escapeHtml(t(ch.desc, locale))}</p>
+          <div class="qd-channel-foot">${actionHtml}</div>
+        </article>
+      `;
+    })
+    .join('');
+
+  const intentsHtml = data.wechatChannel.intents
+    .map((intent) => {
+      const active = intent.id === selectedIntent;
       return `
         <button
           type="button"
-          class="qd-tier-btn${active ? ' is-active' : ''}"
-          data-privacy-choice="${escapeHtml(opt.id)}"
+          class="qd-intent-btn${active ? ' is-active' : ''}"
+          data-connect-intent="${escapeHtml(intent.id)}"
           aria-pressed="${active ? 'true' : 'false'}"
         >
-          ${escapeHtml(t(opt.label, locale))}
+          ${escapeHtml(t(intent.label, locale))}
         </button>
       `;
     })
     .join('');
 
-  const partnerBulletsHtml = partner.bullets
-    .map((b) => `<li>${escapeHtml(t(b, locale))}</li>`)
-    .join('');
-
   return `
-    <section class="qd-stage-hero">
-      <div class="qd-eyebrow">${escapeHtml(t(data.eyebrow, locale))}</div>
+    <section class="qd-hero">
+      <div class="qd-hero-top">
+        <span class="qd-eyebrow">${escapeHtml(data.eyebrow)}</span>
+        <span class="qd-mono-dim">${escapeHtml(SITE_META.coordinates)}</span>
+      </div>
       <h1 class="qd-h1">${escapeHtml(t(data.title, locale))}</h1>
       <p class="qd-lead">${escapeHtml(t(data.lead, locale))}</p>
       ${
         refCode
-          ? `<div class="qd-ref-pill" data-ref-banner><span class="qd-ref-dot" aria-hidden="true"></span>${escapeHtml(copy.refDetected)}: <code>?ref=${escapeHtml(refCode)}</code></div>`
-          : `<div class="qd-ref-pill" data-ref-banner hidden></div>`
+          ? `<div class="qd-ref-strip" data-ref-banner><i class="qd-signal-dot" aria-hidden="true"></i><span>${escapeHtml(copy.refDetected)}</span><code>?ref=${escapeHtml(refCode)}</code></div>`
+          : `<div class="qd-ref-strip" data-ref-banner hidden></div>`
       }
     </section>
 
-    <section class="qd-section">
-      <div class="qd-join-grid">
-        <article class="qd-card qd-join-card qd-join-primary">
-          <div class="qd-mono-tag qd-tag-coral">${escapeHtml(attend.no)}</div>
-          <h2 class="qd-join-title">${escapeHtml(t(attend.title, locale))}</h2>
-          <div class="qd-join-audience">${escapeHtml(t(attend.audience, locale))}</div>
-          <p class="qd-card-text">${escapeHtml(t(attend.desc, locale))}</p>
-          <div class="qd-chip-row">${attendMetaHtml}</div>
+    <section class="qd-section" aria-label="Official Social Matrix">
+      <div class="qd-section-head">
+        <span class="qd-eyebrow">${escapeHtml(data.matrixEyebrow)}</span>
+        <h2 class="qd-h2">${escapeHtml(locale === 'en' ? 'Official Channels' : locale === 'zh-CN' ? '官方入口矩阵' : '官方入口矩陣')}</h2>
+      </div>
+      <div class="qd-channels-grid">
+        ${channelsHtml}
+      </div>
+    </section>
 
-          <div class="qd-wechat-box">
-            <div class="qd-wechat-row">
-              <span class="qd-mono-muted">WeChat ID</span>
-              <strong class="qd-wechat-id">${escapeHtml(SITE_META.wechatId)}</strong>
+    <section class="qd-section" aria-label="Direct Contact">
+      <div class="qd-section-head">
+        <span class="qd-eyebrow">${escapeHtml(data.directEyebrow)}</span>
+        <h2 class="qd-h2">${escapeHtml(locale === 'en' ? 'Registration & Direct Contact' : locale === 'zh-CN' ? '报名与直接联络' : '報名與直接聯絡')}</h2>
+      </div>
+
+      <div class="qd-contact-dual">
+        <article class="qd-contact-panel qd-contact-primary">
+          <span class="qd-mono-signal">${escapeHtml(data.wechatChannel.code)}</span>
+          <h3 class="qd-contact-title">${escapeHtml(t(data.wechatChannel.title, locale))}</h3>
+          <p class="qd-body-text">${escapeHtml(t(data.wechatChannel.desc, locale))}</p>
+
+          <div class="qd-intent-group" role="group" aria-label="Contact intent">
+            ${intentsHtml}
+          </div>
+
+          <div class="qd-credential-box">
+            <div class="qd-credential-row">
+              <span class="qd-mono-dim">WECHAT ID</span>
+              <strong>${escapeHtml(SITE_META.wechatId)}</strong>
             </div>
-            <div class="qd-wechat-remark">
-              <span>${escapeHtml(locale === 'en' ? 'Suggested note:' : '建议备注：')}</span>
-              <code data-attend-remark>${escapeHtml(attendRemark)}</code>
+            <div class="qd-credential-row">
+              <span class="qd-mono-dim">${escapeHtml(locale === 'en' ? 'NOTE' : locale === 'zh-CN' ? '建议备注' : '建議備註')}</span>
+              <code data-connect-remark>${escapeHtml(remark)}</code>
             </div>
           </div>
 
-          <div class="qd-join-actions">
+          <div class="qd-contact-actions">
             <button
               type="button"
               class="qd-btn qd-btn-primary"
               data-copy-text="${escapeHtml(SITE_META.wechatId)}"
               data-copy-toast="${escapeHtml(
                 locale === 'en'
-                  ? `Copied QundaoNative · Note: ${attendRemark}`
-                  : `已复制 QundaoNative · 建议备注「${attendRemark}」`
+                  ? `Copied ${SITE_META.wechatId} · Note: ${remark}`
+                  : locale === 'zh-CN'
+                    ? `已复制微信 ${SITE_META.wechatId} · 建议备注「${remark}」`
+                    : `已複製微信 ${SITE_META.wechatId} · 建議備註「${remark}」`
               )}"
+              data-connect-wechat-btn
             >
               ${escapeHtml(copy.copyWechat)}
             </button>
             <button
               type="button"
-              class="qd-btn qd-btn-secondary"
-              data-copy-text="${escapeHtml(attendRemark)}"
-              data-copy-remark-btn
+              class="qd-btn qd-btn-outline"
+              data-copy-text="${escapeHtml(remark)}"
+              data-connect-remark-btn
             >
               ${escapeHtml(copy.copyRemark)}
             </button>
           </div>
         </article>
 
-        <article class="qd-card qd-join-card">
-          <div class="qd-mono-tag qd-tag-harbour">${escapeHtml(cocreate.no)}</div>
-          <h2 class="qd-join-title">${escapeHtml(t(cocreate.title, locale))}</h2>
-          <div class="qd-join-audience">${escapeHtml(t(cocreate.audience, locale))}</div>
-          <p class="qd-card-text">${escapeHtml(t(cocreate.desc, locale))}</p>
+        <article class="qd-contact-panel">
+          <span class="qd-mono-dim">${escapeHtml(data.emailChannel.code)}</span>
+          <h3 class="qd-contact-title">${escapeHtml(t(data.emailChannel.title, locale))}</h3>
+          <p class="qd-body-text">${escapeHtml(t(data.emailChannel.desc, locale))}</p>
 
-          <div class="qd-privacy-picker">
-            <div class="qd-picker-label">${escapeHtml(copy.privacyTierHint)}</div>
-            <div class="qd-tier-group" role="group" aria-label="Speaker privacy tier">
-              ${privacyBtnsHtml}
-            </div>
-            <div class="qd-wechat-remark">
-              <span>${escapeHtml(locale === 'en' ? 'Generated note:' : '自动生成备注：')}</span>
-              <code data-speaker-remark>${escapeHtml(speakerRemark)}</code>
+          <div class="qd-credential-box">
+            <div class="qd-credential-row">
+              <span class="qd-mono-dim">EMAIL</span>
+              <strong>${escapeHtml(data.emailChannel.email)}</strong>
             </div>
           </div>
 
-          <div class="qd-join-actions">
-            <button
-              type="button"
-              class="qd-btn qd-btn-dark"
-              data-copy-text="${escapeHtml(`${SITE_META.wechatId} (${speakerRemark})`)}"
-              data-speaker-copy-btn
-            >
-              ${escapeHtml(copy.copySpeakerNote)}
-            </button>
-            <a class="qd-btn qd-btn-secondary" href="${escapeHtml(cocreate.prUrl)}" target="_blank" rel="noopener noreferrer">
-              ${escapeHtml(copy.submitSkillPr)}
-            </a>
-          </div>
-        </article>
-
-        <article class="qd-card qd-join-card">
-          <div class="qd-mono-tag">${escapeHtml(partner.no)}</div>
-          <h2 class="qd-join-title">${escapeHtml(t(partner.title, locale))}</h2>
-          <div class="qd-join-audience">${escapeHtml(t(partner.audience, locale))}</div>
-          <p class="qd-card-text">${escapeHtml(t(partner.desc, locale))}</p>
-          <ul class="qd-bullet-list">
-            ${partnerBulletsHtml}
-          </ul>
-
-          <div class="qd-wechat-box">
-            <div class="qd-wechat-row">
-              <span class="qd-mono-muted">Email</span>
-              <strong class="qd-wechat-id">${escapeHtml(partner.email)}</strong>
-            </div>
-          </div>
-
-          <div class="qd-join-actions">
+          <div class="qd-contact-actions">
             <a class="qd-btn qd-btn-primary" href="${escapeHtml(mailtoHref)}">
               ${escapeHtml(copy.sendEmail)}
             </a>
             <button
               type="button"
-              class="qd-btn qd-btn-secondary"
-              data-copy-text="${escapeHtml(partner.email)}"
+              class="qd-btn qd-btn-outline"
+              data-copy-text="${escapeHtml(data.emailChannel.email)}"
             >
               ${escapeHtml(copy.copyEmail)}
             </button>
-            <a class="qd-inline-link" href="/field-notes" data-stage-link="field-notes">
-              ${escapeHtml(copy.viewFieldNotes)}
-            </a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="qd-closing-stage" aria-label="Brand Closing Statement">
+      <div class="qd-container">
+        <span class="qd-eyebrow qd-eyebrow-light">${escapeHtml(data.closingStage.eyebrow)}</span>
+        <p class="qd-closing-motto">${escapeHtml(data.closingStage.motto)}</p>
+        <p class="qd-closing-slogan">${escapeHtml(data.closingStage.slogan)}</p>
       </div>
     </section>
   `;
@@ -784,123 +1307,140 @@ function renderStageContent(stageKey, locale, state = {}) {
       return renderManifestoStage(locale);
     case 'field-notes':
       return renderFieldNotesStage(locale, state.filter || 'all');
-    case 'programs':
-      return renderProgramsStage(locale);
-    case 'open-source':
-      return renderOpenSourceStage(locale);
-    case 'join':
-      return renderJoinStage(locale, state.refCode || '', state.privacyChoice || 'role-only');
+    case 'journal':
+      return renderJournalStage(locale, state.journalCategory || 'all');
+    case 'ecosystem':
+      return renderEcosystemStage(locale, state.refCode || '');
+    case 'connect':
+      return renderConnectStage(locale, state.refCode || '', state.connectIntent || 'attend');
     default:
       return renderManifestoStage(locale);
   }
 }
 
-export function renderSubpageMarkup(stageKey, locale = 'zh', options = {}) {
+export function renderSubpageMarkup(stageKey, locale = 'zh-HK', options = {}) {
   const key = normalizeStageKey(stageKey);
   const loc = normalizeLocale(locale);
   const copy = UI_COPY[loc];
-  const meta = getStageMeta(key, loc);
   const visited = Array.isArray(options.visitedStages) ? options.visitedStages : [];
 
   const currentIndex = STAGE_ORDER.indexOf(key);
+  const prevKey = STAGE_ORDER[(currentIndex - 1 + STAGE_ORDER.length) % STAGE_ORDER.length];
   const nextKey = STAGE_ORDER[(currentIndex + 1) % STAGE_ORDER.length];
+  const prevMeta = getStageMeta(prevKey, loc);
   const nextMeta = getStageMeta(nextKey, loc);
 
-  const railLinksHtml = STAGE_ORDER.map((itemKey) => {
+  const navItemsHtml = STAGE_ORDER.map((itemKey) => {
     const item = getStageMeta(itemKey, loc);
     const isActive = itemKey === key;
     const isVisited = visited.includes(itemKey);
     return `
       <a
-        class="qd-rail-link${isActive ? ' is-active' : ''}${isVisited ? ' is-visited' : ''}"
+        class="qd-nav-link${isActive ? ' is-active' : ''}${isVisited ? ' is-visited' : ''}"
         href="${escapeHtml(item.route)}"
         data-stage-link="${escapeHtml(itemKey)}"
         ${isActive ? 'aria-current="page"' : ''}
       >
-        <span class="qd-rail-no">${escapeHtml(item.no)}</span>
-        <span class="qd-rail-label">${escapeHtml(item.railLabel)}</span>
-        <span class="qd-rail-dot" aria-hidden="true"></span>
+        <span class="qd-nav-no">${escapeHtml(item.no)}</span>
+        <span class="qd-nav-label">${escapeHtml(item.navLabel)}</span>
       </a>
     `;
   }).join('');
+
+  const localeBtnsHtml = LOCALE_ORDER.map((code) => {
+    const isActive = code === loc;
+    return `
+      <button
+        type="button"
+        class="qd-locale-btn${isActive ? ' is-active' : ''}"
+        data-set-locale="${escapeHtml(code)}"
+        aria-pressed="${isActive ? 'true' : 'false'}"
+      >${escapeHtml(LOCALE_LABELS[code])}</button>
+    `;
+  }).join('<span class="qd-locale-sep" aria-hidden="true">|</span>');
 
   const mainHtml = renderStageContent(key, loc, options);
 
   return `
     <div class="qd-subpage" data-stage="${escapeHtml(key)}" data-locale="${escapeHtml(loc)}">
       <header class="qd-topbar">
-        <div class="qd-topbar-left">
-          <button type="button" class="qd-back-btn" data-back-to-map>
-            <span aria-hidden="true">←</span>
-            <span>${escapeHtml(copy.backToMap)}</span>
-          </button>
-          <span class="qd-stage-badge">STAGE ${escapeHtml(meta.no)} · ${escapeHtml(meta.route)}</span>
-        </div>
-        <div class="qd-topbar-right">
-          <div class="qd-locale-switch" role="group" aria-label="${escapeHtml(copy.localeLabel)}">
-            <button type="button" class="qd-locale-btn${loc === 'zh' ? ' is-active' : ''}" data-set-locale="zh" aria-pressed="${loc === 'zh' ? 'true' : 'false'}">中</button>
-            <button type="button" class="qd-locale-btn${loc === 'en' ? ' is-active' : ''}" data-set-locale="en" aria-pressed="${loc === 'en' ? 'true' : 'false'}">EN</button>
+        <div class="qd-topbar-inner">
+          <div class="qd-topbar-left">
+            <button type="button" class="qd-back-btn" data-back-to-map>
+              <span aria-hidden="true">←</span>
+              <span class="qd-back-full">${escapeHtml(copy.backToMap)}</span>
+              <span class="qd-back-short">${escapeHtml(copy.backShort)}</span>
+            </button>
+          </div>
+
+          <nav class="qd-topbar-nav" aria-label="Archipelago islands">
+            ${navItemsHtml}
+          </nav>
+
+          <div class="qd-topbar-right">
+            <div class="qd-locale-switch" role="group" aria-label="${escapeHtml(copy.localeLabel)}">
+              ${localeBtnsHtml}
+            </div>
           </div>
         </div>
+
+        <nav class="qd-mobile-nav" aria-label="Archipelago islands mobile">
+          ${navItemsHtml}
+        </nav>
       </header>
 
-      <div class="qd-shell">
-        <aside class="qd-rail" aria-label="Archipelago stages">
-          <div class="qd-rail-brand">
-            <strong>${escapeHtml(t(SITE_META.brand, loc))}</strong>
-            <span>${escapeHtml(t(SITE_META.subtitle, loc))}</span>
-          </div>
-          <div class="qd-rail-heading">${escapeHtml(copy.railHeading)}</div>
-          <nav class="qd-rail-nav">
-            ${railLinksHtml}
-            <div class="qd-rail-dlc" aria-disabled="true" title="${escapeHtml(t(UPCOMING_STAGE_DLC.tag, loc))}">
-              <span class="qd-rail-no">${escapeHtml(UPCOMING_STAGE_DLC.no)}</span>
-              <span class="qd-rail-label">${escapeHtml(t(UPCOMING_STAGE_DLC.label, loc))}</span>
-            </div>
-          </nav>
-          <div class="qd-rail-foot">
-            <div>${escapeHtml(SITE_META.coordinates)}</div>
-            <div>${escapeHtml(copy.railHint)}</div>
-          </div>
-        </aside>
-
-        <main class="qd-main">
+      <main class="qd-main">
+        <div class="qd-main-inner">
           ${mainHtml}
+        </div>
+      </main>
 
-          <nav class="qd-bottom-nav" aria-label="Stage navigation">
-            <button type="button" class="qd-bottom-btn qd-bottom-back" data-back-to-map>
-              ← ${escapeHtml(copy.backOverview)}
-            </button>
-            <a class="qd-bottom-btn qd-bottom-next" href="${escapeHtml(nextMeta.route)}" data-stage-link="${escapeHtml(nextKey)}">
-              <span>${escapeHtml(copy.nextIslandPrefix)}${escapeHtml(nextMeta.no)} ${escapeHtml(nextMeta.railLabel)}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </nav>
+      <nav class="qd-stage-pager" aria-label="Island pagination">
+        <div class="qd-container qd-pager-inner">
+          <a class="qd-pager-link" href="${escapeHtml(prevMeta.route)}" data-stage-link="${escapeHtml(prevKey)}">
+            <span class="qd-mono-dim">← ${escapeHtml(copy.prevIsland)}</span>
+            <strong>${escapeHtml(prevMeta.no)} · ${escapeHtml(prevMeta.name)}</strong>
+          </a>
+          <button type="button" class="qd-pager-map" data-back-to-map>
+            <span>${escapeHtml(copy.backToMap)}</span>
+          </button>
+          <a class="qd-pager-link is-next" href="${escapeHtml(nextMeta.route)}" data-stage-link="${escapeHtml(nextKey)}">
+            <span class="qd-mono-dim">${escapeHtml(copy.nextIsland)} →</span>
+            <strong>${escapeHtml(nextMeta.no)} · ${escapeHtml(nextMeta.name)}</strong>
+          </a>
+        </div>
+      </nav>
 
-          <footer class="qd-footer">
-            <div>
-              <strong>${escapeHtml(t(SITE_META.fullTitle, loc))}</strong>
-              <span>· ${escapeHtml(SITE_META.slogan)}</span>
-            </div>
-            <div class="qd-footer-links">
-              <a href="${escapeHtml(SITE_META.githubOrgUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href="mailto:${escapeHtml(SITE_META.email)}">${escapeHtml(SITE_META.email)}</a>
-            </div>
-          </footer>
-        </main>
-      </div>
+      <footer class="qd-footer">
+        <div class="qd-container qd-footer-inner">
+          <div class="qd-footer-brand">
+            <strong>${escapeHtml(t(SITE_META.fullTitle, loc))}</strong>
+            <span>${escapeHtml(SITE_META.slogan)}</span>
+          </div>
+          <div class="qd-footer-meta">
+            <span>${escapeHtml(SITE_META.coordinates)}</span>
+            <a href="${escapeHtml(SITE_META.githubOrgUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="mailto:${escapeHtml(SITE_META.email)}">${escapeHtml(SITE_META.email)}</a>
+          </div>
+        </div>
+      </footer>
 
       <div class="qd-toast" data-toast role="status" aria-live="polite" hidden></div>
+
+      <div class="qd-modal" data-content-modal role="dialog" aria-modal="true" aria-label="Detail Reader" hidden>
+        <div class="qd-modal-backdrop" data-modal-close></div>
+        <div class="qd-modal-sheet" data-modal-content></div>
+      </div>
 
       <div class="qd-lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Photo Preview" hidden>
         <div class="qd-lightbox-backdrop" data-lightbox-close></div>
         <div class="qd-lightbox-dialog">
           <div class="qd-lightbox-bar">
-            <span class="qd-mono-tag qd-tag-light" data-lightbox-vol></span>
+            <span class="qd-mono-light" data-lightbox-fig></span>
             <div class="qd-lightbox-controls">
-              <button type="button" class="qd-lb-btn" data-lightbox-prev aria-label="${escapeHtml(copy.lightboxPrev)}">←</button>
-              <button type="button" class="qd-lb-btn" data-lightbox-next aria-label="${escapeHtml(copy.lightboxNext)}">→</button>
-              <button type="button" class="qd-lb-btn qd-lb-close" data-lightbox-close aria-label="${escapeHtml(copy.lightboxClose)}">${escapeHtml(copy.lightboxClose)} ✕</button>
+              <button type="button" class="qd-lb-btn" data-lightbox-prev aria-label="${escapeHtml(copy.prev)}">←</button>
+              <button type="button" class="qd-lb-btn" data-lightbox-next aria-label="${escapeHtml(copy.next)}">→</button>
+              <button type="button" class="qd-lb-btn qd-lb-close" data-lightbox-close aria-label="${escapeHtml(copy.close)}">${escapeHtml(copy.close)} ✕</button>
             </div>
           </div>
           <figure class="qd-lightbox-figure">
@@ -947,7 +1487,10 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
   setLocale(activeLocale);
 
   let activeFilter = 'all';
-  let selectedPrivacy = 'role-only';
+  let activeJournalCategory = 'all';
+  let selectedConnectIntent = 'attend';
+  let activeDossierId = null;
+  let activeArticleId = null;
   let activeLightboxIndex = -1;
   let toastTimer = null;
   let unmounted = false;
@@ -955,6 +1498,14 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
   const visitedStages = markStageVisited(key);
   const refCode = getReferralCode();
   const photos = FIELD_NOTES_DATA.photos;
+
+  function syncDialogFlag() {
+    if (activeLightboxIndex >= 0 || activeDossierId || activeArticleId) {
+      document.documentElement.dataset.lightboxOpen = 'true';
+    } else {
+      delete document.documentElement.dataset.lightboxOpen;
+    }
+  }
 
   function showToast(message) {
     const toastEl = containerEl.querySelector('[data-toast]');
@@ -966,7 +1517,31 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     toastTimer = window.setTimeout(() => {
       toastEl.classList.remove('is-visible');
       toastEl.hidden = true;
-    }, 2200);
+    }, 2400);
+  }
+
+  function updateModalView() {
+    const modal = containerEl.querySelector('[data-content-modal]');
+    const sheet = containerEl.querySelector('[data-modal-content]');
+    if (!modal || !sheet) return;
+
+    if (activeDossierId) {
+      sheet.innerHTML = renderDossierModalBody(activeDossierId, activeLocale);
+      modal.hidden = false;
+    } else if (activeArticleId) {
+      sheet.innerHTML = renderArticleModalBody(activeArticleId, activeLocale);
+      modal.hidden = false;
+    } else {
+      modal.hidden = true;
+      sheet.innerHTML = '';
+    }
+    syncDialogFlag();
+  }
+
+  function closeModal() {
+    activeDossierId = null;
+    activeArticleId = null;
+    updateModalView();
   }
 
   function updateLightboxView() {
@@ -974,13 +1549,13 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     if (!lb) return;
     if (activeLightboxIndex < 0 || activeLightboxIndex >= photos.length) {
       lb.hidden = true;
-      delete document.documentElement.dataset.lightboxOpen;
+      syncDialogFlag();
       return;
     }
     const photo = photos[activeLightboxIndex];
     const imgEl = lb.querySelector('[data-lightbox-img]');
     const capEl = lb.querySelector('[data-lightbox-caption]');
-    const volEl = lb.querySelector('[data-lightbox-vol]');
+    const figEl = lb.querySelector('[data-lightbox-fig]');
     if (imgEl) {
       imgEl.src = photo.src;
       imgEl.alt = t(photo.caption, activeLocale);
@@ -988,11 +1563,11 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     if (capEl) {
       capEl.textContent = t(photo.caption, activeLocale);
     }
-    if (volEl) {
-      volEl.textContent = `${photo.vol} · ${t(photo.tag, activeLocale)} (${activeLightboxIndex + 1}/${photos.length})`;
+    if (figEl) {
+      figEl.textContent = `${photo.fig} · (${activeLightboxIndex + 1}/${photos.length})`;
     }
     lb.hidden = false;
-    document.documentElement.dataset.lightboxOpen = 'true';
+    syncDialogFlag();
   }
 
   function closeLightbox() {
@@ -1005,9 +1580,13 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     containerEl.innerHTML = renderSubpageMarkup(key, activeLocale, {
       visitedStages,
       filter: activeFilter,
+      journalCategory: activeJournalCategory,
       refCode,
-      privacyChoice: selectedPrivacy,
+      connectIntent: selectedConnectIntent,
     });
+    if (activeDossierId || activeArticleId) {
+      updateModalView();
+    }
     if (activeLightboxIndex >= 0) {
       updateLightboxView();
     }
@@ -1021,6 +1600,8 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     const backBtn = target.closest('[data-back-to-map]');
     if (backBtn) {
       event.preventDefault();
+      closeLightbox();
+      closeModal();
       if (typeof options.onBackToMap === 'function') {
         options.onBackToMap(event);
       } else {
@@ -1034,6 +1615,8 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     if (stageLink) {
       const nextStage = stageLink.getAttribute('data-stage-link');
       if (nextStage && STAGE_ORDER.includes(nextStage)) {
+        closeLightbox();
+        closeModal();
         if (nextStage === key) {
           event.preventDefault();
           return;
@@ -1046,7 +1629,7 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       }
     }
 
-    // 3. Locale switcher
+    // 3. Trilingual locale switcher
     const localeBtn = target.closest('[data-set-locale]');
     if (localeBtn) {
       const nextLoc = normalizeLocale(localeBtn.getAttribute('data-set-locale'));
@@ -1060,11 +1643,10 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       return;
     }
 
-    // 4. Field Notes category filter
+    // 4. Field Notes filter
     const filterBtn = target.closest('[data-filter]');
     if (filterBtn) {
-      const nextFilter = filterBtn.getAttribute('data-filter') || 'all';
-      activeFilter = nextFilter;
+      activeFilter = filterBtn.getAttribute('data-filter') || 'all';
       containerEl.querySelectorAll('[data-filter]').forEach((btn) => {
         const active = btn.getAttribute('data-filter') === activeFilter;
         btn.classList.toggle('is-active', active);
@@ -1077,7 +1659,39 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       return;
     }
 
-    // 5. Lightbox triggers & controls
+    // 5. Journal category filter
+    const journalFilterBtn = target.closest('[data-journal-filter]');
+    if (journalFilterBtn) {
+      activeJournalCategory = journalFilterBtn.getAttribute('data-journal-filter') || 'all';
+      render();
+      return;
+    }
+
+    // 6. Open Field Note Dossier modal
+    const dossierTrigger = target.closest('[data-open-dossier]');
+    if (dossierTrigger) {
+      activeArticleId = null;
+      activeDossierId = dossierTrigger.getAttribute('data-open-dossier');
+      updateModalView();
+      return;
+    }
+
+    // 7. Open Journal Article reader modal
+    const articleTrigger = target.closest('[data-open-article]');
+    if (articleTrigger) {
+      activeDossierId = null;
+      activeArticleId = articleTrigger.getAttribute('data-open-article');
+      updateModalView();
+      return;
+    }
+
+    // 8. Close content modal
+    if (target.closest('[data-modal-close]')) {
+      closeModal();
+      return;
+    }
+
+    // 9. Lightbox triggers & controls
     const lbTrigger = target.closest('[data-lightbox-id]');
     if (lbTrigger) {
       const photoId = lbTrigger.getAttribute('data-lightbox-id');
@@ -1106,27 +1720,34 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       return;
     }
 
-    // 6. Privacy tier selector on /join
-    const privacyBtn = target.closest('[data-privacy-choice]');
-    if (privacyBtn) {
-      const nextPrivacy = privacyBtn.getAttribute('data-privacy-choice') || 'role-only';
-      selectedPrivacy = nextPrivacy;
-      const nextRemark = buildSpeakerRemark(activeLocale, selectedPrivacy, refCode);
-      containerEl.querySelectorAll('[data-privacy-choice]').forEach((btn) => {
-        const active = btn.getAttribute('data-privacy-choice') === selectedPrivacy;
+    // 10. Connect intent selector
+    const intentBtn = target.closest('[data-connect-intent]');
+    if (intentBtn) {
+      selectedConnectIntent = intentBtn.getAttribute('data-connect-intent') || 'attend';
+      const nextRemark = buildConnectRemark(activeLocale, selectedConnectIntent, refCode);
+      containerEl.querySelectorAll('[data-connect-intent]').forEach((btn) => {
+        const active = btn.getAttribute('data-connect-intent') === selectedConnectIntent;
         btn.classList.toggle('is-active', active);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-      const remarkEl = containerEl.querySelector('[data-speaker-remark]');
+      const remarkEl = containerEl.querySelector('[data-connect-remark]');
       if (remarkEl) remarkEl.textContent = nextRemark;
-      const copyBtn = containerEl.querySelector('[data-speaker-copy-btn]');
-      if (copyBtn) {
-        copyBtn.setAttribute('data-copy-text', `${SITE_META.wechatId} (${nextRemark})`);
+      const remarkBtn = containerEl.querySelector('[data-connect-remark-btn]');
+      if (remarkBtn) remarkBtn.setAttribute('data-copy-text', nextRemark);
+      const wechatBtn = containerEl.querySelector('[data-connect-wechat-btn]');
+      if (wechatBtn) {
+        const toastMsg =
+          activeLocale === 'en'
+            ? `Copied ${SITE_META.wechatId} · Note: ${nextRemark}`
+            : activeLocale === 'zh-CN'
+              ? `已复制微信 ${SITE_META.wechatId} · 建议备注「${nextRemark}」`
+              : `已複製微信 ${SITE_META.wechatId} · 建議備註「${nextRemark}」`;
+        wechatBtn.setAttribute('data-copy-toast', toastMsg);
       }
       return;
     }
 
-    // 7. Copy buttons on /join
+    // 11. Copy to clipboard
     const copyBtn = target.closest('[data-copy-text]');
     if (copyBtn) {
       const textToCopy = copyBtn.getAttribute('data-copy-text') || '';
@@ -1140,19 +1761,29 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
   }
 
   function handleKeydown(event) {
-    if (activeLightboxIndex < 0) return;
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      closeLightbox();
-    } else if (event.key === 'ArrowLeft') {
-      event.preventDefault();
-      activeLightboxIndex = (activeLightboxIndex - 1 + photos.length) % photos.length;
-      updateLightboxView();
-    } else if (event.key === 'ArrowRight') {
-      event.preventDefault();
-      activeLightboxIndex = (activeLightboxIndex + 1) % photos.length;
-      updateLightboxView();
+    if (activeLightboxIndex >= 0) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closeLightbox();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        activeLightboxIndex = (activeLightboxIndex - 1 + photos.length) % photos.length;
+        updateLightboxView();
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        activeLightboxIndex = (activeLightboxIndex + 1) % photos.length;
+        updateLightboxView();
+      }
+      return;
+    }
+
+    if (activeDossierId || activeArticleId) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        closeModal();
+      }
     }
   }
 

@@ -1,28 +1,30 @@
-# 群岛 Native｜香港青年社群
+# 群島 Native｜香港青年社群
 
-**Independent Minds. Connected Possibilities.**
+**The future is artificial. The connection is human.**  
+*Independent Minds. Connected Possibilities.*
 
-Qundao Native · Hong Kong Youth Community — 温暖 3D 微缩群岛大地图 × 5 座静态预渲染专业子页（Vite MPA + Three.js + 双语数据底座）。
+Qundao Native · Hong Kong Youth Community — 溫暖 3D 微縮群島大地圖 × 5 座高對比理性機構風靜態預渲染子頁（Vite MPA + Three.js + `繁 / 简 / EN` 三語架構，預設 `zh-HK`）。
 
-- 官网主页：<https://qundao.world/>
-- 开源组织：<https://github.com/QundaoNative>
+- 官方網站：<https://qundao.world/>
+- 開源組織：<https://github.com/QundaoNative>
+- 聯絡郵箱：<mailto:huzujun1024@gmail.com>
 
 ---
 
-## 架构概览 · Architecture
+## 五島資訊架構 · 5-Island Architecture
 
-本站采用 **3D Overworld 大地图 + 5 座独立静态预渲染子页（Multi-Page App）** 混合架构：
+本站採用 **3D Overworld 大地圖 + 5 座獨立靜態預渲染子頁（Multi-Page App）** 混合架構：
 
-- `/` — 温暖微缩 3D 群岛大地图（开船探索、5 座岛屿关卡入口与极速虹膜转场）
-- `/manifesto` — **01 主岛 · 品牌宣言**：核心宣言、4 格实时数据信号、三张核心气质与共创节点
-- `/field-notes` — **02 手记岛 · 活动档案**：Vol.01–Vol.05 铜锣湾真实手记、分类筛选、现场实拍 Lightbox 与 Vol.04 三级隐私脱敏实践者档案
-- `/programs` — **03 工坊岛 · 双轨玩法**：Track A AI 实战线（开放麦 Open Mic / 实战工作坊 Workshop / 项目快闪 / World Café 轮桌）× Track B 留白夜谈筹备线（Coffee Chat / 小饭局 / After Party）与零基础 FAQ
-- `/open-source` — **04 开源岛 · 作品矩阵**：QundaoNative GitHub Pinned Top 6 公开仓库矩阵
-- `/join` — **05 灯塔岛 · 加入与合作**：三层温和转化入口（来现场玩含 `?ref=` 归因透传 / 带作品上台含隐私级别选择 / 高校科学园空间与品牌合作）
+- `/` — 溫暖 3D 微縮群島大地圖（開船漫遊、5 座島嶼入口與極速切入轉場）
+- `/manifesto` — **01 主島 · 品牌宣言**：鎖定繁/簡/EN 品牌宣言、量化座標條、「我們是什麼 / 不是什麼」瑞士雙欄、3 張可展開核心氣質卡與主理人檔案
+- `/field-notes` — **02 現場 · 活動與場域**：4 種標準現場形式（`MIC` / `LAB` / `NIGHT` / `TABLE`）、透明公約與 2 小時 SOP、`FN-05`–`FN-01` 活動影展檔案、單場深度檔案彈窗與 Vol.04 暗房三級隱私脫敏案例庫
+- `/journal` — **03 手記 · 深度圖文頻道**：獨立 `src/data/journalData.js` 數據源、封面特稿、`ISSUE 00` 創刊號編者按、4 欄目篩選與雜誌級圖文閱讀器
+- `/ecosystem` — **04 生態 · 共振生態網絡**：`No Logo Without a Story` 四類共建佔位卡、`COMING SOON · 群島 AI 共振匹配` 內測預告與 `QundaoNative` GitHub 開源入口
+- `/connect` — **05 連結 · 官方入口與合作**：小紅書 / 抖音 / 活動日曆 3 格官方入口、微信（`QundaoNative`，含 `?ref=` 歸因透傳）與正式對外郵箱（`huzujun1024@gmail.com`）
 
-5 座子页由 `scripts/generate-static-pages.mjs` 在构建前预渲染完整语义化 HTML，独立入口 `src/subpage-entry.js` **零 Three.js 依赖**，支持直达秒开、SEO 与中英双语实时切换。
+5 座子頁由 `scripts/generate-static-pages.mjs` 在構建前預渲染完整語義化繁體 HTML（`lang="zh-HK"`），獨立入口 `src/subpage-entry.js` **零 Three.js 依賴**，支援直達秒開、完整 SEO 與即時 `繁 | 简 | EN` 三語切換。
 
-## 本地开发 · Local Development
+## 本地開發與構建 · Development & Build
 
 ```bash
 npm install
@@ -30,18 +32,18 @@ npm run generate:pages
 npm run dev
 ```
 
-## 质量检查与生产构建 · Quality Gate & Build
+## 品質門禁與生產構建 · Quality Gate
 
 ```bash
-# 生成 5 座静态预渲染子页
+# 預渲染 5 座獨立靜態子頁（預設 zh-HK）
 npm run generate:pages
 
-# 品牌与风控红线词零违规校验
+# 品牌與風控紅線零違規掃描（22 條規則）
 npm run check:redlines
 
-# 完整生产构建（预渲染 + 红线校验 + Vite MPA 打包）
+# 完整生產構建（預渲染 + 紅線門禁 + Vite MPA 打包）
 npm run build
 
-# 本地预览生产产物
+# 本地預覽生產產物
 npm run preview
 ```
