@@ -1,11 +1,13 @@
 {
   "name": "archipelago-native-web",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "generate:pages": "node scripts/generate-static-pages.mjs",
+    "check:redlines": "node scripts/check-redlines.mjs",
+    "build": "npm run generate:pages && npm run check:redlines && vite build",
     "preview": "vite preview"
   },
   "dependencies": {

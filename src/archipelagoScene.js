@@ -48,79 +48,184 @@ const MOODS = {
   },
 };
 
-// Hong Kong outlying-island inspired layout:
-// When an island is opened on desktop, camera frames ALL 5 main islands cleanly
-// on the left half of the viewport while gently biasing toward the selected island!
+// Order defines both the numbered dock and the 1-4 shortcuts.
 export const ISLAND_META = {
-  overview: {
-    id: 'overview',
-    camPos: [0.0, 14.5, 25.5],
-    camTarget: [0.0, 0.2, 0.8],
-  },
-  hub: {
-    id: 'hub',
-    label: '主岛',
-    sub: '总览 · 数据',
-    emoji: '🏝️',
+  manifesto: {
+    id: 'manifesto',
+    no: '01',
+    en: 'Manifesto',
+    labels: {
+      'zh-HK': '主島 · 宣言',
+      'zh-CN': '主岛 · 宣言',
+      en: 'Manifesto',
+    },
+    dockLabels: {
+      'zh-HK': '主島宣言',
+      'zh-CN': '主岛宣言',
+      en: 'Manifesto',
+    },
+    shortLabels: {
+      'zh-HK': '主島宣言',
+      'zh-CN': '主岛宣言',
+      en: 'Manifesto',
+    },
+    subs: {
+      'zh-HK': '品牌宣言與核心座標',
+      'zh-CN': '品牌宣言与核心坐标',
+      en: 'Brand Manifesto & Coordinates',
+    },
     pos: [-0.4, 0, -0.3],
-    ringRadius: 4.1,
-    pinPos: [-0.4, 4.1, -0.3],
-    camPos: [9.4, 17.0, 31.0],
-    camTarget: [8.4, 0.4, 0.6],
-    mobileCamPos: [0.5, 8.2, 13.8],
-    mobileCamTarget: [-0.4, 1.3, -0.2],
+    pinHeight: 4.1,
   },
-  why: {
-    id: 'why',
-    label: '灯塔岛',
-    sub: '群岛理念',
-    emoji: '🗼',
-    pos: [-9.2, 0.18, -4.4],
-    ringRadius: 2.7,
-    pinPos: [-9.2, 4.5, -4.4],
-    camPos: [8.0, 16.6, 30.2],
-    camTarget: [7.4, 0.5, 0.0],
-    mobileCamPos: [-8.2, 8.8, 9.5],
-    mobileCamTarget: [-9.2, 1.8, -4.4],
-  },
-  programs: {
-    id: 'programs',
-    label: '工坊风车岛',
-    sub: '实战 Workshop',
-    emoji: '🎡',
-    pos: [9.2, 0.12, -4.8],
-    ringRadius: 3.3,
-    pinPos: [9.2, 4.2, -4.8],
-    camPos: [10.8, 17.2, 31.2],
-    camTarget: [9.2, 0.5, 0.1],
-    mobileCamPos: [9.8, 8.2, 8.5],
-    mobileCamTarget: [9.2, 1.5, -4.8],
-  },
-  events: {
-    id: 'events',
-    label: 'AI Bar 岛',
-    sub: '开放麦 · 往期实拍',
-    emoji: '🍺',
+  'field-notes': {
+    id: 'field-notes',
+    no: '02',
+    en: 'Gallery',
+    labels: {
+      'zh-HK': '現場 · Gallery',
+      'zh-CN': '现场 · Gallery',
+      en: 'Gallery',
+    },
+    dockLabels: {
+      'zh-HK': '現場 Gallery',
+      'zh-CN': '现场 Gallery',
+      en: 'Gallery',
+    },
+    shortLabels: {
+      'zh-HK': '現場 Gallery',
+      'zh-CN': '现场 Gallery',
+      en: 'Gallery',
+    },
+    subs: {
+      'zh-HK': '線下現場與真實活動圖集',
+      'zh-CN': '线下现场与真实活动图集',
+      en: 'Live Sessions & Event Gallery',
+    },
     pos: [-5.6, -0.04, 5.6],
-    ringRadius: 2.4,
-    pinPos: [-5.6, 2.2, 5.8],
-    camPos: [8.2, 16.4, 31.8],
-    camTarget: [7.6, 0.3, 1.3],
-    mobileCamPos: [-4.8, 7.2, 16.5],
-    mobileCamTarget: [-5.6, 0.7, 5.6],
+    pinHeight: 2.3,
   },
-  join: {
-    id: 'join',
-    label: '邮筒岛',
-    sub: '联系 · 加入群岛',
-    emoji: '📮',
+  journal: {
+    id: 'journal',
+    no: '03',
+    en: 'Articles',
+    labels: {
+      'zh-HK': '手記 · Articles',
+      'zh-CN': '手记 · Articles',
+      en: 'Articles',
+    },
+    dockLabels: {
+      'zh-HK': '手記 Articles',
+      'zh-CN': '手记 Articles',
+      en: 'Articles',
+    },
+    shortLabels: {
+      'zh-HK': '手記 Articles',
+      'zh-CN': '手记 Articles',
+      en: 'Articles',
+    },
+    subs: {
+      'zh-HK': '深度文章與社群手記',
+      'zh-CN': '深度文章与社群手记',
+      en: 'Editorial Articles & Essays',
+    },
+    pos: [9.2, 0.12, -4.8],
+    pinHeight: 4.2,
+  },
+  connect: {
+    id: 'connect',
+    no: '04',
+    en: 'Connect',
+    labels: {
+      'zh-HK': '連結 · Connect',
+      'zh-CN': '连接 · Connect',
+      en: 'Connect',
+    },
+    dockLabels: {
+      'zh-HK': '連結',
+      'zh-CN': '连接',
+      en: 'Connect',
+    },
+    shortLabels: {
+      'zh-HK': '連結',
+      'zh-CN': '连接',
+      en: 'Connect',
+    },
+    subs: {
+      'zh-HK': '聯絡方式、二維碼與官方入口',
+      'zh-CN': '联系方式、二维码与官方入口',
+      en: 'Contacts, QR Codes & Channels',
+    },
     pos: [7.6, -0.05, 5.4],
-    ringRadius: 1.85,
-    pinPos: [7.6, 2.5, 5.4],
-    camPos: [10.4, 16.6, 31.6],
-    camTarget: [9.0, 0.3, 1.2],
-    mobileCamPos: [8.2, 6.8, 15.2],
-    mobileCamTarget: [7.6, 0.9, 5.4],
+    pinHeight: 2.5,
+  },
+};
+
+export const ISLAND_ORDER = ['manifesto', 'field-notes', 'journal', 'connect'];
+
+export const ISLET_BUBBLES = {
+  'iso-hill-n': {
+    pos: [0.2, 1.8, -9.2],
+    copy: {
+      'zh-HK': '「從山頂看銅鑼灣日落，今晚剛好週三」',
+      'zh-CN': '「从山顶看铜锣湾日落，今晚刚好周三」',
+      en: '"Watching the Causeway Bay sunset from the peak — right on a Wednesday evening."',
+    },
+  },
+  'iso-camp-w': {
+    pos: [-14.2, 1.8, 1.6],
+    copy: {
+      'zh-HK': '「躲到離島搭個帳篷，順便跑個 AI Agent」',
+      'zh-CN': '「躲到离岛搭个帐篷，顺便跑个 AI Agent」',
+      en: '"Pitching a tent on an outlying islet while running an AI agent."',
+    },
+  },
+  'iso-sand-s': {
+    pos: [1.1, 1.6, 9.4],
+    copy: {
+      'zh-HK': '「留白與發呆，也是 AI Native 工作流的重要一環」',
+      'zh-CN': '「留白与发呆，也是 AI Native 工作流的重要一环」',
+      en: '"Pausing by the tide is part of an AI-native workflow too."',
+    },
+  },
+  'iso-stilt-e': {
+    pos: [14.5, 1.8, 0.8],
+    copy: {
+      'zh-HK': '「大澳風高腳屋：海風很舒服，Wi-Fi 也很穩」',
+      'zh-CN': '「大澳风高脚屋：海风很舒服，Wi-Fi 也很稳」',
+      en: '"Tai O stilt hut: steady breeze, steady Wi-Fi."',
+    },
+  },
+  'iso-beacon-nw': {
+    pos: [-15.4, 1.8, -8.8],
+    copy: {
+      'zh-HK': '「滴滴——前方有同頻的人正在靠近」',
+      'zh-CN': '「滴滴——前方有同频的人正在靠近」',
+      en: '"Ping — kindred builders are approaching ahead."',
+    },
+  },
+  'iso-twin-a': {
+    pos: [15.6, 1.7, -9.4],
+    copy: {
+      'zh-HK': '「兩座小礁搭起一座木橋，像剛認識的同行者」',
+      'zh-CN': '「两座小礁搭起一座木桥，像刚认识的同行者」',
+      en: '"Two tiny reefs linked by a timber bridge — like builders meeting for the first time."',
+    },
+  },
+  'iso-flower-sw': {
+    pos: [-12.4, 1.7, 8.8],
+    copy: {
+      'zh-HK': '「風裡都是野花香，不聊 KPI 只聊好玩的作品」',
+      'zh-CN': '「风里都是野花香，不聊 KPI 只聊好玩的作品」',
+      en: '"Wildflowers in the sea breeze — no KPI talk, only real builds."',
+    },
+  },
+  'iso-rock-se': {
+    pos: [13.8, 1.7, 9.6],
+    copy: {
+      'zh-HK': '「聽說按 Space 鳴笛，附近的小島會跟著跳舞！」',
+      'zh-CN': '「听说按 Space 鸣笛，附近的小岛会跟着跳舞！」',
+      en: '"Press Space to sound the horn — nearby islets bounce along!"',
+    },
   },
 };
 
@@ -146,7 +251,6 @@ export function initArchipelagoScene(canvas, options = {}) {
     powerPreference: 'high-performance',
   });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -162,7 +266,7 @@ export function initArchipelagoScene(canvas, options = {}) {
     0.1,
     160
   );
-  camera.position.set(...ISLAND_META.overview.camPos);
+
 
   // Lights
   const hemiLight = new THREE.HemisphereLight(
@@ -185,9 +289,9 @@ export function initArchipelagoScene(canvas, options = {}) {
   sunLight.shadow.bias = -0.0008;
   scene.add(sunLight);
 
-  const barGlowLight = new THREE.PointLight('#ffaa4c', 1.6, 10, 1.8);
-  barGlowLight.position.set(-0.2, 2.2, 0.8);
-  scene.add(barGlowLight);
+  const cabinGlowLight = new THREE.PointLight('#ffaa4c', 1.6, 10, 1.8);
+  cabinGlowLight.position.set(-0.2, 2.2, 0.8);
+  scene.add(cabinGlowLight);
 
   const campfireLight = new THREE.PointLight('#ff7a33', 1.4, 8, 1.8);
   campfireLight.position.set(-5.5, 1.1, 5.6);
@@ -264,7 +368,7 @@ export function initArchipelagoScene(canvas, options = {}) {
     return mesh;
   }
 
-  function addAnimalCrossingTree(parent, x, y, z, scale = 1, tint = '#4eb862') {
+  function addIslandTree(parent, x, y, z, scale = 1, tint = '#4eb862') {
     const group = new THREE.Group();
     group.position.set(x, y, z);
 
@@ -378,21 +482,15 @@ export function initArchipelagoScene(canvas, options = {}) {
       islandGroups.set(id, group);
       interactiveList.push(group);
     } else {
-      group.traverse((obj) => {
-        if (obj.isMesh) {
-          obj.castShadow = false;
-          obj.receiveShadow = false;
-        }
-      });
       decorativeIslets.push(group);
     }
     return group;
   }
 
   // ========================================================
-  // 1. HUB ISLAND (Largest Main Island — like Hong Kong Island)
+  // 01. MANIFESTO ISLAND (Largest Main Island — like Hong Kong Island)
   // ========================================================
-  const hubIsland = createIslandBase('hub', -0.4, 0, -0.3, 3.45, 2.95, 2);
+  const mainIsland = createIslandBase('manifesto', ...ISLAND_META.manifesto.pos, 3.45, 2.95, 2);
   const cabin = new THREE.Group();
   cabin.position.set(-0.55, 1.22, -0.55);
   addVoxelBlock(cabin, 0, 0.65, 0, 2.05, 1.3, 1.7, matCream);
@@ -411,7 +509,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   addVoxelBlock(cabin, 1.03, 0.68, 0.0, 0.08, 0.44, 0.58, matWindow);
   addVoxelBlock(cabin, 0, 0.42, 0.86, 0.44, 0.78, 0.1, matWood);
   addVoxelBlock(cabin, 0, 1.02, 1.08, 1.88, 0.12, 0.48, matRoofTeal);
-  hubIsland.add(cabin);
+  mainIsland.add(cabin);
 
   for (let i = 0; i < 4; i++) {
     const puff = new THREE.Mesh(
@@ -424,7 +522,7 @@ export function initArchipelagoScene(canvas, options = {}) {
         flatShading: true,
       })
     );
-    hubIsland.add(puff);
+    mainIsland.add(puff);
     smokePuffs.push({
       mesh: puff,
       origin: new THREE.Vector3(0.03, 3.5, -0.9),
@@ -432,28 +530,28 @@ export function initArchipelagoScene(canvas, options = {}) {
     });
   }
 
-  addVoxelBlock(hubIsland, 1.05, 0.62, 1.0, 1.95, 0.14, 1.45, matWoodLight);
+  addVoxelBlock(mainIsland, 1.05, 0.62, 1.0, 1.95, 0.14, 1.45, matWoodLight);
   [[0.7, 0.88, 0.95], [1.5, 0.88, 1.1]].forEach(([tx, ty, tz]) => {
-    addVoxelBlock(hubIsland, tx, ty, tz, 0.42, 0.08, 0.42, matWood);
-    addVoxelBlock(hubIsland, tx, ty - 0.12, tz, 0.1, 0.24, 0.1, matWood);
-    addVoxelBlock(hubIsland, tx + 0.08, ty + 0.1, tz, 0.09, 0.14, 0.09, matWindow);
+    addVoxelBlock(mainIsland, tx, ty, tz, 0.42, 0.08, 0.42, matWood);
+    addVoxelBlock(mainIsland, tx, ty - 0.12, tz, 0.1, 0.24, 0.1, matWood);
+    addVoxelBlock(mainIsland, tx + 0.08, ty + 0.1, tz, 0.09, 0.14, 0.09, matWindow);
   });
-  // Small ferry pier on East side of Hub
-  addVoxelBlock(hubIsland, 3.45, 0.15, 0.1, 1.45, 0.14, 0.72, matWoodLight);
+  // Small ferry pier on East side of Main Island
+  addVoxelBlock(mainIsland, 3.45, 0.15, 0.1, 1.45, 0.14, 0.72, matWoodLight);
   [[3.1, -0.1, -0.2], [4.0, -0.1, -0.2], [3.1, -0.1, 0.4], [4.0, -0.1, 0.4]].forEach(
-    ([px, py, pz]) => addVoxelBlock(hubIsland, px, py, pz, 0.12, 0.65, 0.12, matWood)
+    ([px, py, pz]) => addVoxelBlock(mainIsland, px, py, pz, 0.12, 0.65, 0.12, matWood)
   );
-  addAnimalCrossingTree(hubIsland, -2.25, 0.58, 0.95, 1.08, '#52be65');
-  addAnimalCrossingTree(hubIsland, 2.15, 0.58, -1.35, 0.96, '#73d168');
-  addAnimalCrossingTree(hubIsland, -2.05, 1.2, -1.45, 0.82, '#45a85f');
-  addFlowers(hubIsland, [
+  addIslandTree(mainIsland, -2.25, 0.58, 0.95, 1.08, '#52be65');
+  addIslandTree(mainIsland, 2.15, 0.58, -1.35, 0.96, '#73d168');
+  addIslandTree(mainIsland, -2.05, 1.2, -1.45, 0.82, '#45a85f');
+  addFlowers(mainIsland, [
     [-1.2, 0.58, 1.75], [-0.75, 0.58, 1.9], [2.1, 0.58, 0.2], [1.75, 0.58, -0.45],
   ]);
 
   // ========================================================
-  // 2. WHY ISLAND (Medium-Tall Outlying Lighthouse Island — NW)
+  // NW LIGHTHOUSE ISLET (Pure Decorative Scenic Landmark — Non-Interactive)
   // ========================================================
-  const whyIsland = createIslandBase('why', -9.2, 0.18, -4.4, 2.05, 1.85, 1);
+  const lighthouseIslet = createIslandBase('iso-lighthouse-nw', -9.2, 0.18, -4.4, 2.05, 1.85, 1, false);
   const lighthouse = new THREE.Group();
   lighthouse.position.set(-0.3, 0.58, -0.35);
   [
@@ -490,23 +588,23 @@ export function initArchipelagoScene(canvas, options = {}) {
   beamCone.position.x = 2.8;
   beamPivot.add(beamCone);
   lighthouse.add(beamPivot);
-  whyIsland.add(lighthouse);
+  lighthouseIslet.add(lighthouse);
 
-  addVoxelBlock(whyIsland, 0.95, 0.62, 0.72, 1.35, 0.14, 1.05, matWoodLight);
-  addVoxelBlock(whyIsland, 0.95, 1.0, 0.72, 0.06, 0.62, 0.06, matRock);
+  addVoxelBlock(lighthouseIslet, 0.95, 0.62, 0.72, 1.35, 0.14, 1.05, matWoodLight);
+  addVoxelBlock(lighthouseIslet, 0.95, 1.0, 0.72, 0.06, 0.62, 0.06, matRock);
   const micHead = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), matHolo);
   micHead.position.set(0.95, 1.36, 0.72);
-  whyIsland.add(micHead);
+  lighthouseIslet.add(micHead);
   // Small boat dock on SE corner
-  addVoxelBlock(whyIsland, 2.25, 0.12, 0.95, 1.25, 0.12, 0.65, matWoodLight);
-  addAnimalCrossingTree(whyIsland, -1.4, 0.58, 0.88, 0.94, '#5ec96e');
-  addAnimalCrossingTree(whyIsland, 1.2, 0.58, -1.05, 0.76, '#84de77');
-  addFlowers(whyIsland, [[-1.05, 0.58, 1.25], [0.2, 0.58, 1.38]]);
+  addVoxelBlock(lighthouseIslet, 2.25, 0.12, 0.95, 1.25, 0.12, 0.65, matWoodLight);
+  addIslandTree(lighthouseIslet, -1.4, 0.58, 0.88, 0.94, '#5ec96e');
+  addIslandTree(lighthouseIslet, 1.2, 0.58, -1.05, 0.76, '#84de77');
+  addFlowers(lighthouseIslet, [[-1.05, 0.58, 1.25], [0.2, 0.58, 1.38]]);
 
   // ========================================================
-  // 3. PROGRAMS ISLAND (Second-Largest Outlying Windmill Island — NE)
+  // 03. JOURNAL ISLAND (Second-Largest Outlying Windmill Island — NE)
   // ========================================================
-  const workIsland = createIslandBase('programs', 9.2, 0.12, -4.8, 2.65, 2.35, 1);
+  const journalIsland = createIslandBase('journal', ...ISLAND_META.journal.pos, 2.65, 2.35, 1);
   const mill = new THREE.Group();
   mill.position.set(0.4, 0.58, -0.45);
   addVoxelBlock(mill, 0, 0.95, 0, 1.35, 1.9, 1.35, matCream);
@@ -528,21 +626,21 @@ export function initArchipelagoScene(canvas, options = {}) {
     windmillBlades.add(arm);
   }
   mill.add(windmillBlades);
-  workIsland.add(mill);
+  journalIsland.add(mill);
 
-  addVoxelBlock(workIsland, -0.95, 0.82, 0.65, 0.95, 0.48, 0.7, matWoodLight);
+  addVoxelBlock(journalIsland, -0.95, 0.82, 0.65, 0.95, 0.48, 0.7, matWoodLight);
   const holoCrystal = new THREE.Mesh(new THREE.OctahedronGeometry(0.34, 0), matHolo);
   holoCrystal.position.set(-0.95, 1.65, 0.65);
   holoCrystal.castShadow = true;
-  workIsland.add(holoCrystal);
-  addAnimalCrossingTree(workIsland, -1.5, 0.58, -0.9, 0.88, '#52be65');
-  addAnimalCrossingTree(workIsland, 1.6, 0.58, 1.0, 0.84, '#7ad671');
-  addFlowers(workIsland, [[-0.2, 0.58, 1.32], [0.55, 0.58, 1.38]]);
+  journalIsland.add(holoCrystal);
+  addIslandTree(journalIsland, -1.5, 0.58, -0.9, 0.88, '#52be65');
+  addIslandTree(journalIsland, 1.6, 0.58, 1.0, 0.84, '#7ad671');
+  addFlowers(journalIsland, [[-0.2, 0.58, 1.32], [0.55, 0.58, 1.38]]);
 
   // ========================================================
-  // 4. EVENTS ISLAND (Cozy Medium-Small Harbor Island — SW, linked by 1 bridge to Hub)
+  // 02. FIELD NOTES ISLAND (Cozy Medium-Small Harbor Island — SW, linked by 1 bridge to Main Island)
   // ========================================================
-  const harborIsland = createIslandBase('events', -5.6, -0.04, 5.6, 1.8, 1.6, 1);
+  const harborIsland = createIslandBase('field-notes', ...ISLAND_META['field-notes'].pos, 1.8, 1.6, 1);
   const fireGroup = new THREE.Group();
   fireGroup.position.set(0.05, 0.58, 0.0);
   for (let i = 0; i < 6; i++) {
@@ -570,13 +668,13 @@ export function initArchipelagoScene(canvas, options = {}) {
   [[1.4, -0.1, 0.35], [2.55, -0.1, 0.35], [1.4, -0.1, 0.95], [2.55, -0.1, 0.95]].forEach(
     ([px, py, pz]) => addVoxelBlock(harborIsland, px, py, pz, 0.14, 0.7, 0.14, matWood)
   );
-  addAnimalCrossingTree(harborIsland, -1.2, 0.58, -0.85, 0.95, '#66c96e');
+  addIslandTree(harborIsland, -1.2, 0.58, -0.85, 0.95, '#66c96e');
   addFlowers(harborIsland, [[-0.5, 0.58, -1.15], [0.85, 0.58, -0.88]]);
 
   // ========================================================
-  // 5. JOIN ISLAND (Compact Petite Postbox Islet — SE, NO bridge!)
+  // 04. CONNECT ISLAND (Compact Petite Postbox Islet — SE, NO bridge!)
   // ========================================================
-  const joinIsland = createIslandBase('join', 7.6, -0.05, 5.4, 1.28, 1.2, 1);
+  const connectIsland = createIslandBase('connect', ...ISLAND_META.connect.pos, 1.28, 1.2, 1);
   const postbox = new THREE.Group();
   postbox.position.set(-0.2, 0.58, 0.15);
   addVoxelBlock(postbox, 0, 0.35, 0, 0.18, 0.7, 0.18, matWood);
@@ -588,7 +686,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   postbox.add(pbTop);
   addVoxelBlock(postbox, 0.37, 0.98, 0.12, 0.06, 0.32, 0.06, matYellow);
   addVoxelBlock(postbox, 0.37, 1.12, 0.22, 0.06, 0.12, 0.2, matYellow);
-  joinIsland.add(postbox);
+  connectIsland.add(postbox);
 
   const signpost = new THREE.Group();
   signpost.position.set(0.68, 0.58, -0.2);
@@ -597,14 +695,14 @@ export function initArchipelagoScene(canvas, options = {}) {
   const lanternBulb = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), matWindow);
   lanternBulb.position.set(-0.44, 1.12, 0);
   signpost.add(lanternBulb);
-  joinIsland.add(signpost);
+  connectIsland.add(signpost);
 
   const envelopeMesh = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.28, 0.08), matCream);
   envelopeMesh.position.set(-0.2, 2.02, 0.15);
   envelopeMesh.castShadow = true;
-  joinIsland.add(envelopeMesh);
-  addAnimalCrossingTree(joinIsland, -0.9, 0.58, -0.62, 0.8, '#7ad671');
-  addFlowers(joinIsland, [[0.55, 0.58, 0.75], [0.05, 0.58, 0.85]]);
+  connectIsland.add(envelopeMesh);
+  addIslandTree(connectIsland, -0.9, 0.58, -0.62, 0.8, '#7ad671');
+  addFlowers(connectIsland, [[0.55, 0.58, 0.75], [0.05, 0.58, 0.85]]);
 
   // ========================================================
   // RICH HONG KONG ARCHIPELAGO: 20+ OUTLYING ISLETS & SEA STACKS
@@ -625,10 +723,10 @@ export function initArchipelagoScene(canvas, options = {}) {
     parent.add(r2);
   }
 
-  // --- Mid-ground Tiny Character Islets (petite scale for crisp contrast vs 5 main islands) ---
+  // --- Mid-ground Tiny Character Islets (petite scale for crisp contrast vs 4 main islands) ---
   // 1. North Tiny Pavilion Islet
   const isletHillN = createIslandBase('iso-hill-n', 0.2, -0.08, -9.2, 0.82, 0.72, 1, false);
-  addAnimalCrossingTree(isletHillN, -0.35, 0.56, -0.2, 0.52, '#4eb862');
+  addIslandTree(isletHillN, -0.35, 0.56, -0.2, 0.52, '#4eb862');
   addVoxelBlock(isletHillN, 0.2, 0.76, 0.08, 0.34, 0.3, 0.34, matWoodLight);
   const pavRoof = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.26, 4), matRoofCoral);
   pavRoof.position.set(0.2, 1.04, 0.08);
@@ -643,7 +741,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   tent.rotation.y = Math.PI / 4;
   tent.castShadow = true;
   isletCampW.add(tent);
-  addAnimalCrossingTree(isletCampW, -0.35, 0.56, -0.18, 0.48, '#52be65');
+  addIslandTree(isletCampW, -0.35, 0.56, -0.18, 0.48, '#52be65');
 
   // 3. South-Center Tiny Sandy Sandbar
   const isletSandS = createIslandBase('iso-sand-s', 1.1, -0.14, 9.4, 0.74, 0.58, 1, false);
@@ -652,7 +750,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   umb.position.set(0.16, 0.96, 0.04);
   umb.castShadow = true;
   isletSandS.add(umb);
-  addAnimalCrossingTree(isletSandS, -0.32, 0.55, -0.1, 0.44, '#84de77');
+  addIslandTree(isletSandS, -0.32, 0.55, -0.1, 0.44, '#84de77');
 
   // 4. Far-East Tiny Stilt-Hut Islet
   const isletStiltE = createIslandBase('iso-stilt-e', 14.5, -0.1, 0.8, 0.74, 0.64, 1, false);
@@ -662,7 +760,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   hutRoof.rotation.y = Math.PI / 4;
   hutRoof.castShadow = true;
   isletStiltE.add(hutRoof);
-  addAnimalCrossingTree(isletStiltE, 0.38, 0.56, 0.2, 0.45, '#66c96e');
+  addIslandTree(isletStiltE, 0.38, 0.56, 0.2, 0.45, '#66c96e');
 
   // 5. NW Tiny Sea-Beacon Reef
   const isletBeaconNW = createIslandBase('iso-beacon-nw', -15.4, -0.14, -8.8, 0.56, 0.52, 1, false);
@@ -672,19 +770,19 @@ export function initArchipelagoScene(canvas, options = {}) {
 
   // 6. NE Tiny Twin-Reef Pair
   const isletTwinA = createIslandBase('iso-twin-a', 15.6, -0.12, -9.4, 0.64, 0.58, 1, false);
-  addAnimalCrossingTree(isletTwinA, -0.12, 0.56, -0.1, 0.5, '#3b9c57');
+  addIslandTree(isletTwinA, -0.12, 0.56, -0.1, 0.5, '#3b9c57');
   const isletTwinB = createIslandBase('iso-twin-b', 18.0, -0.15, -7.6, 0.48, 0.44, 1, false);
   addRockCluster(isletTwinB, 0, 0.52, 0, 0.56);
 
   // 7. SW Tiny Flower Islet
   const isletFlowerSW = createIslandBase('iso-flower-sw', -12.4, -0.13, 8.8, 0.68, 0.58, 1, false);
-  addAnimalCrossingTree(isletFlowerSW, -0.22, 0.56, -0.12, 0.5, '#66c96e');
+  addIslandTree(isletFlowerSW, -0.22, 0.56, -0.12, 0.5, '#66c96e');
   addFlowers(isletFlowerSW, [[0.15, 0.56, 0.15], [0.32, 0.56, -0.1], [-0.25, 0.56, 0.22]]);
 
   // 8. SE Tiny Rocky Outcrop
   const isletRockSE = createIslandBase('iso-rock-se', 13.8, -0.14, 9.6, 0.62, 0.54, 1, false);
   addRockCluster(isletRockSE, 0.1, 0.54, -0.05, 0.66);
-  addAnimalCrossingTree(isletRockSE, -0.26, 0.55, 0.12, 0.44, '#4eb862');
+  addIslandTree(isletRockSE, -0.26, 0.55, 0.12, 0.44, '#4eb862');
 
   // --- 22 Tiny Scattered Outlying Islets & Sea Stacks (true "群岛" archipelago scatter!) ---
   const outerSeeds = [
@@ -719,7 +817,7 @@ export function initArchipelagoScene(canvas, options = {}) {
     for (let t = 0; t < treeCount; t++) {
       const a = (t / treeCount) * Math.PI * 2 + i * 0.9;
       const dist = treeCount === 1 ? 0.08 : rx * 0.36;
-      addAnimalCrossingTree(
+      addIslandTree(
         isl,
         Math.cos(a) * dist,
         0.55,
@@ -734,7 +832,16 @@ export function initArchipelagoScene(canvas, options = {}) {
   });
 
   // ========================================================
-  // ONLY ONE SIGNATURE BRIDGE (Hub <-> Harbor, like Ap Lei Chau Bridge)
+  // Children such as roofs, trees and rocks are added after createIslandBase.
+  // Exclude the complete decorative subtrees from the 2048² shadow pass.
+  for (const islet of decorativeIslets) {
+    if (islet.userData.id === 'iso-lighthouse-nw') continue;
+    islet.traverse((obj) => {
+      if (obj.isMesh) obj.castShadow = obj.receiveShadow = false;
+    });
+  }
+
+  // ONLY ONE SIGNATURE BRIDGE (Main Island <-> Harbor, like Ap Lei Chau Bridge)
   // Other islands are true outlying islands connected by sailing boats!
   // ========================================================
   function buildBridge(start, end, archHeight = 0.62) {
@@ -827,7 +934,7 @@ export function initArchipelagoScene(canvas, options = {}) {
     sailingVessels.push({ mesh, curve, speed, offset: startOffset, wakes });
   }
 
-  // Vessel 1: Star Ferry cruising the wide northern & central sea channel between Hub, Lighthouse & Windmill
+  // Vessel 1: Star Ferry cruising the wide northern & central sea channel between Main Island, Lighthouse & Windmill
   addSailingVessel(
     createStarFerry(),
     [
@@ -905,25 +1012,17 @@ export function initArchipelagoScene(canvas, options = {}) {
   // PLAYABLE EXPLORER BOAT (WASD / Arrow Keys + Space Horn!)
   // ========================================================
   const ISLAND_BUBBLES = {
-    hub: { text: '「周三晚铜锣湾，下班先喝一杯再聊 AI」', pos: [-0.4, 3.2, -0.3], isMain: true },
-    why: { text: '「每座岛都独立，但海面上的光会彼此看见」', pos: [-9.2, 3.4, -4.4], isMain: true },
-    programs: { text: '「带电脑来，从零配置一路做出你的第一个 AI 作品」', pos: [9.2, 3.3, -4.8], isMain: true },
-    events: { text: '「周三晚铜锣湾：10 分钟开放麦 + 小酌认识同频朋友」', pos: [-5.6, 2.2, 5.6], isMain: true },
-    join: { text: '「3 位万粉主理人合办！加客服微信 QundaoNative 一起来玩」', pos: [7.6, 2.3, 5.4], isMain: true },
-    'iso-hill-n': { text: '「从山顶看铜锣湾日落，今晚刚好周三」', pos: [0.2, 1.8, -9.2] },
-    'iso-camp-w': { text: '「躲到离岛搭个帐篷，顺便跑个 AI Agent」', pos: [-14.2, 1.8, 1.6] },
-    'iso-sand-s': { text: '「摸鱼也是 AI Native 工作流的重要一环 ⛱️」', pos: [1.1, 1.6, 9.4] },
-    'iso-stilt-e': { text: '「大澳风高脚屋：海风很舒服，Wi-Fi 也很稳」', pos: [14.5, 1.8, 0.8] },
-    'iso-beacon-nw': { text: '「滴滴——前方有同频的人正在靠近」', pos: [-15.4, 1.8, -8.8] },
-    'iso-twin-a': { text: '「两座小礁搭起一座木桥，像刚认识的群友」', pos: [15.6, 1.7, -9.4] },
-    'iso-flower-sw': { text: '「风里都是野花香，不聊 KPI 只聊好玩的作品」', pos: [-12.4, 1.7, 8.8] },
-    'iso-rock-se': { text: '「听说按 Space 鸣笛，附近的小岛会跟着跳舞！」', pos: [13.8, 1.7, 9.6] },
+    ...Object.fromEntries(ISLAND_ORDER.map((id) => {
+      const { pos } = ISLAND_META[id];
+      return [id, { pos, isMain: true }];
+    })),
+    ...Object.fromEntries(Object.entries(ISLET_BUBBLES).map(([id, info]) => [id, { pos: info.pos, isMain: false }])),
   };
 
   const matMint = createMat('#3dd6b5', { roughness: 0.55 });
   const playerBoat = new THREE.Group();
   playerBoat.position.set(1.6, -0.18, 4.2);
-  // Hull (cream & mint Nintendo explorer boat)
+  // Hull (cream & mint explorer boat)
   addVoxelBlock(playerBoat, 0, 0.14, 0, 0.72, 0.28, 1.38, matCream);
   addVoxelBlock(playerBoat, 0, 0.24, 0, 0.78, 0.1, 1.44, matMint);
   addVoxelBlock(playerBoat, 0, 0.34, -0.15, 0.52, 0.2, 0.65, matWoodLight);
@@ -977,7 +1076,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   scene.add(hornRing);
   let hornAnim = 1;
 
-  // Gentle synthesized Nintendo-style boat horn via Web Audio API
+  // Gentle synthesized boat horn via Web Audio API
   let audioCtx = null;
   function playCozyHorn() {
     try {
@@ -1036,9 +1135,10 @@ export function initArchipelagoScene(canvas, options = {}) {
   }
 
   function onKeyDown(e) {
-    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (paused || approach || e.defaultPrevented || e.isComposing || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.target.isContentEditable || e.target.closest?.('input, textarea, select')) return;
+    if ((e.key === 'Enter' || e.code === 'Space') && e.target.closest?.('a, button')) return;
     const k = e.key.toLowerCase();
-    if (activeIslandId !== 'overview') return;
 
     if (k === 'w' || e.key === 'ArrowUp') {
       keys.up = true;
@@ -1058,9 +1158,10 @@ export function initArchipelagoScene(canvas, options = {}) {
       e.preventDefault();
     } else if (e.code === 'Space') {
       e.preventDefault();
-      triggerHorn();
+      if (!e.repeat) triggerHorn();
     } else if ((k === 'e' || e.key === 'Enter') && playerState.nearMainIsland) {
-      if (options.onSelectIsland) options.onSelectIsland(playerState.nearMainIsland);
+      e.preventDefault();
+      if (!e.repeat) options.onSelectIsland?.(playerState.nearMainIsland);
     }
   }
 
@@ -1072,6 +1173,12 @@ export function initArchipelagoScene(canvas, options = {}) {
     if (k === 'd' || e.key === 'ArrowRight') keys.right = false;
   }
 
+  function clearInput() {
+    keys.up = keys.down = keys.left = keys.right = false;
+    isDragging = false;
+  }
+
+  window.addEventListener('blur', clearInput);
   window.addEventListener('keydown', onKeyDown);
   window.addEventListener('keyup', onKeyUp);
 
@@ -1127,24 +1234,9 @@ export function initArchipelagoScene(canvas, options = {}) {
   const sparks = new THREE.Points(sparkGeo, sparkMat);
   scene.add(sparks);
 
-  // Glowing sea halo ring to highlight whichever main island is currently selected
-  const selectHaloMat = new THREE.MeshBasicMaterial({
-    color: '#ffdf78',
-    transparent: true,
-    opacity: 0,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
-  const selectHalo = new THREE.Mesh(new THREE.RingGeometry(0.92, 1.12, 32), selectHaloMat);
-  selectHalo.rotation.x = -Math.PI / 2;
-  selectHalo.position.y = -0.22;
-  scene.add(selectHalo);
-
-  // ========================================================
-  // INTERACTIVE STATE
-  // ========================================================
   let targetMoodKey = options.initialMood || 'day';
-  let activeIslandId = 'overview';
+  let paused = true;
+  let approach = null;
   let hoveredIslandId = null;
 
   let orbitYaw = 0;
@@ -1155,29 +1247,48 @@ export function initArchipelagoScene(canvas, options = {}) {
   let dragMoved = false;
   let dragStart = { x: 0, y: 0 };
 
-  const currentCamPos = new THREE.Vector3(...ISLAND_META.overview.camPos);
-  const currentLookAt = new THREE.Vector3(...ISLAND_META.overview.camTarget);
-  const desiredCamPos = new THREE.Vector3(...ISLAND_META.overview.camPos);
-  const desiredLookAt = new THREE.Vector3(...ISLAND_META.overview.camTarget);
+  const currentCamPos = new THREE.Vector3();
+  const currentLookAt = new THREE.Vector3();
+  const desiredCamPos = new THREE.Vector3();
+  const desiredLookAt = new THREE.Vector3();
+  let snapCamera = true;
 
   const raycaster = new THREE.Raycaster();
   const pointerNDC = new THREE.Vector2();
   const projVec = new THREE.Vector3();
 
-  function bounceIsland(id) {
-    const grp = islandGroups.get(id);
-    if (grp) grp.userData.bounceVel = 0.17;
+  function resetOverview() {
+    approach = null;
+    hoveredIslandId = null;
+    playerState.isSailingCamera = false;
+    playerState.nearMainIsland = null;
+    targetOrbitPitch = targetOrbitYaw = 0;
+    clearInput();
   }
 
-  function focusIsland(id) {
-    if (!ISLAND_META[id]) id = 'overview';
-    activeIslandId = id;
-    playerState.isSailingCamera = false;
-    if (id !== 'overview') {
-      bounceIsland(id);
-      targetOrbitYaw = 0;
-      targetOrbitPitch = 0;
-    }
+  function pulseApproach(id) {
+    const island = islandGroups.get(id);
+    if (!island || paused) return;
+    approach = { start: performance.now(), target: island.position.clone() };
+    approach.target.y += 0.8;
+  }
+
+  function projectIsland(group, height) {
+    projVec.copy(group.position);
+    projVec.y += height;
+    projVec.project(camera);
+    return {
+      x: (projVec.x + 1) * window.innerWidth / 2,
+      y: (1 - projVec.y) * window.innerHeight / 2,
+    };
+  }
+
+  function getIslandScreenPos(id) {
+    const island = islandGroups.get(id);
+    if (!island) return;
+    const point = projectIsland(island, 0.8);
+    if (Math.abs(projVec.z) > 1) return;
+    return point;
   }
 
   function setMood(moodKey) {
@@ -1200,7 +1311,7 @@ export function initArchipelagoScene(canvas, options = {}) {
   }
 
   function onPointerDown(e) {
-    if (e.target !== canvas) return;
+    if (paused || approach || !e.isPrimary || e.button !== 0) return;
     isDragging = true;
     dragMoved = false;
     dragStart.x = e.clientX;
@@ -1208,41 +1319,40 @@ export function initArchipelagoScene(canvas, options = {}) {
   }
 
   function onPointerMove(e) {
+    if (paused || approach || !e.isPrimary) return;
     if (isDragging) {
       const dx = e.clientX - dragStart.x;
       const dy = e.clientY - dragStart.y;
       if (Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved = true;
-      if (activeIslandId === 'overview') {
+      if (dragMoved) {
         targetOrbitYaw = Math.max(-0.62, Math.min(0.62, targetOrbitYaw - dx * 0.0035));
         targetOrbitPitch = Math.max(-0.22, Math.min(0.24, targetOrbitPitch + dy * 0.0022));
+        dragStart.x = e.clientX;
+        dragStart.y = e.clientY;
       }
-      dragStart.x = e.clientX;
-      dragStart.y = e.clientY;
       return;
     }
     if (e.target === canvas) {
       const hitId = pickIslandAt(e.clientX, e.clientY);
       hoveredIslandId = hitId;
-      canvas.style.cursor = hitId ? 'pointer' : activeIslandId === 'overview' ? 'grab' : 'default';
+      canvas.style.cursor = hitId ? 'pointer' : 'grab';
     } else {
       hoveredIslandId = null;
     }
   }
 
   function onPointerUp(e) {
-    if (!isDragging) return;
+    if (!isDragging || !e.isPrimary) return;
     isDragging = false;
     if (!dragMoved && e.target === canvas) {
       const hitId = pickIslandAt(e.clientX, e.clientY);
-      if (hitId) {
-        if (options.onSelectIsland) options.onSelectIsland(hitId);
-      } else if (activeIslandId !== 'overview') {
-        if (options.onSelectIsland) options.onSelectIsland('overview');
-      }
+      if (hitId) options.onSelectIsland?.(hitId);
     }
   }
 
   function onResize() {
+    if (paused) return;
+    snapCamera = true;
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -1251,15 +1361,17 @@ export function initArchipelagoScene(canvas, options = {}) {
   canvas.addEventListener('pointerdown', onPointerDown);
   window.addEventListener('pointermove', onPointerMove, { passive: true });
   window.addEventListener('pointerup', onPointerUp);
+  window.addEventListener('pointercancel', clearInput);
   window.addEventListener('resize', onResize);
 
   const clock = new THREE.Clock();
   let rafId = 0;
+  let elapsed = 0;
 
   function animate() {
     rafId = requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.05);
-    const elapsed = clock.getElapsedTime();
+    elapsed += dt;
 
     // Mood interpolation
     const mood = MOODS[targetMoodKey];
@@ -1300,24 +1412,11 @@ export function initArchipelagoScene(canvas, options = {}) {
       d.bounceOffset += d.bounceVel;
       d.bounceVel -= d.bounceOffset * 0.14;
       d.bounceVel *= 0.84;
-      const targetHover = activeIslandId === d.id ? 0.34 : hoveredIslandId === d.id ? 0.16 : 0;
+      const targetHover = hoveredIslandId === d.id ? 0.16 : 0;
       d.hoverLift = lerp(d.hoverLift, targetHover, Math.min(1, dt * 8));
       const idleBob = Math.sin(elapsed * 0.9 + d.floatPhase) * 0.045;
       isl.position.y = d.baseY + idleBob + d.bounceOffset + d.hoverLift;
     });
-
-    // Animate glowing selection halo around active island
-    if (activeIslandId !== 'overview' && ISLAND_META[activeIslandId]?.pos) {
-      const m = ISLAND_META[activeIslandId];
-      selectHalo.position.x = lerp(selectHalo.position.x, m.pos[0], Math.min(1, dt * 9));
-      selectHalo.position.z = lerp(selectHalo.position.z, m.pos[2], Math.min(1, dt * 9));
-      const pulse = 1 + Math.sin(elapsed * 3.2) * 0.05;
-      const r = (m.ringRadius || 2.8) * pulse;
-      selectHalo.scale.set(r, r, 1);
-      selectHaloMat.opacity = lerp(selectHaloMat.opacity, 0.82, Math.min(1, dt * 8));
-    } else {
-      selectHaloMat.opacity = lerp(selectHaloMat.opacity, 0, Math.min(1, dt * 8));
-    }
 
     // Small decorative islets gentle bob + horn bounce
     decorativeIslets.forEach((isl) => {
@@ -1446,7 +1545,7 @@ export function initArchipelagoScene(canvas, options = {}) {
     envelopeMesh.position.y = 2.02 + Math.sin(elapsed * 2.4) * 0.1;
     flameMesh.scale.y = 0.88 + Math.sin(elapsed * 12) * 0.16;
     campfireLight.intensity = (targetMoodKey === 'day' ? 0.5 : 1.8) + Math.sin(elapsed * 10) * 0.25;
-    barGlowLight.intensity = targetMoodKey === 'day' ? 0.6 : targetMoodKey === 'sunset' ? 1.8 : 2.8;
+    cabinGlowLight.intensity = targetMoodKey === 'day' ? 0.6 : targetMoodKey === 'sunset' ? 1.8 : 2.8;
     postLanternLight.intensity = targetMoodKey === 'day' ? 0.4 : 1.9;
 
     // Animate sailing vessels + wakes along sea routes
@@ -1501,67 +1600,48 @@ export function initArchipelagoScene(canvas, options = {}) {
     orbitYaw = lerp(orbitYaw, targetOrbitYaw, Math.min(1, dt * 6));
     orbitPitch = lerp(orbitPitch, targetOrbitPitch, Math.min(1, dt * 6));
 
-    const isMobile = window.innerWidth < 860;
-    const meta = ISLAND_META[activeIslandId] || ISLAND_META.overview;
-    if (activeIslandId === 'overview') {
-      if (playerState.isSailingCamera) {
-        desiredCamPos.set(
-          playerState.x + 2.2,
-          isMobile ? 11.2 : 9.6,
-          playerState.z + (isMobile ? 15.8 : 13.8)
-        );
-        desiredLookAt.set(playerState.x, 0.5, playerState.z - 0.8);
-      } else {
-        const radius = isMobile ? 35.0 : 25.8;
-        const baseHeight = isMobile ? 19.5 : 14.5;
-        const autoDrift = Math.sin(elapsed * 0.16) * 0.07;
-        const yaw = orbitYaw + autoDrift;
-        desiredCamPos.set(
-          Math.sin(yaw) * radius,
-          baseHeight + orbitPitch * 7.5,
-          Math.cos(yaw) * radius
-        );
-        desiredLookAt.set(0.0, 0.2, 0.6);
-      }
+    if (playerState.isSailingCamera) {
+      const compact = window.innerWidth <= 860;
+      desiredCamPos.set(playerState.x + 2.2, compact ? 11.2 : 9.6, playerState.z + (compact ? 15.8 : 13.8));
+      desiredLookAt.set(playerState.x, 0.5, playerState.z - 0.8);
     } else {
-      const cp = isMobile && meta.mobileCamPos ? meta.mobileCamPos : meta.camPos;
-      const ct = isMobile && meta.mobileCamTarget ? meta.mobileCamTarget : meta.camTarget;
-      desiredCamPos.set(cp[0] + Math.sin(elapsed * 0.5) * 0.22, cp[1], cp[2]);
-      desiredLookAt.set(ct[0], ct[1], ct[2]);
+      // Widen the portrait framing without shrinking the islands on wide screens.
+      const scale = THREE.MathUtils.clamp(1.04 / camera.aspect, 1, 3);
+      const yaw = orbitYaw + Math.sin(elapsed * 0.16) * 0.07;
+      const tilt = THREE.MathUtils.clamp(1 - camera.aspect, 0, 0.6);
+      const radius = (25.8 - 8 * tilt) * scale;
+      const height = (14.5 + 10 * tilt) * scale;
+      desiredCamPos.set(Math.sin(yaw) * radius, height + orbitPitch * 7.5, Math.cos(yaw) * radius);
+      desiredLookAt.set(0, 0.2, 0.6);
     }
 
-    const camEase = Math.min(1, dt * 4.2);
+    const camEase = snapCamera ? 1 : Math.min(1, dt * 4.2);
+    snapCamera = false;
     currentCamPos.lerp(desiredCamPos, camEase);
     currentLookAt.lerp(desiredLookAt, camEase);
     camera.position.copy(currentCamPos);
     camera.lookAt(currentLookAt);
+    if (approach) {
+      // Dolly along the original viewing ray so the island stays under the iris.
+      const t = Math.min(1, (performance.now() - approach.start) / 120);
+      camera.position.lerp(approach.target, 0.15 * t * t);
+    }
 
     renderer.render(scene, camera);
 
     // Project 3D island pins
     if (options.onPinsUpdate) {
       const pins = {};
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      ['hub', 'why', 'programs', 'events', 'join'].forEach((id) => {
-        const m = ISLAND_META[id];
-        const grp = islandGroups.get(id);
-        const dy = grp ? grp.position.y - grp.userData.baseY : 0;
-        projVec.set(m.pinPos[0], m.pinPos[1] + dy, m.pinPos[2]);
-        projVec.project(camera);
-        pins[id] = {
-          x: (projVec.x * 0.5 + 0.5) * w,
-          y: (-projVec.y * 0.5 + 0.5) * h,
-          visible: projVec.z < 1,
-          hovered: hoveredIslandId === id,
-        };
-      });
+      for (const id of ISLAND_ORDER) {
+        const point = projectIsland(islandGroups.get(id), ISLAND_META[id].pinHeight);
+        pins[id] = { ...point, visible: Math.abs(projVec.z) <= 1, hovered: hoveredIslandId === id };
+      }
       options.onPinsUpdate(pins);
     }
 
     // Check proximity to islands for cozy sailing discovery bubbles
     if (options.onBubbleUpdate) {
-      if (activeIslandId !== 'overview' || !playerState.isSailingCamera) {
+      if (!playerState.isSailingCamera) {
         playerState.nearMainIsland = null;
         options.onBubbleUpdate(null);
       } else {
@@ -1577,11 +1657,10 @@ export function initArchipelagoScene(canvas, options = {}) {
         }
         playerState.nearMainIsland = closest && closest.isMain ? closest.id : null;
         if (closest) {
-          projVec.set(closest.pos[0], closest.pos[1], closest.pos[2]);
+          projVec.set(closest.pos[0], closest.isMain ? ISLAND_META[closest.id].pinHeight : closest.pos[1], closest.pos[2]);
           projVec.project(camera);
           options.onBubbleUpdate({
             id: closest.id,
-            text: closest.text,
             isMain: Boolean(closest.isMain),
             x: (projVec.x * 0.5 + 0.5) * window.innerWidth,
             y: (-projVec.y * 0.5 + 0.5) * window.innerHeight,
@@ -1594,13 +1673,36 @@ export function initArchipelagoScene(canvas, options = {}) {
     }
   }
 
-  animate();
+  function pause() {
+    if (paused) return;
+    paused = true;
+    cancelAnimationFrame(rafId);
+    clock.stop();
+    resetOverview();
+    orbitPitch = orbitYaw = 0;
+    playerState.vx = playerState.vz = 0;
+  }
 
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    onResize();
+    clock.start();
+    animate();
+  }
+
+  resume();
   return {
-    focusIsland,
+    resetOverview,
     setMood,
+    pause,
+    resume,
+    getIslandScreenPos,
+    pulseApproach,
     destroy() {
-      cancelAnimationFrame(rafId);
+      pause();
+      window.removeEventListener('blur', clearInput);
+      window.removeEventListener('pointercancel', clearInput);
       canvas.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);

@@ -2,13 +2,20 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/ecosystem", "destination": "/manifesto", "permanent": true },
+    { "source": "/programs", "destination": "/field-notes", "permanent": true },
+    { "source": "/open-source", "destination": "/manifesto", "permanent": true },
+    { "source": "/join", "destination": "/connect", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/images/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=86400, must-revalidate"
         }
       ]
     }
