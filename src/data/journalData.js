@@ -208,12 +208,12 @@ export const JOURNAL_ISSUES = [
     },
     cover: {
       type: 'photo',
-      src: '/images/event-open-mic-night.jpg',
-      fig: 'FIG.04 · CAUSEWAY BAY · VOL.04 OPEN MIC',
+      src: '/images/gallery/vol04-01-full-crowd-wide.jpg',
+      fig: 'FIG.04 · CAUSEWAY BAY · 34 PAX · VOL.04 OPEN MIC',
       alt: {
-        'zh-HK': 'Vol.04 銅鑼灣 AI 自由分享夜現場實拍',
-        'zh-CN': 'Vol.04 铜锣湾 AI 自由分享夜现场实拍',
-        en: 'Vol.04 AI Open Mic Night in Causeway Bay',
+        'zh-HK': 'Vol.04 銅鑼灣 AI 自由分享夜 34 人滿座實拍',
+        'zh-CN': 'Vol.04 铜锣湾 AI 自由分享夜 34 人满座实拍',
+        en: 'Vol.04 AI Open Mic Night full-house crowd of 34 in Causeway Bay',
       },
     },
     relatedStage: 'field-notes',

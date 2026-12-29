@@ -289,16 +289,24 @@
           <div class="qd-lightbox-bar">
             <span class="qd-mono-light" data-lightbox-meta></span>
             <div class="qd-lightbox-controls">
-              <button type="button" class="qd-lb-btn" data-lightbox-prev aria-label="上一張">←</button>
-              <button type="button" class="qd-lb-btn" data-lightbox-next aria-label="下一張">→</button>
+              <span class="qd-lb-counter" data-lightbox-counter hidden></span>
+              <button type="button" class="qd-lb-btn" data-lightbox-photo-prev aria-label="上一張">←</button>
+              <button type="button" class="qd-lb-btn" data-lightbox-photo-next aria-label="下一張">→</button>
               <button type="button" class="qd-lb-btn qd-lb-close" data-lightbox-close aria-label="關閉">關閉 ✕</button>
             </div>
           </div>
           <div class="qd-lightbox-body">
-            <div class="qd-lightbox-media">
-              <button type="button" class="qd-lb-stage-arrow is-prev" data-lightbox-prev aria-label="上一張">←</button>
-              <img alt="" data-lightbox-img />
-              <button type="button" class="qd-lb-stage-arrow is-next" data-lightbox-next aria-label="下一張">→</button>
+            <div class="qd-lightbox-stage">
+              <div class="qd-lightbox-media" data-lightbox-swipe-area>
+                <button type="button" class="qd-lb-stage-arrow is-prev" data-lightbox-photo-prev aria-label="上一張">←</button>
+                <img alt="" data-lightbox-img />
+                <button type="button" class="qd-lb-stage-arrow is-next" data-lightbox-photo-next aria-label="下一張">→</button>
+              </div>
+              <div class="qd-lb-photo-bar">
+                <span class="qd-lb-photo-index" data-lightbox-photo-index></span>
+                <span class="qd-lb-photo-caption" data-lightbox-photo-caption></span>
+              </div>
+              <div class="qd-lb-filmstrip" data-lightbox-filmstrip role="listbox" aria-label="Event photos" hidden></div>
             </div>
             <div class="qd-lightbox-info">
               <div class="qd-lightbox-top">
@@ -309,7 +317,19 @@
               <div class="qd-mono-light-dim" data-lightbox-attendance></div>
               <p class="qd-lightbox-desc" data-lightbox-desc></p>
               <a class="qd-lb-link" data-lightbox-link target="_blank" rel="noopener noreferrer" hidden></a>
-              <div class="qd-lightbox-keys">← / → · ESC</div>
+              <div class="qd-lb-edition-foot">
+                <div class="qd-lb-edition-nav">
+                  <button type="button" class="qd-lb-ed-btn" data-lightbox-edition-prev>
+                    <span class="qd-lb-ed-dir">← 上一期</span>
+                    <strong class="qd-lb-ed-vol" data-lightbox-prev-vol></strong>
+                  </button>
+                  <button type="button" class="qd-lb-ed-btn is-next" data-lightbox-edition-next>
+                    <span class="qd-lb-ed-dir">下一期 →</span>
+                    <strong class="qd-lb-ed-vol" data-lightbox-next-vol></strong>
+                  </button>
+                </div>
+                <div class="qd-lightbox-keys" data-lightbox-keys></div>
+              </div>
             </div>
           </div>
         </div>
