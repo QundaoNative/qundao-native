@@ -226,7 +226,7 @@ function renderManifestoStage(locale) {
   return `
     <div class="qd-lm-canvas">
       <div class="qd-lm-grid">
-        <aside class="qd-lm-rail" aria-label="Qundao Native Campfire Crest">
+        <aside class="qd-lm-rail" aria-label="Qundao Campfire Crest">
           <div class="qd-lm-totem-wrap">
             <div class="qd-lm-aura" aria-hidden="true"></div>
             <div class="qd-lm-chart-grid" aria-hidden="true"></div>
