@@ -44,6 +44,7 @@ const SUBPAGE_AND_CONFIG_FILES = [
   'field-notes/index.html',
   'journal/index.html',
   'connect/index.html',
+  'public/site.webmanifest',
   'vite.config.js',
   'vercel.json',
   'package.json',

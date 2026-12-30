@@ -39,7 +39,7 @@ function buildHtmlDocument(stageKey) {
     <meta property="og:description" content="${escapeAttr(meta.seoDescription)}" />
     <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
     <meta property="og:image" content="${escapeAttr(meta.ogImage)}" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${escapeAttr(meta.seoTitle)}" />
     <meta name="twitter:description" content="${escapeAttr(meta.seoDescription)}" />
     <meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />
