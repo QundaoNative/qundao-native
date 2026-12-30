@@ -2153,6 +2153,10 @@ body.qd-standalone {
   display: block;
 }
 
+.qd-reader-inline-fig.is-portrait img {
+  aspect-ratio: 4 / 3;
+}
+
 .qd-reader-quote {
   margin: 8px 0;
   padding: 20px 24px;
