@@ -449,12 +449,12 @@ export const FIELD_NOTES_DATA = {
     {
       id: 'vol-05',
       vol: 'VOL.05',
-      fig: 'FIG.05 · 5 PHOTOS',
+      fig: 'FIG.05 · 25 PAX · 5 PHOTOS',
       track: 'workshop',
       trackLabel: { 'zh-HK': '實戰 Workshop', 'zh-CN': '实战 Workshop', en: 'Workshop' },
       date: '2026.12.23',
       location: { 'zh-HK': '香港銅鑼灣', 'zh-CN': '香港铜锣湾', en: 'Causeway Bay, HK' },
-      attendance: { 'zh-HK': '聖誕限定場', 'zh-CN': '圣诞限定场', en: 'Holiday Special' },
+      attendance: { 'zh-HK': '25 人 · 聖誕限定場', 'zh-CN': '25 人 · 圣诞限定场', en: '25 Attendees · Holiday Special' },
       photo: '/images/gallery/vol05-01-christmas-crowd.jpg',
       photos: [
         {
@@ -504,14 +504,14 @@ export const FIELD_NOTES_DATA = {
         en: 'Holiday Special · AI Commercial Short Film',
       },
       summary: {
-        'zh-HK': '特邀創作者 @Benny王宇 現場拆解商業 AI 短片敘事、分鏡控制與剪輯實戰全流程。',
-        'zh-CN': '特邀创作者 @Benny王宇 现场拆解商业 AI 短片叙事、分镜控制与剪辑实战全流程。',
-        en: 'Guest creator @BennyWangYu broke down commercial AI short-film narrative, storyboarding, and editing live.',
+        'zh-HK': '聖誕前夜端著熱飲開電腦，聽 @Benny王宇 拆商業 AI 短片怎麼做分鏡和鏡頭節奏。',
+        'zh-CN': '圣诞前夜端着热饮开电脑，听 @Benny王宇 拆商业 AI 短片怎么做分镜和镜头节奏。',
+        en: 'On December 23 with warm drinks, @BennyWangYu walked through storyboarding and pacing for commercial AI short films.',
       },
       detail: {
-        'zh-HK': '聚焦「商業級交付標準」而非隨機抽卡：@Benny王宇（全網播放互動 5500 萬+、入圍北影節／可靈商業短片大賽）現場拆解腳本情緒曲線、三段分鏡一致性控制與後期剪輯節拍，帶領現場同行者實戰跑通商業 AI 短片工作流，會後並圍繞聖誕熱飲展開共創交流。',
-        'zh-CN': '聚焦「商业级交付标准」而非随机抽卡：@Benny王宇（全网播放互动 5500 万+、入围北影节／可灵商业短片大赛）现场拆解脚本情绪曲线、三段分镜一致性控制与后期剪辑节拍，带领现场同行者实战跑通商业 AI 短片工作流，会后并围绕圣诞热饮展开共创交流。',
-        en: 'Focused on commercial delivery standards over random prompting: @BennyWangYu (55M+ reach, BJIFF & Kling finalist) walked through narrative arcs, 3-stage shot consistency, and editorial pacing in a live workflow workshop, followed by warm holiday drinks and peer co-creation.',
+        'zh-HK': '平安夜前夕，大家在銅鑼灣捧著熱飲開電腦。播放互動 5500 萬+、入圍北影節的 @Benny王宇 放出商業短片項目，逐段講分鏡控制、工具串聯與剪輯節拍，散場後大夥仍圍著他追問。',
+        'zh-CN': '平安夜前夕，大家在铜锣湾捧着热饮开电脑。播放互动 5500 万+、入围北影节的 @Benny王宇 放出商业短片项目，逐段讲分镜控制、工具串联与剪辑节拍，散场后大伙仍围着他追问。',
+        en: 'On December 23 in Causeway Bay, everyone opened laptops over warm drinks. Guest filmmaker @BennyWangYu (55M+ views & engagement, BJIFF finalist) screened real commercial projects to walk through shot consistency, tool chaining, and pacing, and a crowd kept asking questions long after.',
       },
     },
     {
@@ -528,9 +528,9 @@ export const FIELD_NOTES_DATA = {
         {
           src: '/images/gallery/vol04-01-full-crowd-wide.jpg',
           caption: {
-            'zh-HK': '超廣角滿座大景：34 位在港實踐者座無虛席，共赴 Vol.04 AI 自由分享夜',
-            'zh-CN': '超广角满座大景：34 位在港实践者座无虚席，共赴 Vol.04 AI 自由分享夜',
-            en: 'Wide-angle full house: 34 Hong Kong builders packed into Vol.04 AI Open Mic Night',
+            'zh-HK': 'Vol.04 銅鑼灣現場大景，座無虛席聽跨行業分享',
+            'zh-CN': 'Vol.04 铜锣湾现场大景，座无虚席听跨行业分享',
+            en: 'Wide shot of Vol.04 in Causeway Bay during cross-industry demos',
           },
         },
         {
@@ -572,14 +572,14 @@ export const FIELD_NOTES_DATA = {
         en: 'AI Open Mic Night',
       },
       summary: {
-        'zh-HK': '34 人滿場，8 位跨行業在港實踐者拆解真實工作流，並現場開源「人生財務投研 Skill」。',
-        'zh-CN': '34 人满场，8 位跨行业在港实践者拆解真实工作流，并现场开源「人生财务投研 Skill」。',
-        en: '34 attendees & 8 Hong Kong practitioners shared live AI workflows and open-sourced our Life Quant Skill.',
+        'zh-HK': '輪番切屏：從純聊天做出的瓷器桌遊、替掉舊 ERP 的工具，拆到開源人生投研 Skill。',
+        'zh-CN': '轮番切屏：从纯聊天做出的瓷器桌游、替掉旧 ERP 的工具，拆到开源人生投研 Skill。',
+        en: 'Builders shared live screens—from a chat-built porcelain board game and a legacy ERP replacement to our open Life Quant Skill.',
       },
       detail: {
-        'zh-HK': '34 人座無虛席，零空談模型參數：八位在港實戰者依次拆解本地 Mac mini 醫藥資訊終端、零代碼景德鎮文化桌遊、停用 5 萬/年舊 ERP 的自建輕量業務工具、多 Agent 分工與開源 14 頁人生財務投研 Skill。完整深度復盤已收錄於「03 手記」。',
-        'zh-CN': '34 人座无虚席，零空谈模型参数：八位在港实战者依次拆解本地 Mac mini 医药资讯终端、零代码景德镇文化桌游、停用 5 万/年旧 ERP 的自建轻量业务工具、多 Agent 分工与开源 14 页人生财务投研 Skill。完整深度复盘已收录于「03 手记」。',
-        en: 'A 34-person full house with zero abstract hype: eight practitioners shared a local Mac mini biotech terminal, a zero-code physical board game, an in-house replacement for a RMB 50k/yr ERP, multi-agent delegation, and our open-source Life Quant Skill.',
+        'zh-HK': '這晚分享的都是每天真在用的系統：做保險的朋友靠純聊天打樣出景德鎮瓷器桌遊，珠寶企業二代自建工具直接停用舊 ERP，醫藥投研搭起本地資訊終端，主持人當場開源 14 頁人生財務投研 Skill。',
+        'zh-CN': '这晚分享的都是每天真在用的系统：做保险的朋友靠纯聊天打样出景德镇瓷器桌游，珠宝企业二代自建工具直接停用旧 ERP，医药投研搭起本地资讯终端，主持人当场开源 14 页人生财务投研 Skill。',
+        en: 'Every demo came straight from daily work: an insurance practitioner prototyped a Jingdezhen porcelain board game through chat, a jewelry business builder retired a legacy ERP with custom tools, a healthcare analyst ran a local biotech terminal, and the host open-sourced a 14-page Life Quant Skill.',
       },
     },
     {
@@ -596,9 +596,9 @@ export const FIELD_NOTES_DATA = {
         {
           src: '/images/gallery/vol03-01-workshop-full.jpg',
           caption: {
-            'zh-HK': '23 人滿座帶電腦實操全景：同桌互助一步步跨過環境門檻',
-            'zh-CN': '23 人满座带电脑实操全景：同桌互助一步步跨过环境门槛',
-            en: '23 laptop-bearing participants in a full-house peer-assisted setup session',
+            'zh-HK': 'Vol.03 帶電腦實操現場，隔壁桌一起看終端報錯',
+            'zh-CN': 'Vol.03 带电脑实操现场，隔壁桌一起看终端报错',
+            en: 'Vol.03 hands-on laptops with neighbors debugging terminal errors together',
           },
         },
         {
@@ -624,14 +624,14 @@ export const FIELD_NOTES_DATA = {
         en: 'AI Agents at Work · Zero-Barrier Workshop',
       },
       summary: {
-        'zh-HK': '23 人帶電腦滿座實操，從環境配置一步步走到親手跑通真實 Cursor / Agent 工作流。',
-        'zh-CN': '23 人带电脑满座实操，从环境配置一步步走到亲手跑通真实 Cursor / Agent 工作流。',
-        en: '23 builders brought laptops to move from Cursor and Agent setup to running real workflows in two hours.',
+        'zh-HK': '@是樹小姐 帶大家從裝環境開始，卡住就鄰桌一起看報錯，兩小時跑通 AI Agent。',
+        'zh-CN': '@是树小姐 带大家从装环境开始，卡住就邻桌一起看报错，两小时跑通 AI Agent。',
+        en: 'Lorraine started from local setup with neighbors leaning over terminal errors, helping non-coders run their first AI Agent in two hours.',
       },
       detail: {
-        'zh-HK': '由 Lorraine（@是樹小姐）主講、Jun 主持。放棄單向聽課，採用同桌互助 + 現場解坑模式，讓非技術背景參與者在兩小時內跨過環境門檻，把 Cursor / Codex 變成能獨立完成日常任務的工作流工具。',
-        'zh-CN': '由 Lorraine（@是树小姐）主讲、Jun 主持。放弃单向听课，采用同桌互助 + 现场解坑模式，让非技术背景参与者在两小时内跨过环境门槛，把 Cursor / Codex 变成能独立完成日常任务的工作流工具。',
-        en: 'Led by Lorraine (@Shu) and hosted by Jun. Peer tables and live troubleshooting helped non-technical participants cross setup friction and ship working Cursor / Codex automations in two hours.',
+        'zh-HK': 'Lorraine（@是樹小姐）主講、Jun 主持。大家帶電腦從裝環境、配 Cursor/Codex 開始，終端報錯就鄰桌一起調，兩小時裡零代碼朋友第一次跑通自己的 AI Agent。',
+        'zh-CN': 'Lorraine（@是树小姐）主讲、Jun 主持。大家带电脑从装环境、配 Cursor/Codex 开始，终端报错就邻桌一起调，两小时里零代码朋友第一次跑通自己的 AI Agent。',
+        en: 'Led by Lorraine and hosted by Jun. Everyone brought laptops and started from installing Cursor and Codex—when a terminal threw an error, neighbors leaned over to debug together, and non-coders ran their first AI Agent within two hours.',
       },
     },
     {
@@ -648,9 +648,9 @@ export const FIELD_NOTES_DATA = {
         {
           src: '/images/event-vol02-open-mic.jpg',
           caption: {
-            'zh-HK': 'Vol.02 首次開放麥：33 人滿場交流，7 位跨行業實踐者輪番現場演示',
-            'zh-CN': 'Vol.02 首次开放麦：33 人满场交流，7 位跨行业实践者轮番现场演示',
-            en: 'Vol.02 First Open Mic: 33 attendees and 7 cross-industry builders demoing live tools',
+            'zh-HK': 'Vol.02 首次開放麥，跨行業玩家輪流上來演示自研工具',
+            'zh-CN': 'Vol.02 首次开放麦，跨行业玩家轮流上来演示自研工具',
+            en: 'Vol.02 First Open Mic with cross-industry builders demoing live tools',
           },
         },
       ],
@@ -660,14 +660,14 @@ export const FIELD_NOTES_DATA = {
         en: 'First Open Mic · 7 Cross-Industry Builders',
       },
       summary: {
-        'zh-HK': '33 人赴約首次開放麥，7 位不同行業實踐者輪番展示真實工作流與自研小工具。',
-        'zh-CN': '33 人赴约首次开放麦，7 位不同行业实践者轮番展示真实工作流与自研小工具。',
-        en: '33 builders joined our first Open Mic: 7 cross-industry peers demoed live workflows and custom tools.',
+        'zh-HK': '雙十一晚上首次開麥，從自動海投、概率建模到自寫心理健康應用，大家把真東西搬上桌。',
+        'zh-CN': '双十一晚上首次开麦，从自动海投、概率建模到自写心理健康应用，大家把真东西搬上桌。',
+        en: 'Our first Open Mic on November 11—live demos from automated job hunting and probability modeling to a homemade mental-health app.',
       },
       detail: {
-        'zh-HK': 'Vol.02 共有 33 人參與，標誌著群島正式跑通開放麥節奏：不設冗長寒暄、免強制 PPT，7 位不同領域實踐者輪番展示正在跑的自研小工具與業務流，並同步試驗社群自研的 6 秒動態邀請函工具。',
-        'zh-CN': 'Vol.02 共有 33 人参与，标志着群岛正式跑通开放麦节奏：不设冗长寒暄、免强制 PPT，7 位不同领域实践者轮番展示正在跑的自研小工具与业务流，并同步试验社群自研的 6 秒动态邀请函工具。',
-        en: 'With 33 attendees, Vol.02 locked in our Open Mic format: slides optional, zero fluff, seven builders demoing live workflows and custom tools alongside our 6-second personalized event invite generator.',
+        'zh-HK': '雙十一晚上第一次做開放麥，每人十分鐘，最近拿 AI 搗鼓出什麼就上來講。當晚聊到 Grok Bot 自動海投、博彩概率建模實驗、自寫的心理健康小應用，還有 FDE 進客戶現場的一線踩坑。',
+        'zh-CN': '双十一晚上第一次做开放麦，每人十分钟，最近拿 AI 捣鼓出什么就上来讲。当晚聊到 Grok Bot 自动海投、博彩概率建模实验、自写的心理健康小应用，还有 FDE 进客户现场的一线踩坑。',
+        en: 'Our first Open Mic on November 11 gave everyone ten minutes to share what they had been building lately—covering automated job hunting with Grok Bot, betting probability modeling, a homemade mental-health app, and frontline FDE lessons inside real client workflows.',
       },
     },
     {
@@ -684,9 +684,9 @@ export const FIELD_NOTES_DATA = {
         {
           src: '/images/event-issue-01.jpg',
           caption: {
-            'zh-HK': 'Vol.01 創刊首期：24 位同行者在銅鑼灣點亮群島第一盞週三晚燈火',
-            'zh-CN': 'Vol.01 创刊首期：24 位同行者在铜锣湾点亮群岛第一盏周三晚灯火',
-            en: 'Vol.01 Issue 01: 24 builders lighting up our first Wednesday night in Causeway Bay',
+            'zh-HK': 'Vol.01 銅鑼灣首期現場，散場後大家繼續圍桌聊天',
+            'zh-CN': 'Vol.01 铜锣湾首期现场，散场后大家继续围桌聊天',
+            en: 'Vol.01 inaugural night in Causeway Bay, with table chats running late',
           },
         },
       ],
@@ -696,14 +696,14 @@ export const FIELD_NOTES_DATA = {
         en: 'AI × Creator Night (Issue 01)',
       },
       summary: {
-        'zh-HK': '24 位同行者共聚首場線下夜談，聚焦 AI × 自媒體實戰並現場開源剪視頻 Skill。',
-        'zh-CN': '24 位同行者共聚首场线下夜谈，聚焦 AI × 自媒体实战并现场开源剪视频 Skill。',
-        en: '24 peers joined our inaugural Hong Kong night on AI creator workflows and open-sourced our video Skill.',
+        'zh-HK': '群島在銅鑼灣的第一場週三聚會，聊 AI 寫作和剪片自動化，現場開源了剪視頻 Skill。',
+        'zh-CN': '群岛在铜锣湾的第一场周三聚会，聊 AI 写作和剪片自动化，现场开源了剪视频 Skill。',
+        en: "Qundao's first Wednesday in Causeway Bay, swapping AI writing and video-automation workflows and open-sourcing our editing Skill.",
       },
       detail: {
-        'zh-HK': '「這是第一期，也是一個新社群的開始。」24 位同行者在銅鑼灣點亮群島第一盞週三晚燈火，圍繞 AI 寫作、剪輯自動化與個人工作流展開實拍拆解，並現場開源「剪視頻 Skill」。',
-        'zh-CN': '「这是第一期，也是一个新社群的开始。」24 位同行者在铜锣湾点亮群岛第一盏周三晚灯火，围绕 AI 写作、剪辑自动化与个人工作流展开实拍拆解，并现场开源「剪视频 Skill」。',
-        en: '"This is Issue 01, and the start of a new community." 24 builders gathered for our first Wednesday evening in Causeway Bay, dissecting real writing and video automation workflows and releasing the open video-editing Skill.',
+        'zh-HK': '十月在銅鑼灣辦的第一期，本來只想下班找幾個 AI 搭子聊寫作和剪片自動化，結果金融、法律、電影、IT 的朋友坐了一屋子。現場開源第一份剪視頻 Skill，散場後大家還繼續聊了四個鐘頭。',
+        'zh-CN': '十月在铜锣湾办的第一期，本来只想下班找几个 AI 搭子聊写作和剪片自动化，结果金融、法律、电影、IT 的朋友坐了一屋子。现场开源第一份剪视频 Skill，散场后大家还继续聊了四个钟头。',
+        en: 'For our first Wednesday in October, we originally just wanted a few AI peers in Causeway Bay to swap writing and video-automation workflows. People from finance, law, film, and engineering filled the room, we open-sourced our first video Skill, and everyone kept talking for four hours.',
       },
       link: {
         label: { 'zh-HK': '閱讀首期現場紀錄 ↗', 'zh-CN': '阅读首期现场记录 ↗', en: 'Read Issue 01 Dispatch ↗' },
