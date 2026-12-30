@@ -433,7 +433,8 @@ function renderArticleCover(cover, locale, isHero = false) {
   if (cover?.type === 'geometric') {
     return renderEditorialGeometricSvg(altText);
   }
-  return `<img src="${escapeHtml(cover?.src || '')}" alt="${escapeHtml(altText)}" loading="${isHero ? 'eager' : 'lazy'}" />`;
+  const posStyle = cover?.position ? ` style="object-position: ${escapeHtml(cover.position)}"` : '';
+  return `<img src="${escapeHtml(cover?.src || '')}" alt="${escapeHtml(altText)}" loading="${isHero ? 'eager' : 'lazy'}"${posStyle} />`;
 }
 
 function renderJournalStage(locale, activeCategory = 'all') {
@@ -641,9 +642,11 @@ function renderFullArticleReader(articleId, locale) {
         return `<h2 class="qd-reader-h2">${escapeHtml(t(blk.text, locale))}</h2>`;
       }
       if (blk.type === 'figure') {
+        const figCls = blk.orientation === 'portrait' ? 'qd-reader-inline-fig is-portrait' : 'qd-reader-inline-fig';
+        const posStyle = blk.position ? ` style="object-position: ${escapeHtml(blk.position)}"` : '';
         return `
-          <figure class="qd-reader-inline-fig">
-            <img src="${escapeHtml(blk.src)}" alt="${escapeHtml(t(blk.caption, locale))}" loading="lazy" />
+          <figure class="${figCls}">
+            <img src="${escapeHtml(blk.src)}" alt="${escapeHtml(t(blk.caption, locale))}" loading="lazy"${posStyle} />
             <figcaption class="qd-fig-bar">
               <span>${escapeHtml(blk.fig)}</span>
               <span>${escapeHtml(t(blk.caption, locale))}</span>

@@ -1,7 +1,7 @@
 /**
  * Qundao · Articles Data Source (/journal)
- * PR-006 v6.3 · 5 Trilingual Anti-Slop Host Articles (ISSUE 00–04)
- * Synced 1:1 verbatim from QA-approved journal-v2-poet.json.
+ * PR-006 v6.3 + Cover Image Audit Fix · 5 Trilingual Host Articles (ISSUE 00–04)
+ * All 5 covers & inline figures matched to real high-crowd Causeway Bay photos.
  */
 
 export const JOURNAL_CATEGORIES = [
@@ -103,12 +103,13 @@ export const JOURNAL_ISSUES = [
     },
     "cover": {
       "type": "photo",
-      "src": "/images/event-after-chat.jpg",
+      "src": "/images/gallery/vol05-03-laptops-room.jpg",
+      "position": "center 52%",
       "fig": "FIG.00 · CAUSEWAY BAY · HONG KONG",
       "alt": {
-        "zh-HK": "香港銅鑼灣群島現場圍桌交流實拍",
-        "zh-CN": "香港铜锣湾群岛现场围桌交流实拍",
-        "en": "Builders talking around a table after a Qundao evening in Causeway Bay"
+        "zh-HK": "香港銅鑼灣群島線下滿座開電腦實拍",
+        "zh-CN": "香港铜锣湾群岛线下满座开电脑实拍",
+        "en": "Full room of builders with open laptops at a Qundao evening in Causeway Bay"
       }
     },
     "relatedStage": "manifesto",
@@ -150,7 +151,8 @@ export const JOURNAL_ISSUES = [
           "zh-HK": "2026 年 10 月 21 日 Vol.01 現場，結束後大家圍著桌子聊了四個鐘。",
           "zh-CN": "2026 年 10 月 21 日 Vol.01 现场，结束后大家围着桌子聊了四个钟。",
           "en": "Vol.01 on October 21, 2026—the first night ran four hours past our schedule."
-        }
+        },
+        "position": "center 22%"
       },
       {
         "type": "paragraph",
@@ -264,7 +266,8 @@ export const JOURNAL_ISSUES = [
         "zh-HK": "Vol.04 銅鑼灣 34 人滿座現場實拍",
         "zh-CN": "Vol.04 铜锣湾 34 人满座现场实拍",
         "en": "Full room of 34 people at Vol.04 in Causeway Bay"
-      }
+      },
+      "position": "center 58%"
     },
     "relatedStage": "field-notes",
     "relatedLabel": {
@@ -313,7 +316,8 @@ export const JOURNAL_ISSUES = [
           "zh-HK": "現場演示開源「AI 人生投研（Life Quant）」Skill，用帳單數據直接生成個人回測報告。",
           "zh-CN": "现场演示开源「AI 人生投研（Life Quant）」Skill，用账单数据直接生成个人回测报告。",
           "en": "Demoing the open-source Life Quant Skill using personal statements to generate a 14-page backtest."
-        }
+        },
+        "position": "center 34%"
       },
       {
         "type": "heading",
@@ -384,7 +388,9 @@ export const JOURNAL_ISSUES = [
           "zh-HK": "Vol.04 現場，34 位不同行業的朋友盯著投影看實時系統演示。",
           "zh-CN": "Vol.04 现场，34 位不同行业的朋友盯着投影看实时系统演示。",
           "en": "Thirty-four attendees across industries watching live system walkthroughs at Vol.04."
-        }
+        },
+        "orientation": "portrait",
+        "position": "center 46%"
       },
       {
         "type": "callout",
@@ -441,7 +447,8 @@ export const JOURNAL_ISSUES = [
         "zh-HK": "Vol.02 銅鑼灣首次開放麥 33 人現場實拍",
         "zh-CN": "Vol.02 铜锣湾首次开放麦 33 人现场实拍",
         "en": "Vol.02 First Open Mic with 33 people in Causeway Bay"
-      }
+      },
+      "position": "center 54%"
     },
     "relatedStage": "field-notes",
     "relatedLabel": {
@@ -559,13 +566,14 @@ export const JOURNAL_ISSUES = [
       "en": "Most beginners stall at setup and error #1. Here 23 people opened laptops and debugged together to run an Agent."
     },
     "cover": {
-      "type": "geometric",
-      "variant": "workshop-grid",
+      "type": "photo",
+      "src": "/images/gallery/vol03-01-workshop-full.jpg",
+      "position": "center 56%",
       "fig": "FIG.03 · 2026.11.18 · 23 LAPTOPS · CAUSEWAY BAY",
       "alt": {
-        "zh-HK": "Vol.03 實戰 Workshop 流程圖示",
-        "zh-CN": "Vol.03 实战 Workshop 流程图示",
-        "en": "Workflow graphic for Vol.03 Hands-On Workshop"
+        "zh-HK": "Vol.03 銅鑼灣 23 人帶電腦滿座實操 Workshop 實拍",
+        "zh-CN": "Vol.03 铜锣湾 23 人带电脑满座实操 Workshop 实拍",
+        "en": "23 participants with open laptops at Vol.03 Hands-On Workshop in Causeway Bay"
       }
     },
     "relatedStage": "field-notes",
@@ -601,13 +609,14 @@ export const JOURNAL_ISSUES = [
       },
       {
         "type": "figure",
-        "src": "/images/gallery/vol03-01-workshop-full.jpg",
+        "src": "/images/gallery/vol03-02-night-session.jpg",
         "fig": "FIG.03-B · PEER-TABLE DEBUGGING · 2026.11.18",
         "caption": {
           "zh-HK": "23 台電腦打開，遇到終端報錯就隔壁桌湊過來一起調試。",
           "zh-CN": "23 台电脑打开，遇到终端报错就隔壁桌凑过来一起调试。",
           "en": "23 laptops open in Causeway Bay as neighbors debugged terminal errors side by side."
-        }
+        },
+        "position": "center 48%"
       },
       {
         "type": "heading",
@@ -643,13 +652,14 @@ export const JOURNAL_ISSUES = [
       },
       {
         "type": "figure",
-        "src": "/images/gallery/vol03-02-night-session.jpg",
+        "src": "/images/gallery/vol03-03-after-chat.jpg",
         "fig": "FIG.03-C · HANDS-ON BUILD · 2026.11.18",
         "caption": {
           "zh-HK": "現場從安裝配置走到親手跑通第一個日常工作流，結束後大家繼續圍桌交流。",
           "zh-CN": "现场从安装配置走到亲手跑通第一个日常工作流，结束后大家继续围桌交流。",
           "en": "Moving from setup to a first working workflow, followed by table conversations after closing."
-        }
+        },
+        "position": "center 68%"
       },
       {
         "type": "quote",
@@ -719,7 +729,8 @@ export const JOURNAL_ISSUES = [
         "zh-HK": "Vol.05 銅鑼灣聖誕特別場 25 人與聖誕樹現場實拍",
         "zh-CN": "Vol.05 铜锣湾圣诞特别场 25 人与圣诞树现场实拍",
         "en": "25 people gathered beside the holiday tree at Vol.05 in Causeway Bay"
-      }
+      },
+      "position": "center 56%"
     },
     "relatedStage": "field-notes",
     "relatedLabel": {
@@ -754,13 +765,14 @@ export const JOURNAL_ISSUES = [
       },
       {
         "type": "figure",
-        "src": "/images/gallery/vol05-02-benny-screening.jpg",
+        "src": "/images/gallery/vol05-04-wide-workshop.jpg",
         "fig": "FIG.05-B · SCREENING & PACING BREAKDOWN",
         "caption": {
           "zh-HK": "現場放映商業短片原片，逐段拆解鏡頭節拍與敘事結構。",
           "zh-CN": "现场放映商业短片原片，逐段拆解镜头节拍与叙事结构。",
           "en": "Screening commercial AI short films live to break down shot pacing and narrative structure."
-        }
+        },
+        "position": "center 52%"
       },
       {
         "type": "heading",
@@ -780,13 +792,14 @@ export const JOURNAL_ISSUES = [
       },
       {
         "type": "figure",
-        "src": "/images/gallery/vol05-05-story-breakdown.jpg",
+        "src": "/images/gallery/vol05-06-benny-workflow.jpg",
         "fig": "FIG.05-C · STORYBOARD & NARRATIVE STRUCTURE",
         "caption": {
           "zh-HK": "大屏拆解商業敘事結構與分鏡控制方法。",
           "zh-CN": "大屏拆解商业叙事结构与分镜控制方法。",
           "en": "Breaking down commercial narrative arcs and storyboard control on screen."
-        }
+        },
+        "position": "center 45%"
       },
       {
         "type": "quote",
