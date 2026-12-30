@@ -28,6 +28,8 @@ function buildHtmlDocument(stageKey) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeAttr(meta.seoTitle)}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="1080x1080" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="description" content="${escapeAttr(meta.seoDescription)}" />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
@@ -37,7 +39,7 @@ function buildHtmlDocument(stageKey) {
     <meta property="og:description" content="${escapeAttr(meta.seoDescription)}" />
     <meta property="og:url" content="${escapeAttr(canonicalUrl)}" />
     <meta property="og:image" content="${escapeAttr(meta.ogImage)}" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${escapeAttr(meta.seoTitle)}" />
     <meta name="twitter:description" content="${escapeAttr(meta.seoDescription)}" />
     <meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />

@@ -182,9 +182,9 @@ export const ISLET_BUBBLES = {
   'iso-sand-s': {
     pos: [1.1, 1.6, 9.4],
     copy: {
-      'zh-HK': '「留白與發呆，也是 AI Native 工作流的重要一環」',
-      'zh-CN': '「留白与发呆，也是 AI Native 工作流的重要一环」',
-      en: '"Pausing by the tide is part of an AI-native workflow too."',
+      'zh-HK': '「留白與發呆，也是 AI 工作流的重要一環」',
+      'zh-CN': '「留白与发呆，也是 AI 工作流的重要一环」',
+      en: '"Pausing by the tide is part of an AI workflow too."',
     },
   },
   'iso-stilt-e': {

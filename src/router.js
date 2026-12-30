@@ -78,7 +78,7 @@ export function startRouter(world) {
     function updateTitle(loc) {
       const meta = mod.getStageMeta?.(id, loc);
       const fallbackLabel = ISLAND_META[id]?.labels?.[loc] ?? ISLAND_META[id]?.en ?? id;
-      const brand = loc === 'en' ? 'Qundao Native' : (loc === 'zh-CN' ? '群岛 Native' : '群島 Native');
+      const brand = loc === 'en' ? 'Qundao' : (loc === 'zh-CN' ? '群岛' : '群島');
       document.documentElement.lang = loc;
       document.title = meta?.seoTitle || `${meta?.name || fallbackLabel} · ${brand}`;
     }

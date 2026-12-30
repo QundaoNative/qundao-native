@@ -1,6 +1,6 @@
 /**
- * Qundao Native · Articles Data Source (/journal)
- * PR-006 v5 · Claude / Anthropic Editorial Architecture
+ * Qundao · Articles Data Source (/journal)
+ * PR-006 · Claude / Anthropic Editorial Architecture
  *
  * Clean, zero-fabrication trilingual (zh-HK / zh-CN / en) editorial array.
  * To add or replace an article, edit JOURNAL_ISSUES below.
@@ -73,9 +73,9 @@ export const JOURNAL_ISSUES = [
       en: 'Inaugural editorial note: from our first Wednesday evening in Causeway Bay to five full-house editions, why an offline builder community keeps a quiet journal.',
     },
     excerpt: {
-      'zh-HK': '線下見面的熱度總會隨夜晚散去，而那些真正改寫我們工作與思考方式的瞬間值得被準確記錄。這篇創刊編者按寫清楚群島 Native 的起點、邊界，以及我們為何在香港堅持高信任線下場域。',
-      'zh-CN': '线下见面的热度总会随夜晚散去，而那些真正改写我们工作与思考方式的瞬间值得被准确记录。这篇创刊编者按写清楚群岛 Native 的起点、边界，以及我们为何在香港坚持高信任线下场域。',
-      en: 'The warmth of an evening gathering fades, yet the insights that reshape how we build deserve calm, durable documentation. Our inaugural note sets out why Qundao Native exists in Hong Kong.',
+      'zh-HK': '線下見面的熱度總會隨夜晚散去，而那些真正改寫我們工作與思考方式的瞬間值得被準確記錄。這篇創刊編者按寫清楚群島的起點、邊界，以及我們為何在香港堅持高信任線下場域。',
+      'zh-CN': '线下见面的热度总会随夜晚散去，而那些真正改写我们工作与思考方式的瞬间值得被准确记录。这篇创刊编者按写清楚群岛的起点、边界，以及我们为何在香港坚持高信任线下场域。',
+      en: 'The warmth of an evening gathering fades, yet the insights that reshape how we build deserve calm, durable documentation. Our inaugural note sets out why Qundao exists in Hong Kong.',
     },
     cover: {
       type: 'photo',
@@ -84,7 +84,7 @@ export const JOURNAL_ISSUES = [
       alt: {
         'zh-HK': '香港銅鑼灣群島現場交流實拍',
         'zh-CN': '香港铜锣湾群岛现场交流实拍',
-        en: 'Qundao Native evening gathering in Causeway Bay, Hong Kong',
+        en: 'Qundao evening gathering in Causeway Bay, Hong Kong',
       },
     },
     relatedStage: 'manifesto',
@@ -134,9 +134,9 @@ export const JOURNAL_ISSUES = [
           en: 'We believe human warmth remains priceless. In this era, more than ever.',
         },
         cite: {
-          'zh-HK': '群島 Native · 品牌宣言',
-          'zh-CN': '群岛 Native · 品牌宣言',
-          en: 'Qundao Native · Brand Manifesto',
+          'zh-HK': '群島 · 品牌宣言',
+          'zh-CN': '群岛 · 品牌宣言',
+          en: 'Qundao · Brand Manifesto',
         },
       },
       {
@@ -324,8 +324,8 @@ export const JOURNAL_ISSUES = [
       en: 'Qundao Editorial Desk · Vol.02 Notes',
     },
     title: {
-      'zh-HK': 'Vol.02 首次開放麥回顧：當 7 位跨行業 AI Native 坐在同一張桌前',
-      'zh-CN': 'Vol.02 首次开放麦回顾：当 7 位跨行业 AI Native 坐在同一张桌前',
+      'zh-HK': 'Vol.02 首次開放麥回顧：當 7 位跨行業 AI 實踐者坐在同一張桌前',
+      'zh-CN': 'Vol.02 首次开放麦回顾：当 7 位跨行业 AI 实践者坐在同一张桌前',
       en: 'Vol.02 First Open Mic: Seven Cross-Industry AI Builders Around One Table',
     },
     subtitle: {
@@ -343,8 +343,8 @@ export const JOURNAL_ISSUES = [
       src: '/images/event-vol02-open-mic.jpg',
       fig: 'FIG.02 · CAUSEWAY BAY · VOL.02 OPEN MIC',
       alt: {
-        'zh-HK': 'Vol.02 首次開放麥 7 位跨行業 AI Native 現場實拍',
-        'zh-CN': 'Vol.02 首次开放麦 7 位跨行业 AI Native 现场实拍',
+        'zh-HK': 'Vol.02 首次開放麥 7 位跨行業 AI 實踐者現場實拍',
+        'zh-CN': 'Vol.02 首次开放麦 7 位跨行业 AI 实践者现场实拍',
         en: 'Vol.02 First Open Mic with 7 cross-industry AI builders in Causeway Bay',
       },
     },
@@ -374,8 +374,8 @@ export const JOURNAL_ISSUES = [
       {
         type: 'paragraph',
         text: {
-          'zh-HK': '那晚共有 7 位來自不同行業的 AI Native 實踐者坐上分享位。我們只定了三條極簡約定：第一，不強制做精美 PPT，直接打開真實工具、瀏覽器或終端機現場演示；第二，每人嚴格控制在十餘分鐘，把「踩過什麼坑」講得和「跑通了什麼」一樣坦誠；第三，隨時歡迎跨行業追問，不留到散場才交換客套。',
-          'zh-CN': '那晚共有 7 位来自不同行业的 AI Native 实践者坐上分享位。我们只定了三条极简约定：第一，不强制做精美 PPT，直接打开真实工具、浏览器或终端机现场演示；第二，每人严格控制在十余分钟，把「踩过什么坑」讲得和「跑通了什么」一样坦诚；第三，随时欢迎跨行业追问，不留到散场才交换客套。',
+          'zh-HK': '那晚共有 7 位來自不同行業的 AI 實踐者坐上分享位。我們只定了三條極簡約定：第一，不強制做精美 PPT，直接打開真實工具、瀏覽器或終端機現場演示；第二，每人嚴格控制在十餘分鐘，把「踩過什麼坑」講得和「跑通了什麼」一樣坦誠；第三，隨時歡迎跨行業追問，不留到散場才交換客套。',
+          'zh-CN': '那晚共有 7 位来自不同行业的 AI 实践者坐上分享位。我们只定了三条极简约定：第一，不强制做精美 PPT，直接打开真实工具、浏览器或终端机现场演示；第二，每人严格控制在十余分钟，把「踩过什么坑」讲得和「跑通了什么」一样坦诚；第三，随时欢迎跨行业追问，不留到散场才交换客套。',
           en: 'Seven builders from distinct industries took the floor under three lean norms: no polished deck required—open the live app or terminal directly; keep each share tight around ten minutes with equal honesty about failures and wins; and welcome immediate cross-disciplinary questions on the spot.',
         },
       },

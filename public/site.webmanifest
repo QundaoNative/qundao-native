@@ -1,0 +1,26 @@
+{
+  "name": "群島｜香港青年社群",
+  "short_name": "群島",
+  "description": "The future is artificial. The connection is human. 香港青年 AI 創造者社群。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0D0D0D",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "1080x1080",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/qundao-logo-h-transparent-1080.png",
+      "sizes": "1080x1080",
+      "type": "image/png"
+    }
+  ]
+}

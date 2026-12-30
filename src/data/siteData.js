@@ -1,7 +1,7 @@
 /**
- * Qundao Native · Trilingual Institutional Data Core (zh-HK / zh-CN / en)
+ * Qundao · Trilingual Institutional Data Core (zh-HK / zh-CN / en)
  * Default locale: zh-HK (Traditional Chinese · Hong Kong)
- * PR-006 v4 · 4-Island High-Density Architecture
+ * PR-006 · 4-Island High-Density Architecture
  */
 
 export const LOCALE_ORDER = ['zh-HK', 'zh-CN', 'en'];
@@ -14,9 +14,9 @@ export const LOCALE_LABELS = {
 
 export const SITE_META = {
   brand: {
-    'zh-HK': '群島 Native',
-    'zh-CN': '群岛 Native',
-    en: 'Qundao Native',
+    'zh-HK': '群島',
+    'zh-CN': '群岛',
+    en: 'Qundao',
   },
   subtitle: {
     'zh-HK': '香港青年社群',
@@ -24,9 +24,9 @@ export const SITE_META = {
     en: 'Hong Kong Youth Community',
   },
   fullTitle: {
-    'zh-HK': '群島 Native｜香港青年社群',
-    'zh-CN': '群岛 Native｜香港青年社群',
-    en: 'Qundao Native · Hong Kong Youth Community',
+    'zh-HK': '群島｜香港青年社群',
+    'zh-CN': '群岛｜香港青年社群',
+    en: 'Qundao · Hong Kong Youth Community',
   },
   motto: 'The future is artificial. The connection is human.',
   slogan: 'Independent Minds. Connected Possibilities.',
@@ -74,16 +74,16 @@ export const STAGES = {
     },
     seo: {
       title: {
-        'zh-HK': '01 宣言 · 群島 Native｜香港青年社群',
-        'zh-CN': '01 宣言 · 群岛 Native｜香港青年社群',
-        en: '01 Manifesto · Qundao Native · Hong Kong Youth Community',
+        'zh-HK': '01 宣言 · 群島｜香港青年社群',
+        'zh-CN': '01 宣言 · 群岛｜香港青年社群',
+        en: '01 Manifesto · Qundao · Hong Kong Youth Community',
       },
       description: {
-        'zh-HK': '在AI時代，我們不應成為一座座孤島。The future is artificial. The connection is human. 群島 Native｜香港青年社群品牌宣言、核心原則與主理人檔案。',
-        'zh-CN': '在AI时代，我们不应成为一座座孤岛。The future is artificial. The connection is human. 群岛 Native｜香港青年社群品牌宣言、核心原则与主理人档案。',
-        en: 'The future is artificial. The connection is human. Qundao Native · Hong Kong Youth Community manifesto, principles, and curators.',
+        'zh-HK': '在AI時代，我們不應成為一座座孤島。The future is artificial. The connection is human. 群島｜香港青年社群品牌宣言、幾句簡單的約定與發起人檔案。',
+        'zh-CN': '在AI时代，我们不应成为一座座孤岛。The future is artificial. The connection is human. 群岛｜香港青年社群品牌宣言、几句简单的约定与发起人档案。',
+        en: 'The future is artificial. The connection is human. Qundao · Hong Kong Youth Community manifesto, quiet rules, and founders.',
       },
-      ogImage: 'https://qundao.world/images/event-after-chat.jpg',
+      ogImage: 'https://qundao.world/images/qundao-og-avatar.png',
     },
   },
   'field-notes': {
@@ -109,16 +109,16 @@ export const STAGES = {
     },
     seo: {
       title: {
-        'zh-HK': '02 現場 · AI Night Club & 實戰 Workshop｜群島 Native',
-        'zh-CN': '02 现场 · AI Night Club & 实战 Workshop｜群岛 Native',
-        en: '02 Gallery · AI Night Club & Workshops · Qundao Native',
+        'zh-HK': '02 現場 · AI Night Club & 實戰 Workshop｜群島',
+        'zh-CN': '02 现场 · AI Night Club & 实战 Workshop｜群岛',
+        en: '02 Gallery · AI Night Club & Workshops · Qundao',
       },
       description: {
-        'zh-HK': '群島 Native 香港銅鑼灣活動現場圖庫：AI Night Club 與實戰 Workshop，完整收錄 Vol.01–Vol.05 實拍與真實工作流紀錄。',
-        'zh-CN': '群岛 Native 香港铜锣湾活动现场图库：AI Night Club 与实战 Workshop，完整收录 Vol.01–Vol.05 实拍与真实工作流记录。',
-        en: 'Qundao Native Causeway Bay gallery: AI Night Club and Hands-On Workshops across Vol.01–Vol.05 with live photography and workflow recaps.',
+        'zh-HK': '群島香港銅鑼灣活動現場圖庫：AI Night Club 與實戰 Workshop，完整收錄 Vol.01–Vol.05 實拍與真實工作流紀錄。',
+        'zh-CN': '群岛香港铜锣湾活动现场图库：AI Night Club 与实战 Workshop，完整收录 Vol.01–Vol.05 实拍与真实工作流记录。',
+        en: 'Qundao Causeway Bay gallery: AI Night Club and Hands-On Workshops across Vol.01–Vol.05 with live photography and workflow recaps.',
       },
-      ogImage: 'https://qundao.world/images/gallery/vol04-01-full-crowd-wide.jpg',
+      ogImage: 'https://qundao.world/images/qundao-og-avatar.png',
     },
   },
   journal: {
@@ -144,16 +144,16 @@ export const STAGES = {
     },
     seo: {
       title: {
-        'zh-HK': '03 手記 · 深度文章｜群島 Native｜香港青年社群',
-        'zh-CN': '03 手记 · 深度文章｜群岛 Native｜香港青年社群',
-        en: '03 Articles · Qundao Native · Hong Kong Youth Community',
+        'zh-HK': '03 手記 · 深度文章｜群島｜香港青年社群',
+        'zh-CN': '03 手记 · 深度文章｜群岛｜香港青年社群',
+        en: '03 Articles · Qundao · Hong Kong Youth Community',
       },
       description: {
-        'zh-HK': '群島 Native 深度手記頻道：深度復盤、實戰方法論與香港 AI 創造者社群觀察，完整收錄創刊編者按、Vol.04 實踐復盤、Vol.02 開放麥回顧與實戰 Workshop 設計手記。',
-        'zh-CN': '群岛 Native 深度手记频道：深度复盘、实战方法论与香港 AI 创造者社群观察，完整收录创刊编者按、Vol.04 实践复盘、Vol.02 开放麦回顾与实战 Workshop 设计手记。',
-        en: 'Qundao Native Articles: field recaps, hands-on workshop playbooks, and Hong Kong AI builder community essays.',
+        'zh-HK': '群島深度手記頻道：深度復盤、實戰方法論與香港 AI 創造者社群觀察，完整收錄創刊編者按、Vol.04 實踐復盤、Vol.02 開放麥回顧與實戰 Workshop 設計手記。',
+        'zh-CN': '群岛深度手记频道：深度复盘、实战方法论与香港 AI 创造者社群观察，完整收录创刊编者按、Vol.04 实践复盘、Vol.02 开放麦回顾与实战 Workshop 设计手记。',
+        en: 'Qundao Articles: field recaps, hands-on workshop playbooks, and Hong Kong AI builder community essays.',
       },
-      ogImage: 'https://qundao.world/images/event-after-chat.jpg',
+      ogImage: 'https://qundao.world/images/qundao-og-avatar.png',
     },
   },
   connect: {
@@ -179,16 +179,16 @@ export const STAGES = {
     },
     seo: {
       title: {
-        'zh-HK': '04 連結 · 聯絡方式與二維碼｜群島 Native',
-        'zh-CN': '04 连接 · 联系方式与二维码｜群岛 Native',
-        en: '04 Connect · Qundao Native · Hong Kong Youth Community',
+        'zh-HK': '04 連結 · 聯絡方式與二維碼｜群島',
+        'zh-CN': '04 连接 · 联系方式与二维码｜群岛',
+        en: '04 Connect · Qundao · Hong Kong Youth Community',
       },
       description: {
-        'zh-HK': '聯絡群島 Native：微信 PoetCoderJun（附實掃二維碼）、郵箱 huzujun1024@gmail.com 與銅鑼灣活動日曆入口。',
-        'zh-CN': '联络群岛 Native：微信 PoetCoderJun（附实扫二维码）、邮箱 huzujun1024@gmail.com 与铜锣湾活动日历入口。',
-        en: 'Reach Qundao Native via WeChat (PoetCoderJun with scannable QR), email (huzujun1024@gmail.com), or our Causeway Bay calendar.',
+        'zh-HK': '聯絡群島：微信 PoetCoderJun（附實掃二維碼）、郵箱 huzujun1024@gmail.com 與銅鑼灣活動日曆入口。',
+        'zh-CN': '联络群岛：微信 PoetCoderJun（附实扫二维码）、邮箱 huzujun1024@gmail.com 与铜锣湾活动日历入口。',
+        en: 'Reach Qundao via WeChat (PoetCoderJun with scannable QR), email (huzujun1024@gmail.com), or our Causeway Bay calendar.',
       },
-      ogImage: 'https://qundao.world/images/event-after-chat.jpg',
+      ogImage: 'https://qundao.world/images/qundao-og-avatar.png',
     },
   },
 };
@@ -330,7 +330,7 @@ export const MANIFESTO_DATA = {
     'zh-HK': [
       [{ text: '這裡沒有現場推銷，也沒有拿來兜售的標準答案。' }],
       [{ text: '這裡也不是靠頭銜與資歷交換資源的商務 BD 局——把名片和權威光環留在門外，坐下來只聊你正在親手做的事。' }],
-      [{ text: '無論你寫代碼、做內容還是跑實業，只要是對新變化保持好奇、正在真實動手的 AI Native 青年，都歡迎平等入座，聊最真實的問題。' }],
+      [{ text: '無論你寫代碼、做內容還是跑實業，只要是對新變化保持好奇、正在真實動手的 AI 青年，都歡迎平等入座，聊最真實的問題。' }],
       [
         { text: '模型幾乎每天都在刷新，但願意聽你聊奇思妙想、並肩走一程的人始終稀缺。在這個時代，' },
         { text: '人與人之間的相遇，比任何工具都珍貴', hi: true },
@@ -340,7 +340,7 @@ export const MANIFESTO_DATA = {
     'zh-CN': [
       [{ text: '这里没有现场推销，也没有拿来兜售的标准答案。' }],
       [{ text: '这里也不是靠头衔与资历交换资源的商务 BD 局——把名片和权威光环留在门外，坐下来只聊你正在亲手做的事。' }],
-      [{ text: '无论你写代码、做内容还是跑实业，只要是对新变化保持好奇、正在真实动手的 AI Native 青年，都欢迎平等入座，聊最真实的问题。' }],
+      [{ text: '无论你写代码、做内容还是跑实业，只要是对新变化保持好奇、正在真实动手的 AI 青年，都欢迎平等入座，聊最真实的问题。' }],
       [
         { text: '模型几乎每天都在刷新，但愿意听你聊奇思妙想、并肩走一程的人始终稀缺。在这个时代，' },
         { text: '人与人之间的相遇，比任何工具都珍贵', hi: true },
@@ -350,7 +350,7 @@ export const MANIFESTO_DATA = {
     en: [
       [{ text: 'No stage pitches here, and no packaged answers for sale.' }],
       [{ text: 'This is not a networking room for status, titles, or polished BD decks. Leave the resume at the door—here, we meet each other through what we are actually building.' }],
-      [{ text: 'Whether you write code, shape stories, or run a business, if you are an AI Native mind staying curious and making things for real, you have an equal seat at the table.' }],
+      [{ text: 'Whether you write code, shape stories, or run a business, if you are a curious builder making things with AI for real, you have an equal seat at the table.' }],
       [
         { text: 'Models update almost every day, yet people who listen to your wildest ideas and build beside you remain rare. In this era, ' },
         { text: 'genuine human connection is worth more than any tool', hi: true },
@@ -360,9 +360,9 @@ export const MANIFESTO_DATA = {
   },
   /* Section 3 · Linear Colophon / Signed by */
   colophonLead: {
-    'zh-HK': '寫於香港銅鑼灣 · 22.28°N —— 群島 Native 共同發起與維護',
-    'zh-CN': '写于香港铜锣湾 · 22.28°N —— 群岛 Native 共同发起与维护',
-    en: 'Written in Causeway Bay, Hong Kong · 22.28°N — Initiated & maintained by Qundao Native',
+    'zh-HK': '寫於香港銅鑼灣 · 22.28°N —— 群島共同發起與維護',
+    'zh-CN': '写于香港铜锣湾 · 22.28°N —— 群岛共同发起与维护',
+    en: 'Written in Causeway Bay, Hong Kong · 22.28°N — Initiated & maintained by Qundao',
   },
   signatures: [
     {
@@ -375,9 +375,9 @@ export const MANIFESTO_DATA = {
       avatar: '/images/host-jun.webp',
       cropBeigeEdge: true,
       bio: {
-        'zh-HK': '群島 Native 發起人。寫代碼、搭工作流，也喜歡在深夜把有趣的人聚到同一張桌前。',
-        'zh-CN': '群岛 Native 发起人。写代码、搭工作流，也喜欢在深夜把有趣的人聚到同一张桌前。',
-        en: 'Initiator of Qundao Native. Writes code, builds workflows, and gathers curious minds around late-night tables.',
+        'zh-HK': '群島發起人。寫代碼、搭工作流，也喜歡在深夜把有趣的人聚到同一張桌前。',
+        'zh-CN': '群岛发起人。写代码、搭工作流，也喜欢在深夜把有趣的人聚到同一张桌前。',
+        en: 'Initiator of Qundao. Writes code, builds workflows, and gathers curious minds around late-night tables.',
       },
       link: {
         label: { 'zh-HK': '小紅書 ↗', 'zh-CN': '小红书 ↗', en: 'RedNote ↗' },
@@ -655,8 +655,8 @@ export const FIELD_NOTES_DATA = {
         },
       ],
       title: {
-        'zh-HK': '首次開放麥｜7 位跨行業 AI Native 實戰分享',
-        'zh-CN': '首次开放麦｜7 位跨行业 AI Native 实战分享',
+        'zh-HK': '首次開放麥｜7 位跨行業 AI 實戰分享',
+        'zh-CN': '首次开放麦｜7 位跨行业 AI 实战分享',
         en: 'First Open Mic · 7 Cross-Industry Builders',
       },
       summary: {
@@ -740,9 +740,9 @@ export const CONNECT_DATA = {
     emailLabel: { 'zh-HK': '郵箱 / Email', 'zh-CN': '邮箱 / Email', en: 'Email' },
     emailValue: 'huzujun1024@gmail.com',
     mailtoSubject: {
-      'zh-HK': '[群島 Native] 合作與聯絡',
-      'zh-CN': '[群岛 Native] 合作与联络',
-      en: '[Qundao Native] Inquiry',
+      'zh-HK': '[群島] 合作與聯絡',
+      'zh-CN': '[群岛] 合作与联络',
+      en: '[Qundao] Inquiry',
     },
   },
   qrCards: [
