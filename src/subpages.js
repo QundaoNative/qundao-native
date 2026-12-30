@@ -497,15 +497,19 @@ function renderJournalStage(locale, activeCategory = 'all') {
     `
     : '';
 
-  const gridIssues = showFeaturedHero
+  const gridIssues = (showFeaturedHero
     ? JOURNAL_ISSUES.filter((issue) => issue.id !== featuredIssue.id)
-    : JOURNAL_ISSUES.filter((issue) => issue.category === activeCategory);
+    : JOURNAL_ISSUES.filter((issue) => issue.category === activeCategory)
+  ).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+  const gridCols = gridIssues.length === 1 ? '1' : gridIssues.length === 3 ? '3' : '2';
 
   const cardsHtml = gridIssues
     .map((issue) => {
       const cat = catMap.get(issue.category);
-      const statusHtml = issue.statusBadge
-        ? `<span class="qd-j-status-pill">${escapeHtml(t(issue.statusBadge, locale))}</span>`
+      const badgeText = issue.statusBadge ? t(issue.statusBadge, locale) : '';
+      const statusHtml = badgeText
+        ? `<span class="qd-j-status-pill">${escapeHtml(badgeText)}</span>`
         : '';
       return `
         <article class="qd-j-card">
@@ -536,10 +540,10 @@ function renderJournalStage(locale, activeCategory = 'all') {
     })
     .join('');
 
-  const archiveIssues =
-    activeCategory === 'all'
-      ? JOURNAL_ISSUES
-      : JOURNAL_ISSUES.filter((issue) => issue.category === activeCategory);
+  const archiveIssues = (activeCategory === 'all'
+    ? JOURNAL_ISSUES
+    : JOURNAL_ISSUES.filter((issue) => issue.category === activeCategory)
+  ).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
   const archiveRowsHtml = archiveIssues
     .map((issue) => {
@@ -590,7 +594,7 @@ function renderJournalStage(locale, activeCategory = 'all') {
         <h2 class="qd-h2">${escapeHtml(t(JOURNAL_META.gridHeading, locale))}</h2>
         <span class="qd-mono-dim">${escapeHtml(gridCountLabel)} · ARTICLES</span>
       </div>
-      <div class="qd-j-grid">
+      <div class="qd-j-grid" data-cols="${escapeHtml(gridCols)}">
         ${cardsHtml}
       </div>
     </section>
@@ -626,8 +630,9 @@ function renderFullArticleReader(articleId, locale) {
     `;
   }).join('<span class="qd-locale-sep" aria-hidden="true">|</span>');
 
-  const statusHtml = issue.statusBadge
-    ? `<span class="qd-reader-status">${escapeHtml(t(issue.statusBadge, locale))}</span>`
+  const readerBadgeText = issue.statusBadge ? t(issue.statusBadge, locale) : '';
+  const statusHtml = readerBadgeText
+    ? `<span class="qd-reader-status">${escapeHtml(readerBadgeText)}</span>`
     : '';
 
   const blocksHtml = issue.blocks

@@ -1280,7 +1280,7 @@ body.qd-standalone {
   transform: translateX(4px);
 }
 
-/* Layer 2: 3-Column Claude Editorial Card Grid */
+/* Layer 2: Adaptive Editorial Card Grid (2x2 for 4 cards, 3-col for 3, horizontal feature for 1) */
 .qd-j-grid-band {
   padding-top: 28px;
   padding-bottom: 34px;
@@ -1290,6 +1290,30 @@ body.qd-standalone {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
+}
+
+.qd-j-grid[data-cols="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.qd-j-grid[data-cols="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.qd-j-grid[data-cols="1"] .qd-j-card-trigger {
+  display: grid;
+  grid-template-columns: minmax(0, 5.4fr) minmax(0, 6.6fr);
+}
+
+.qd-j-grid[data-cols="1"] .qd-j-card-media {
+  height: 100%;
+  border-bottom: 0;
+  border-right: 1px solid #e6e4dc;
+}
+
+.qd-j-grid[data-cols="1"] .qd-j-card-body {
+  padding: clamp(22px, 2.6vw, 32px);
 }
 
 .qd-j-card {
@@ -2819,9 +2843,16 @@ body.qd-standalone {
   .qd-qr-grid,
   .qd-p-grid,
   .qd-j-grid,
+  .qd-j-grid[data-cols="2"],
+  .qd-j-grid[data-cols="1"] .qd-j-card-trigger,
   .qd-ex-grid[data-layout="pair"],
   .qd-ex-grid[data-layout="trio"] {
     grid-template-columns: 1fr;
+  }
+
+  .qd-j-grid[data-cols="1"] .qd-j-card-media {
+    border-right: 0;
+    border-bottom: 1px solid #e6e4dc;
   }
 
   .qd-ex-grid[data-layout="exhibit"] .qd-ex-item.is-lead,

@@ -149,9 +149,9 @@ export const STAGES = {
         en: '03 Articles · Qundao · Hong Kong Youth Community',
       },
       description: {
-        'zh-HK': '群島深度手記頻道：深度復盤、實戰方法論與香港 AI 創造者社群觀察，完整收錄創刊編者按、Vol.04 實踐復盤、Vol.02 開放麥回顧與實戰 Workshop 設計手記。',
-        'zh-CN': '群岛深度手记频道：深度复盘、实战方法论与香港 AI 创造者社群观察，完整收录创刊编者按、Vol.04 实践复盘、Vol.02 开放麦回顾与实战 Workshop 设计手记。',
-        en: 'Qundao Articles: field recaps, hands-on workshop playbooks, and Hong Kong AI builder community essays.',
+        'zh-HK': '群島深度手記頻道：主理人第一人稱專欄，完整收錄創刊編者按、Vol.05 聖誕特別場、Vol.04 實踐復盤、Vol.03 實戰 Workshop 與 Vol.02 開放麥回顧。',
+        'zh-CN': '群岛深度手记频道：主理人第一人称专栏，完整收录创刊编者按、Vol.05 圣诞特别场、Vol.04 实践复盘、Vol.03 实战 Workshop 与 Vol.02 开放麦回顾。',
+        en: 'Qundao Articles: first-person host essays across Issue 00 and Vol.02–Vol.05 in Causeway Bay, Hong Kong.',
       },
       ogImage: 'https://qundao.world/images/qundao-og-avatar.png',
     },
