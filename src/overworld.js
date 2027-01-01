@@ -31,7 +31,7 @@ const OVERWORLD_COPY = {
     canvasAria: '群岛 3D 交互微缩群岛',
     brandName: '群岛',
     brandSub: '｜香港青年社群',
-    kicker: '香港青年 AI 創造者社群',
+    kicker: '香港青年 AI 创造者社群',
     tagline: 'Independent Minds. Connected Possibilities.',
     homeAria: '群岛｜香港青年社群，返回全景',
     moodAria: '切换群岛光线',
