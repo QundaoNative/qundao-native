@@ -184,9 +184,9 @@ export const STAGES = {
         en: '04 Connect · Qundao · Hong Kong Youth Community',
       },
       description: {
-        'zh-HK': '聯絡群島：微信 PoetCoderJun（附實掃二維碼）、郵箱 huzujun1024@gmail.com 與銅鑼灣活動日曆入口。',
-        'zh-CN': '联络群岛：微信 PoetCoderJun（附实扫二维码）、邮箱 huzujun1024@gmail.com 与铜锣湾活动日历入口。',
-        en: 'Reach Qundao via WeChat (PoetCoderJun with scannable QR), email (huzujun1024@gmail.com), or our Causeway Bay calendar.',
+        'zh-HK': '聯絡群島：微信 PoetCoderJun（附實掃二維碼）或郵箱 huzujun1024@gmail.com。',
+        'zh-CN': '联络群岛：微信 PoetCoderJun（附实扫二维码）或邮箱 huzujun1024@gmail.com。',
+        en: 'Reach Qundao via WeChat (PoetCoderJun with scannable QR) or email (huzujun1024@gmail.com).',
       },
       ogImage: 'https://qundao.world/images/qundao-og-avatar.png',
     },
@@ -717,7 +717,7 @@ export const FIELD_NOTES_DATA = {
    ISLAND 04 · /connect (Single-Screen Minimalist Contact + Real WeChat QR)
    ============================================================================ */
 export const QR_SVG_DATA = {
-  calendar: {
+  fieldNotes: {
     size: 31,
     path: 'M1 1h7v1h-7zM10 1h1v1h-1zM14 1h3v1h-3zM18 1h4v1h-4zM23 1h7v1h-7zM1 2h1v1h-1zM7 2h1v1h-1zM14 2h4v1h-4zM19 2h1v1h-1zM23 2h1v1h-1zM29 2h1v1h-1zM1 3h1v1h-1zM3 3h3v1h-3zM7 3h1v1h-1zM9 3h3v1h-3zM13 3h2v1h-2zM16 3h1v1h-1zM20 3h2v1h-2zM23 3h1v1h-1zM25 3h3v1h-3zM29 3h1v1h-1zM1 4h1v1h-1zM3 4h3v1h-3zM7 4h1v1h-1zM9 4h3v1h-3zM15 4h2v1h-2zM18 4h1v1h-1zM23 4h1v1h-1zM25 4h3v1h-3zM29 4h1v1h-1zM1 5h1v1h-1zM3 5h3v1h-3zM7 5h1v1h-1zM9 5h1v1h-1zM11 5h3v1h-3zM16 5h2v1h-2zM19 5h3v1h-3zM23 5h1v1h-1zM25 5h3v1h-3zM29 5h1v1h-1zM1 6h1v1h-1zM7 6h1v1h-1zM9 6h3v1h-3zM13 6h1v1h-1zM21 6h1v1h-1zM23 6h1v1h-1zM29 6h1v1h-1zM1 7h7v1h-7zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h7v1h-7zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM20 8h2v1h-2zM1 9h1v1h-1zM3 9h5v1h-5zM10 9h1v1h-1zM17 9h2v1h-2zM20 9h1v1h-1zM23 9h5v1h-5zM1 10h1v1h-1zM4 10h1v1h-1zM9 10h2v1h-2zM13 10h4v1h-4zM18 10h3v1h-3zM22 10h4v1h-4zM29 10h1v1h-1zM1 11h1v1h-1zM7 11h3v1h-3zM14 11h4v1h-4zM22 11h1v1h-1zM25 11h1v1h-1zM2 12h2v1h-2zM6 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM21 12h1v1h-1zM24 12h3v1h-3zM28 12h1v1h-1zM1 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h4v1h-4zM15 13h2v1h-2zM18 13h1v1h-1zM26 13h2v1h-2zM2 14h4v1h-4zM8 14h5v1h-5zM16 14h2v1h-2zM19 14h7v1h-7zM29 14h1v1h-1zM1 15h1v1h-1zM3 15h3v1h-3zM7 15h1v1h-1zM9 15h1v1h-1zM13 15h1v1h-1zM23 15h1v1h-1zM26 15h2v1h-2zM1 16h1v1h-1zM6 16h1v1h-1zM8 16h2v1h-2zM11 16h3v1h-3zM15 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h2v1h-2zM28 16h1v1h-1zM1 17h1v1h-1zM5 17h4v1h-4zM12 17h2v1h-2zM18 17h3v1h-3zM22 17h1v1h-1zM26 17h2v1h-2zM1 18h1v1h-1zM3 18h3v1h-3zM10 18h2v1h-2zM13 18h4v1h-4zM18 18h8v1h-8zM27 18h1v1h-1zM29 18h1v1h-1zM1 19h1v1h-1zM3 19h5v1h-5zM9 19h3v1h-3zM14 19h4v1h-4zM23 19h3v1h-3zM27 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM8 20h1v1h-1zM13 20h2v1h-2zM20 20h1v1h-1zM22 20h4v1h-4zM28 20h1v1h-1zM1 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM7 21h1v1h-1zM9 21h3v1h-3zM15 21h4v1h-4zM21 21h5v1h-5zM27 21h3v1h-3zM9 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h5v1h-5zM25 22h5v1h-5zM1 23h7v1h-7zM10 23h1v1h-1zM13 23h1v1h-1zM16 23h3v1h-3zM20 23h2v1h-2zM23 23h1v1h-1zM25 23h3v1h-3zM1 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM13 24h1v1h-1zM15 24h3v1h-3zM19 24h3v1h-3zM25 24h1v1h-1zM28 24h1v1h-1zM1 25h1v1h-1zM3 25h3v1h-3zM7 25h1v1h-1zM9 25h1v1h-1zM11 25h3v1h-3zM16 25h1v1h-1zM18 25h1v1h-1zM21 25h5v1h-5zM27 25h2v1h-2zM1 26h1v1h-1zM3 26h3v1h-3zM7 26h1v1h-1zM9 26h1v1h-1zM11 26h3v1h-3zM15 26h1v1h-1zM17 26h5v1h-5zM24 26h1v1h-1zM26 26h4v1h-4zM1 27h1v1h-1zM3 27h3v1h-3zM7 27h1v1h-1zM9 27h1v1h-1zM12 27h2v1h-2zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h2v1h-2zM23 27h6v1h-6zM1 28h1v1h-1zM7 28h1v1h-1zM11 28h2v1h-2zM15 28h3v1h-3zM21 28h1v1h-1zM24 28h3v1h-3zM28 28h1v1h-1zM1 29h7v1h-7zM9 29h6v1h-6zM16 29h3v1h-3zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h3v1h-3z',
   },
@@ -730,9 +730,9 @@ export const CONNECT_DATA = {
     en: 'Connect',
   },
   subtitle: {
-    'zh-HK': '活動報名、社群加入與合作直連入口。',
-    'zh-CN': '活动报名、社群加入与合作直连入口。',
-    en: 'Direct contact, WeChat QR & event calendar.',
+    'zh-HK': '社群加入與合作直連入口。',
+    'zh-CN': '社群加入与合作直连入口。',
+    en: 'Direct contact & WeChat QR.',
   },
   direct: {
     wechatLabel: { 'zh-HK': '微信 / WeChat', 'zh-CN': '微信 / WeChat', en: 'WeChat' },
@@ -764,13 +764,13 @@ export const CONNECT_DATA = {
       actionLabel: { 'zh-HK': '複製微信號 PoetCoderJun', 'zh-CN': '复制微信号 PoetCoderJun', en: 'Copy PoetCoderJun' },
     },
     {
-      id: 'calendar',
+      id: 'field-notes',
       no: '02',
       featured: true,
-      title: { 'zh-HK': '活動日曆 / Calendar', 'zh-CN': '活动日历 / Calendar', en: 'Event Calendar' },
-      caption: { 'zh-HK': '週三晚 · 香港銅鑼灣', 'zh-CN': '周三晚 · 香港铜锣湾', en: 'Wed Nights · Causeway Bay' },
+      title: FIELD_NOTES_DATA.title,
+      caption: FIELD_NOTES_DATA.subtitle,
       qrType: 'svg',
-      qrKey: 'calendar',
+      qrKey: 'fieldNotes',
       actionType: 'stage',
       stageTarget: 'field-notes',
       actionLabel: { 'zh-HK': '前往現場檔案 →', 'zh-CN': '前往现场档案 →', en: 'View Gallery →' },

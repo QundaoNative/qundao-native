@@ -23,7 +23,9 @@ The `Search quality` workflow runs a read-only production audit daily at 03:26 U
 python3 scripts/check-search.py --live
 ```
 
-A separate scheduled job rebuilds and validates the site before opening a review PR if the four tracked generated section pages or sitemap drift. The job accepts changes only to those five files, checks the default branch tip, and reuses an existing PR for the same base commit. GitHub Actions needs repository or organization permission to create pull requests. Workflows triggered by a `GITHUB_TOKEN` repair PR may require maintainer approval in the PR. [GitHub Actions workflow permissions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository#preventing-github-actions-from-creating-or-approving-pull-requests) · [Workflow trigger behavior](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow#triggering-a-workflow-from-a-workflow)
+A separate scheduled job rebuilds and validates the site with read-only repository permissions. When the four tracked generated section pages or sitemap drift, it uploads a patch named for the run commit and flags the run for review. The job accepts changes only to those five files. Review the patch against that commit, confirm it still applies to a current checkout with `git apply --check`, then use the normal maintainer PR process. A clean run publishes no patch. [GitHub workflow artifacts](https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts)
+
+Activity cards expose their published date and location in HTML. Vol.02–05 link to their matching Journal recaps, which link back to the corresponding photographs. The Gallery, Journal and individual articles link directly to the existing WeChat contact section. The Gallery QR on the Connect page points to the existing activity archive.
 
 ## Crawler policy and visibility
 
