@@ -48,7 +48,9 @@ if [[ "$GITHUB_REF_NAME" != "$base" || "$(git rev-parse HEAD)" != "$base_sha" ||
 fi
 
 branch="automation/search-artifacts-$base_sha"
-existing_pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state all --json url --jq '.[0].url // empty')
+owner=${GITHUB_REPOSITORY%%/*}
+existing_pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state all --json url,isCrossRepository,headRepositoryOwner \
+  --jq ".[] | select(.isCrossRepository == false and .headRepositoryOwner.login == \"$owner\") | .url")
 if [[ -n "$existing_pr" ]]; then
   echo "A repair pull request already exists: $existing_pr"
   exit 0
@@ -71,7 +73,7 @@ else
   fi
   git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
     commit -m 'Regenerate search artifacts'
-  git push origin "HEAD:$remote_ref"
+  git push --force-with-lease="$remote_ref:" origin "HEAD:$remote_ref"
 fi
 
 gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$base" \

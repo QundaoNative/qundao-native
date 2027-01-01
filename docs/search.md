@@ -1,6 +1,6 @@
 # Search operations
 
-Production serves `https://qundao.world`. The repository is a Vite multi-page site. The default server-rendered language is `zh-HK`. Language buttons change the existing page in the browser. Separate indexable language URLs require publishing the localized pages at stable URLs and linking them reciprocally. [Google multilingual site guidance](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
+Production serves `https://qundao.world`. The repository is a Vite multi-page site. The default language in the static HTML is `zh-HK`. Language buttons change the existing page in the browser. Separate indexable language URLs require publishing the localized pages at stable URLs and linking them reciprocally. [Google multilingual site guidance](https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites)
 
 ## Baseline and release checks
 
@@ -15,7 +15,7 @@ python3 scripts/check-search.py
 bash scripts/search-generated.sh check
 ```
 
-Search quality CI runs those checks for pull requests and pushes to `main`. The normal Vercel PR deployment checks the preview's HTTP behavior and `X-Robots-Tag`. A Vercel `401` on both the preview homepage and robots file verifies access protection. The separate build check still validates the full output. [Vercel preview indexing and protection](https://vercel.com/docs/deployments/environments)
+Search quality CI runs those checks for pull requests and pushes to `main`. The normal Vercel PR deployment checks the preview's HTTP behavior and `X-Robots-Tag`. For protected previews, it verifies that Vercel Authentication gates both the homepage and robots file, either by denying unauthenticated access or redirecting to its login. The separate build check validates the full output. [Vercel preview indexing and protection](https://vercel.com/docs/deployments/environments) · [Vercel Authentication](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication)
 
 The `Search quality` workflow runs a read-only production audit daily at 03:26 UTC. It checks canonical HTML, links, JSON-LD, images, redirects, true 404s, robots and XML sitemap. The live audit compares the served sitemap against the checked-out default branch. During a deployment rollout, rerun the check after production serves the new version.
 

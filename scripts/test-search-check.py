@@ -36,6 +36,14 @@ Sitemap: https://qundao.world/sitemap.xml
         self.assertTrue(check['has_noindex'](['nofollow, NOINDEX']))
         self.assertTrue(check['has_noindex'](['googlebot: none']))
 
+    def test_only_recognized_vercel_auth_responses_pass_preview_gate(self):
+        gate = check['vercel_auth_gate']
+        self.assertTrue(gate(401, {'Server': 'Vercel'}))
+        self.assertTrue(gate(302, {'Server': 'Vercel', 'Location': 'https://vercel.com/sso-api?url=example'}))
+        self.assertFalse(gate(302, {'Server': 'Vercel', 'Location': '/login'}))
+        self.assertFalse(gate(302, {'Server': 'Vercel', 'Location': 'https://vercel.com.example.org/sso-api'}))
+        self.assertFalse(gate(401, {'Server': 'Example'}))
+
     def test_sitemap_rejects_duplicate_and_noncanonical_urls(self):
         def sitemap(*urls):
             return ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +

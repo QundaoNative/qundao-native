@@ -180,6 +180,20 @@ def report_geo_policy(groups, paths):
         print(f'robots.txt {agent} ({purpose}): {blocked_count}/{len(paths)} canonical paths disallowed; signals {signals}')
 
 
+def vercel_auth_gate(status, headers):
+    if headers.get('Server', '').lower() != 'vercel':
+        return False
+    if status == 401:
+        return True
+    location = urlsplit(headers.get('Location', ''))
+    return status in {302, 303, 307} and location.scheme == 'https' and (location.netloc, location.path) in {
+        ('vercel.com', '/sso-api'),
+        ('vercel.com', '/login'),
+        ('vercel.com', '/api/auth/sso'),
+        ('auth.vercel.com', '/sso/authorize'),
+    }
+
+
 def check_schema(page, canonical, is_article):
     require(len(page.json_ld) == 1, f'{canonical}: expected one JSON-LD document')
     data = json.loads(page.json_ld[0])
@@ -239,13 +253,17 @@ def check_site(origin=None, preview=False, allow_protected=False):
     require(STAGES | {'/'} <= paths, 'Missing homepage or primary pages from sitemap')
     if origin:
         status, headers, robots = fetch(origin, '/robots.txt')
-        if preview and allow_protected and status == 401 and headers.get('Server', '').lower() == 'vercel':
+        if preview and allow_protected and vercel_auth_gate(status, headers):
             root_status, root_headers, _ = fetch(origin, '/')
-            require(root_status == 401 and root_headers.get('Server', '').lower() == 'vercel',
+            require(vercel_auth_gate(root_status, root_headers),
                     'Vercel protection response must also cover the homepage')
-            print('Vercel preview returns 401 for HTML and robots.txt. Built artifacts checked separately by CI.')
+            print(f'Vercel Authentication gates / ({root_status}) and /robots.txt ({status}). '
+                  'Built artifacts checked separately by CI.')
             return
-        require(status == 200 and headers.get_content_type() == 'text/plain', f'robots.txt: expected text/plain 200, got {status}')
+        location = urlsplit(headers.get('Location', ''))
+        redirect = f' to {location.netloc}{location.path}' if location.netloc else ''
+        require(status == 200 and headers.get_content_type() == 'text/plain',
+                f'robots.txt: expected text/plain 200, got {status}{redirect}')
         status, headers, sitemap = fetch(origin, '/sitemap.xml')
         require(status == 200 and headers.get_content_type() in {'application/xml', 'text/xml'},
                 f'sitemap.xml: expected XML 200, got {status}')
