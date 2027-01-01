@@ -17,12 +17,39 @@ function escapeAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
+function articleJsonLd(article, meta, canonicalUrl) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    isPartOf: { '@id': `${SITE_META.baseUrl}/#website` },
+    inLanguage: DEFAULT_LOCALE,
+    headline: article.title[DEFAULT_LOCALE],
+    description: meta.seoDescription,
+    image: [meta.ogImage],
+    datePublished: article.date.replaceAll('.', '-'),
+    author: article.author[DEFAULT_LOCALE].split('×').map((name) => ({ '@type': 'Person', name: name.trim() })),
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_META.baseUrl}/#organization`,
+      name: SITE_META.brand[DEFAULT_LOCALE],
+      alternateName: SITE_META.brand.en,
+    },
+  };
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 function buildHtmlDocument(meta, bodyHtml, article) {
   const canonicalUrl = `${SITE_META.baseUrl}${meta.route}`;
   const root = article
     ? `<div id="article-root" class="qd-subpage qd-article-page" data-article="${escapeAttr(article.id)}" data-locale="${DEFAULT_LOCALE}">`
     : `<div id="subpage-root" class="subpage-root" data-stage="${escapeAttr(meta.key)}">`;
   const entry = article ? 'article-entry' : 'subpage-entry';
+  const structuredData = article
+    ? `\n    <script type="application/ld+json">${articleJsonLd(article, meta, canonicalUrl)}</script>`
+    : '';
 
   return `<!DOCTYPE html>
 <html lang="zh-HK">
@@ -46,7 +73,7 @@ function buildHtmlDocument(meta, bodyHtml, article) {
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${escapeAttr(meta.seoTitle)}" />
     <meta name="twitter:description" content="${escapeAttr(meta.seoDescription)}" />
-    <meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />
+    <meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />${structuredData}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

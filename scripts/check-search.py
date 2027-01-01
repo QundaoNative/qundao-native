@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import re
 import sys
@@ -19,6 +20,17 @@ STAGES = {'/manifesto', '/field-notes', '/journal', '/connect'}
 REDIRECTS = {'/ecosystem': '/manifesto', '/programs': '/field-notes', '/open-source': '/manifesto', '/join': '/connect'}
 SITEMAP_NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 BODY_LIMIT = 2 * 1024 * 1024
+GEO_AGENTS = {
+    'OAI-SearchBot': 'AI search',
+    'Claude-SearchBot': 'AI search',
+    'PerplexityBot': 'AI search',
+    'ChatGPT-User': 'user retrieval',
+    'Claude-User': 'user retrieval',
+    'Perplexity-User': 'user retrieval',
+    'GPTBot': 'model training',
+    'ClaudeBot': 'model training',
+    'Google-Extended': 'Google product control',
+}
 
 
 def require(condition, detail):
@@ -36,6 +48,11 @@ class Page(HTMLParser):
         self.titles = []
         self.headings = []
         self.article_body = False
+        self.json_ld = []
+        self.dates = set()
+        self.visible_text = []
+        self.in_json_ld = False
+        self.in_body = False
         self.in_text = None
         self.feed(markup)
 
@@ -43,6 +60,13 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if tag == 'html':
             self.lang = attrs.get('lang', '')
+        if tag == 'body':
+            self.in_body = True
+        if tag == 'script' and attrs.get('type') == 'application/ld+json':
+            self.in_json_ld = True
+            self.json_ld.append('')
+        if tag == 'time' and attrs.get('datetime'):
+            self.dates.add(attrs['datetime'])
         if tag == 'link' and 'canonical' in (attrs.get('rel') or '').lower().split():
             self.canonicals.append(attrs.get('href'))
         if tag == 'meta':
@@ -57,10 +81,18 @@ class Page(HTMLParser):
             self.article_body = True
 
     def handle_data(self, data):
+        if self.in_json_ld:
+            self.json_ld[-1] += data
+        elif self.in_body:
+            self.visible_text.append(data)
         if self.in_text:
             (self.titles if self.in_text == 'title' else self.headings)[-1] += data
 
     def handle_endtag(self, tag):
+        if tag == 'script':
+            self.in_json_ld = False
+        if tag == 'body':
+            self.in_body = False
         if tag == self.in_text:
             self.in_text = None
 
@@ -136,7 +168,45 @@ def blocked(directives, path):
 
 
 def has_noindex(values):
-    return any(re.search(r'\b(?:noindex|none)\b', value, re.IGNORECASE) for value in values)
+    return any(re.fullmatch(r'(?:(?:[\w-]*bot|robots)\s*:\s*)?(?:noindex|none)', token.strip(), re.IGNORECASE)
+               for value in values for token in value.split(','))
+
+
+def report_geo_policy(groups, paths):
+    for agent, purpose in GEO_AGENTS.items():
+        directives = crawler_directives(groups, agent)
+        blocked_count = sum(blocked(directives, path) for path in paths)
+        signals = ', '.join(value for name, value in directives if name == 'content-signal') or 'unspecified'
+        print(f'robots.txt {agent} ({purpose}): {blocked_count}/{len(paths)} canonical paths disallowed; signals {signals}')
+
+
+def check_schema(page, canonical, is_article):
+    require(len(page.json_ld) == 1, f'{canonical}: expected one JSON-LD document')
+    data = json.loads(page.json_ld[0])
+    require(data.get('@context') == 'https://schema.org', f'{canonical}: invalid schema.org context')
+    if is_article:
+        visible = ''.join(page.visible_text)
+        require(data.get('@type') == 'Article' and data.get('headline') == page.headings[0].strip()
+                and data.get('mainEntityOfPage') == canonical and data.get('url') == canonical,
+                f'{canonical}: article headline or URL differs from HTML')
+        require(data.get('inLanguage') == page.lang and data.get('image') == page.meta['og:image']
+                and data.get('description') in visible and data.get('datePublished') in page.dates,
+                f'{canonical}: article language, image, description or date differs from HTML')
+        require(data.get('author') and all(credit.get('name') and credit['name'] in visible
+                                           for credit in data['author']), f'{canonical}: missing visible authorship')
+        require(data.get('publisher', {}).get('@id') == SITE + '/#organization',
+                f'{canonical}: wrong publisher entity')
+        return
+
+    entities = {entry.get('@type'): entry for entry in data.get('@graph', [])}
+    for kind, fragment in {'WebSite': '#website', 'Organization': '#organization'}.items():
+        entity = entities.get(kind, {})
+        require(entity.get('@id') == canonical + fragment and entity.get('url') == canonical
+                and entity.get('name') == '群島' and entity.get('alternateName') == 'Qundao',
+                f'{canonical}: incorrect {kind} identity')
+    require(entities['WebSite'].get('publisher') == {'@id': canonical + '#organization'}
+            and entities['Organization'].get('logo') in page.meta['og:image'],
+            f'{canonical}: incorrect publisher link or organization logo')
 
 
 def check_page(path, body, headers, preview):
@@ -157,6 +227,9 @@ def check_page(path, body, headers, preview):
     require(len(images) == 1 and images[0].startswith(SITE + '/images/'), f'{path}: expected a first-party og:image')
     if path.startswith('/journal/'):
         require(page.article_body and '/journal' in page.links, f'{path}: missing static article or journal link')
+        check_schema(page, canonical, is_article=True)
+    elif path == '/':
+        check_schema(page, canonical, is_article=False)
     return page
 
 
@@ -180,11 +253,12 @@ def check_site(origin=None, preview=False, allow_protected=False):
         robots = (ROOT / 'dist/robots.txt').read_bytes()
         sitemap = (ROOT / 'dist/sitemap.xml').read_bytes()
         files = {f'/{file.parent.relative_to(ROOT / "dist").as_posix()}' for file in (ROOT / 'dist').rglob('index.html')}
-        require(files - {'/.'} | {'/'} == paths, 'Built HTML routes differ from sitemap')
+        require((files - {'/.'}) | {'/'} == paths, 'Built HTML routes differ from sitemap')
 
     robots = robots.decode('utf-8-sig')
     require(re.search(r'^sitemap:\s*' + re.escape(SITE) + r'/sitemap\.xml\s*$', robots, re.I | re.M), 'robots.txt: missing sitemap discovery line')
     groups = robots_groups(robots)
+    report_geo_policy(groups, paths)
     for agent in ('Googlebot', 'bingbot'):
         directives = crawler_directives(groups, agent)
         require(not any(blocked(directives, path) for path in paths), f'robots.txt blocks a canonical page for {agent}')

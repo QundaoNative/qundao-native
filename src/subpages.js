@@ -785,7 +785,7 @@ export function getJournalArticleMeta(id, locale = 'zh-HK') {
   return {
     route: journalArticlePath(id),
     seoTitle: `${t(issue.title, loc)}｜${SITE_META.brand[loc]}`,
-    seoDescription: t(issue.excerpt, loc),
+    seoDescription: t(issue.subtitle, loc),
     ogImage: issue.cover.type === 'photo' ? `${SITE_META.baseUrl}${issue.cover.src}` : STAGES.journal.seo.ogImage,
   };
 }
