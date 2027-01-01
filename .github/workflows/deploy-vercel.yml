@@ -81,3 +81,9 @@ jobs:
           echo "url=$DEPLOY_URL" >> "$GITHUB_OUTPUT"
           echo "### Vercel Deployment" >> "$GITHUB_STEP_SUMMARY"
           echo "- URL: $DEPLOY_URL" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check search behavior on preview
+        if: github.event_name == 'pull_request'
+        env:
+          PREVIEW_URL: ${{ steps.deploy.outputs.url }}
+        run: python3 scripts/check-search.py --preview "$PREVIEW_URL" --allow-protected-preview

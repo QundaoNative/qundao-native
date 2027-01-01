@@ -21,7 +21,7 @@ Qundao · Hong Kong Youth Community — 溫暖 3D 微縮群島大地圖 × 4 座
 - `/journal` — **03 手記**：Claude / Anthropic 編輯部風格三層架構（頭條特稿 + 3 列精裝卡含幾何 SVG 封面 + 編年歸檔）與全屏 680px 沉浸長文閱讀器
 - `/connect` — **04 連結**：桌面一屏極簡聯絡方式（微信 `PoetCoderJun` 附實掃二維碼、活動日曆 QR 與郵箱 `huzujun1024@gmail.com`）
 
-4 座子頁由 `scripts/generate-static-pages.mjs` 在構建前預渲染完整語義化繁體 HTML（`lang="zh-HK"`），獨立入口 `src/subpage-entry.js` **零 Three.js 依賴**，支援直達秒開、完整 SEO 與即時 `繁 | 简 | EN` 三語切換。
+4 座子頁與手記全文由 `scripts/generate-static-pages.mjs` 在構建前預渲染繁體 HTML（`lang="zh-HK"`），支援直達及即時 `繁 | 简 | EN` 三語切換。搜尋檢查、定時監測與爬蟲政策見[搜尋維運文件](docs/search.md)。
 
 ## 本地開發與構建 · Development & Build
 

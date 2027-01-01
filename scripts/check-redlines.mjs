@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { JOURNAL_ISSUES } from '../src/data/journalData.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = resolve(__dirname, '..');
@@ -38,13 +39,17 @@ const SUBPAGE_AND_CONFIG_FILES = [
   'src/data/journalData.js',
   'src/subpages.js',
   'src/subpage-entry.js',
+  'src/article-entry.js',
   'src/styles/subpages.css',
   'scripts/generate-static-pages.mjs',
   'manifesto/index.html',
   'field-notes/index.html',
   'journal/index.html',
+  ...JOURNAL_ISSUES.map(({ id }) => `journal/${id}/index.html`),
   'connect/index.html',
   'public/site.webmanifest',
+  'public/robots.txt',
+  'public/sitemap.xml',
   'vite.config.js',
   'vercel.json',
   'package.json',

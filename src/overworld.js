@@ -130,7 +130,7 @@ export function createOverworld(onSelectIsland) {
   const sailingHint = root.querySelector('.sailing-hint');
 
   const pins = {};
-  const dockLinks = {};
+  const dockLinks = new Map([...dock.querySelectorAll('a[data-island]')].map((link) => [link.dataset.island, link]));
   const visited = readVisits();
   let currentLocale = readStoredLocale();
   let lastBubblePoint = null;
@@ -138,13 +138,7 @@ export function createOverworld(onSelectIsland) {
 
   for (const id of ISLAND_ORDER) {
     const { no } = ISLAND_META[id];
-    const link = document.createElement('a');
-    link.href = `/${id}`;
-    link.dataset.island = id;
-    link.className = 'dock-btn';
-    link.innerHTML = `<b>${no}</b> <span class="dock-label-full"></span><span class="dock-label-short"></span>`;
-    dock.append(link);
-    dockLinks[id] = link;
+    const link = dockLinks.get(id);
 
     const pin = document.createElement('a');
     pin.href = `/${id}`;
@@ -242,7 +236,7 @@ export function createOverworld(onSelectIsland) {
       const label = meta.labels[currentLocale] ?? meta.labels['zh-HK'];
       const dockLabel = meta.dockLabels?.[currentLocale] ?? label;
       const shortLabel = meta.shortLabels?.[currentLocale] ?? dockLabel;
-      const dockLink = dockLinks[id];
+      const dockLink = dockLinks.get(id);
       dockLink.querySelector('.dock-label-full').textContent = dockLabel;
       dockLink.querySelector('.dock-label-short').textContent = shortLabel;
       pins[id].querySelector('.pin-name').textContent = label;

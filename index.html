@@ -11,6 +11,7 @@
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href="https://qundao.world/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_HK" />
     <meta property="og:site_name" content="群島｜香港青年社群" />
     <meta property="og:title" content="群島｜香港青年社群" />
     <meta property="og:description" content="Independent Minds. Connected Possibilities. 香港青年 AI 創造者社群，探索四座獨立島嶼頁面。" />
@@ -20,6 +21,31 @@
     <meta name="twitter:title" content="群島｜香港青年社群" />
     <meta name="twitter:description" content="Independent Minds. Connected Possibilities. 香港青年 AI 創造者社群，探索四座獨立島嶼頁面。" />
     <meta name="twitter:image" content="https://qundao.world/images/qundao-og-avatar.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://qundao.world/#website",
+            "url": "https://qundao.world/",
+            "name": "群島",
+            "alternateName": "Qundao",
+            "inLanguage": "zh-HK",
+            "publisher": { "@id": "https://qundao.world/#organization" }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://qundao.world/#organization",
+            "url": "https://qundao.world/",
+            "name": "群島",
+            "alternateName": "Qundao",
+            "logo": "https://qundao.world/images/qundao-og-avatar.png",
+            "description": "香港青年 AI 創造者社群"
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -57,7 +83,12 @@
       <div id="sail-bubble" aria-live="polite" hidden></div>
       <footer class="map-footer">
         <p class="sailing-hint"><kbd>WASD</kbd> / 方向鍵開船 · <kbd>Space</kbd> 鳴笛 · <kbd>E</kbd> 靠岸 · 點島或按 <kbd>1-4</kbd> 進入關卡</p>
-        <nav class="archipelago-dock" aria-label="快速進入關卡"></nav>
+        <nav class="archipelago-dock" aria-label="快速進入關卡">
+          <a class="dock-btn" href="/manifesto" data-island="manifesto"><b>01</b> <span class="dock-label-full">主島宣言</span><span class="dock-label-short">主島宣言</span></a>
+          <a class="dock-btn" href="/field-notes" data-island="field-notes"><b>02</b> <span class="dock-label-full">現場 Gallery</span><span class="dock-label-short">現場 Gallery</span></a>
+          <a class="dock-btn" href="/journal" data-island="journal"><b>03</b> <span class="dock-label-full">手記 Articles</span><span class="dock-label-short">手記 Articles</span></a>
+          <a class="dock-btn" href="/connect" data-island="connect"><b>04</b> <span class="dock-label-full">連結</span><span class="dock-label-short">連結</span></a>
+        </nav>
       </footer>
     </main>
     <div id="subpage-root" class="subpage-root" hidden></div>

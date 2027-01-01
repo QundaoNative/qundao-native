@@ -1,8 +1,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { JOURNAL_ISSUES } from '../src/data/journalData.js';
 import { SITE_META, STAGE_ORDER } from '../src/data/siteData.js';
-import { getStageMeta, renderSubpageMarkup } from '../src/subpages.js';
+import { getJournalArticleMeta, getStageMeta, renderJournalArticle, renderSubpageMarkup } from '../src/subpages.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const rootDir = resolve(__dirname, '..');
@@ -16,10 +17,39 @@ function escapeAttr(str) {
     .replace(/>/g, '&gt;');
 }
 
-function buildHtmlDocument(stageKey) {
-  const meta = getStageMeta(stageKey, DEFAULT_LOCALE);
+function articleJsonLd(article, meta, canonicalUrl) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${canonicalUrl}#article`,
+    url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    isPartOf: { '@id': `${SITE_META.baseUrl}/#website` },
+    inLanguage: DEFAULT_LOCALE,
+    headline: article.title[DEFAULT_LOCALE],
+    description: meta.seoDescription,
+    image: [meta.ogImage],
+    datePublished: article.date.replaceAll('.', '-'),
+    author: article.author[DEFAULT_LOCALE].split('×').map((name) => ({ '@type': 'Person', name: name.trim() })),
+    publisher: {
+      '@type': 'Organization',
+      '@id': `${SITE_META.baseUrl}/#organization`,
+      name: SITE_META.brand[DEFAULT_LOCALE],
+      alternateName: SITE_META.brand.en,
+    },
+  };
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+function buildHtmlDocument(meta, bodyHtml, article) {
   const canonicalUrl = `${SITE_META.baseUrl}${meta.route}`;
-  const bodyHtml = renderSubpageMarkup(stageKey, DEFAULT_LOCALE);
+  const root = article
+    ? `<div id="article-root" class="qd-subpage qd-article-page" data-article="${escapeAttr(article.id)}" data-locale="${DEFAULT_LOCALE}">`
+    : `<div id="subpage-root" class="subpage-root" data-stage="${escapeAttr(meta.key)}">`;
+  const entry = article ? 'article-entry' : 'subpage-entry';
+  const structuredData = article
+    ? `\n    <script type="application/ld+json">${articleJsonLd(article, meta, canonicalUrl)}</script>`
+    : '';
 
   return `<!DOCTYPE html>
 <html lang="zh-HK">
@@ -33,7 +63,8 @@ function buildHtmlDocument(stageKey) {
     <meta name="description" content="${escapeAttr(meta.seoDescription)}" />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="canonical" href="${escapeAttr(canonicalUrl)}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${article ? 'article' : 'website'}" />
+    <meta property="og:locale" content="zh_HK" />
     <meta property="og:site_name" content="${escapeAttr(SITE_META.fullTitle[DEFAULT_LOCALE])}" />
     <meta property="og:title" content="${escapeAttr(meta.seoTitle)}" />
     <meta property="og:description" content="${escapeAttr(meta.seoDescription)}" />
@@ -42,7 +73,7 @@ function buildHtmlDocument(stageKey) {
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="${escapeAttr(meta.seoTitle)}" />
     <meta name="twitter:description" content="${escapeAttr(meta.seoDescription)}" />
-    <meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />
+    <meta name="twitter:image" content="${escapeAttr(meta.ogImage)}" />${structuredData}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -50,26 +81,41 @@ function buildHtmlDocument(stageKey) {
       rel="stylesheet"
     />
   </head>
-  <body class="qd-standalone" data-stage="${escapeAttr(stageKey)}">
-    <div id="subpage-root" class="subpage-root" data-stage="${escapeAttr(stageKey)}">
+  <body class="qd-standalone" data-stage="${escapeAttr(meta.key || 'journal')}">
+    ${root}
 ${bodyHtml}
     </div>
-    <script type="module" src="/src/subpage-entry.js"></script>
+    <script type="module" src="/src/${entry}.js"></script>
   </body>
 </html>
 `;
 }
 
-let generated = 0;
-for (const stageKey of STAGE_ORDER) {
-  const outPath = resolve(rootDir, stageKey, 'index.html');
+function writePage(meta, markup, article) {
+  const outPath = resolve(rootDir, `.${meta.route}/index.html`);
   mkdirSync(dirname(outPath), { recursive: true });
-  const html = buildHtmlDocument(stageKey);
+  const html = buildHtmlDocument(meta, markup, article);
   writeFileSync(outPath, html, 'utf8');
-  generated += 1;
-  console.log(
-    `[generate-static-pages] wrote ${stageKey}/index.html (${Buffer.byteLength(html, 'utf8')} bytes, lang=${DEFAULT_LOCALE})`
-  );
+  console.log(`[generate-static-pages] wrote ${meta.route}/index.html`);
+  return meta.route;
 }
 
-console.log(`[generate-static-pages] done: ${generated} static subpages generated.`);
+const routes = ['/'];
+for (const stageKey of STAGE_ORDER) {
+  routes.push(writePage(getStageMeta(stageKey, DEFAULT_LOCALE), renderSubpageMarkup(stageKey, DEFAULT_LOCALE)));
+}
+const articleIds = JOURNAL_ISSUES.map((issue) => issue.id);
+if (new Set(articleIds).size !== articleIds.length || articleIds.some((id) => !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id))) {
+  throw new Error('Journal articles must have unique, URL-safe IDs');
+}
+for (const issue of JOURNAL_ISSUES) {
+  routes.push(writePage(getJournalArticleMeta(issue.id, DEFAULT_LOCALE), renderJournalArticle(issue.id, DEFAULT_LOCALE), issue));
+}
+
+const locations = routes.map((route) => `  <url><loc>${escapeAttr(SITE_META.baseUrl + route)}</loc></url>`).join('\n');
+writeFileSync(resolve(rootDir, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${locations}
+</urlset>
+`);
+console.log(`[generate-static-pages] wrote sitemap for ${routes.length} canonical URLs.`);
