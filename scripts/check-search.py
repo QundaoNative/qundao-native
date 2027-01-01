@@ -1,0 +1,253 @@
+"""Check site search artifacts in dist, on production, or on a Vercel preview."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import sys
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import urljoin, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+from xml.etree import ElementTree
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = 'https://qundao.world'
+STAGES = {'/manifesto', '/field-notes', '/journal', '/connect'}
+REDIRECTS = {'/ecosystem': '/manifesto', '/programs': '/field-notes', '/open-source': '/manifesto', '/join': '/connect'}
+SITEMAP_NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
+BODY_LIMIT = 2 * 1024 * 1024
+
+
+def require(condition, detail):
+    if not condition:
+        raise ValueError(detail)
+
+
+class Page(HTMLParser):
+    def __init__(self, markup):
+        super().__init__()
+        self.lang = ''
+        self.canonicals = []
+        self.meta = {}
+        self.links = set()
+        self.titles = []
+        self.headings = []
+        self.article_body = False
+        self.in_text = None
+        self.feed(markup)
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == 'html':
+            self.lang = attrs.get('lang', '')
+        if tag == 'link' and 'canonical' in (attrs.get('rel') or '').lower().split():
+            self.canonicals.append(attrs.get('href'))
+        if tag == 'meta':
+            key = (attrs.get('name') or attrs.get('property') or '').lower()
+            self.meta.setdefault(key, []).append(attrs.get('content') or '')
+        if tag == 'a' and attrs.get('href'):
+            self.links.add(attrs['href'])
+        if tag in ('title', 'h1'):
+            self.in_text = tag
+            (self.titles if tag == 'title' else self.headings).append('')
+        if tag == 'div' and 'qd-reader-body' in (attrs.get('class') or '').split():
+            self.article_body = True
+
+    def handle_data(self, data):
+        if self.in_text:
+            (self.titles if self.in_text == 'title' else self.headings)[-1] += data
+
+    def handle_endtag(self, tag):
+        if tag == self.in_text:
+            self.in_text = None
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def fetch(origin, path):
+    opener = build_opener(NoRedirect())
+    request = Request(origin + path, headers={'User-Agent': 'Qundao-Search-Health/1.0'})
+    for attempt in range(3):
+        try:
+            with opener.open(request, timeout=10) as response:
+                body = response.read(BODY_LIMIT + 1)
+                require(len(body) <= BODY_LIMIT, f'{path}: response exceeds size limit')
+                return response.status, response.headers, body
+        except HTTPError as error:
+            with error:
+                if error.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                    return error.code, error.headers, b''
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        time.sleep(attempt + 1)
+
+
+def sitemap_locations(body):
+    require(b'<!DOCTYPE' not in body and b'<!ENTITY' not in body, 'Unexpected sitemap declaration')
+    root = ElementTree.fromstring(body)
+    require(root.tag == SITEMAP_NS + 'urlset', 'Sitemap is not an XML urlset')
+    urls = [node.findtext(SITEMAP_NS + 'loc') for node in root.findall(SITEMAP_NS + 'url')]
+    require(urls and None not in urls and len(urls) == len(set(urls)), 'Missing or duplicate sitemap URLs')
+    for url in urls:
+        require(re.fullmatch(re.escape(SITE) + r'/(?:[a-z0-9-]+(?:/[a-z0-9-]+)*)?', url), f'Invalid sitemap URL: {url}')
+    return set(urls)
+
+
+def robots_groups(text):
+    groups = []
+    agents, directives = [], []
+    for line in text.splitlines():
+        name, _, value = line.partition('#')[0].partition(':')
+        name, value = name.strip().lower(), value.strip()
+        if name == 'user-agent' and value:
+            if directives:
+                groups.append((agents, directives))
+                agents, directives = [], []
+            agents.append(value.lower())
+        elif agents and name in {'allow', 'disallow', 'content-signal'}:
+            directives.append((name, value))
+    return groups + [(agents, directives)]
+
+
+def crawler_directives(groups, agent):
+    agent = agent.lower()
+    exact = [directives for agents, directives in groups if agent in agents]
+    matches = exact or [directives for agents, directives in groups if '*' in agents]
+    return [directive for directives in matches for directive in directives]
+
+
+def blocked(directives, path):
+    matches = []
+    for name, pattern in directives:
+        if name not in {'allow', 'disallow'} or not pattern.startswith('/'):
+            continue
+        prefix = pattern.removesuffix('$')
+        expression = '.*'.join(re.escape(part) for part in prefix.split('*'))
+        if re.match(expression + ('$' if pattern.endswith('$') else ''), path):
+            matches.append((len(pattern), name == 'allow'))
+    return bool(matches) and not max(matches)[1]
+
+
+def has_noindex(values):
+    return any(re.search(r'\b(?:noindex|none)\b', value, re.IGNORECASE) for value in values)
+
+
+def check_page(path, body, headers, preview):
+    page = Page(body.decode('utf-8'))
+    canonical = SITE + path
+    require(page.lang == 'zh-HK', f'{path}: expected zh-HK HTML')
+    require(page.canonicals == [canonical], f'{path}: expected one self-canonical ({page.canonicals})')
+    require(page.meta.get('og:url') == [canonical], f'{path}: og:url differs from canonical')
+    require(len(page.titles) == 1 and page.titles[0].strip(), f'{path}: missing or duplicate title')
+    desc = page.meta.get('description', [])
+    require(len(desc) == 1 and desc[0].strip(), f'{path}: missing or duplicate description')
+    require(len(page.headings) == 1 and page.headings[0].strip(), f'{path}: expected one nonempty H1')
+    header_tags = headers.get_all('X-Robots-Tag', []) if headers else []
+    require(has_noindex(header_tags) == preview, f'{path}: unexpected X-Robots-Tag {header_tags}')
+    for key in ('robots', 'googlebot', 'bingbot'):
+        require(not has_noindex(page.meta.get(key, [])), f'{path}: unexpected {key} noindex')
+    images = page.meta.get('og:image', [])
+    require(len(images) == 1 and images[0].startswith(SITE + '/images/'), f'{path}: expected a first-party og:image')
+    if path.startswith('/journal/'):
+        require(page.article_body and '/journal' in page.links, f'{path}: missing static article or journal link')
+    return page
+
+
+def check_site(origin=None, preview=False, allow_protected=False):
+    expected = sitemap_locations((ROOT / 'public/sitemap.xml').read_bytes())
+    paths = {urlsplit(url).path for url in expected}
+    require(STAGES | {'/'} <= paths, 'Missing homepage or primary pages from sitemap')
+    if origin:
+        status, headers, robots = fetch(origin, '/robots.txt')
+        if preview and allow_protected and status == 401 and headers.get('Server', '').lower() == 'vercel':
+            root_status, root_headers, _ = fetch(origin, '/')
+            require(root_status == 401 and root_headers.get('Server', '').lower() == 'vercel',
+                    'Vercel protection response must also cover the homepage')
+            print('Vercel preview returns 401 for HTML and robots.txt. Built artifacts checked separately by CI.')
+            return
+        require(status == 200 and headers.get_content_type() == 'text/plain', f'robots.txt: expected text/plain 200, got {status}')
+        status, headers, sitemap = fetch(origin, '/sitemap.xml')
+        require(status == 200 and headers.get_content_type() in {'application/xml', 'text/xml'},
+                f'sitemap.xml: expected XML 200, got {status}')
+    else:
+        robots = (ROOT / 'dist/robots.txt').read_bytes()
+        sitemap = (ROOT / 'dist/sitemap.xml').read_bytes()
+        files = {f'/{file.parent.relative_to(ROOT / "dist").as_posix()}' for file in (ROOT / 'dist').rglob('index.html')}
+        require(files - {'/.'} | {'/'} == paths, 'Built HTML routes differ from sitemap')
+
+    robots = robots.decode('utf-8-sig')
+    require(re.search(r'^sitemap:\s*' + re.escape(SITE) + r'/sitemap\.xml\s*$', robots, re.I | re.M), 'robots.txt: missing sitemap discovery line')
+    groups = robots_groups(robots)
+    for agent in ('Googlebot', 'bingbot'):
+        directives = crawler_directives(groups, agent)
+        require(not any(blocked(directives, path) for path in paths), f'robots.txt blocks a canonical page for {agent}')
+        require(not any(re.search(r'(?:^|,)\s*search\s*=\s*no\s*(?:,|$)', value, re.I)
+                        for name, value in directives if name == 'content-signal'), f'robots.txt disallows search use for {agent}')
+    require(sitemap_locations(sitemap) == expected, 'Served sitemap URLs differ from the repository version')
+
+    def read_page(path):
+        if origin:
+            code, headers, body = fetch(origin, path)
+            require(code == 200 and headers.get_content_type() == 'text/html', f'{path}: expected HTML 200, got {code}')
+        else:
+            headers, body = None, (ROOT / 'dist' / path.lstrip('/') / 'index.html').read_bytes()
+        return path, check_page(path, body, headers, preview)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        pages = dict(pool.map(read_page, sorted(paths)))
+        require(STAGES <= pages['/'].links, 'Homepage does not link to all primary pages in HTML')
+        require((paths - STAGES - {'/'}) <= pages['/journal'].links, 'Journal does not link to all articles in HTML')
+        require(len({page.titles[0] for page in pages.values()}) == len(paths), 'Duplicate page titles')
+        require(len({page.meta['description'][0] for page in pages.values()}) == len(paths), 'Duplicate page descriptions')
+
+        def check_image(path):
+            if origin:
+                status, headers, _ = fetch(origin, path)
+                require(status == 200 and headers.get_content_maintype() == 'image', f'{path}: og:image returned {status}')
+            else:
+                require((ROOT / 'dist' / path.lstrip('/')).is_file(), f'{path}: missing og:image')
+
+        list(pool.map(check_image, sorted({urlsplit(page.meta['og:image'][0]).path for page in pages.values()})))
+        if origin:
+            redirects = dict(REDIRECTS)
+            redirects.update({path + '/': path for path in paths - {'/'}})
+
+            def check_redirect(item):
+                source, target = item
+                status, headers, _ = fetch(origin, source)
+                require(status in {301, 308} and urljoin(origin, headers.get('Location', '')) == origin + target,
+                        f'{source}: expected permanent redirect to {target}, got {status} {headers.get("Location", "")}')
+
+            list(pool.map(check_redirect, redirects.items()))
+            for missing in ('/search-check-not-found', '/journal/search-check-not-found'):
+                require(fetch(origin, missing)[0] == 404, f'{missing}: expected a real 404')
+
+    print(f'{origin or "dist"}: {len(paths)} canonical pages with crawlable links, unique metadata, sitemap and robots.txt verified')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--live', action='store_true')
+    mode.add_argument('--preview', metavar='VERCEL_URL')
+    parser.add_argument('--allow-protected-preview', action='store_true')
+    args = parser.parse_args()
+    if args.preview and not re.fullmatch(r'https://[a-z0-9-]+\.vercel\.app/?', args.preview):
+        parser.error('Preview must be an HTTPS vercel.app origin')
+    try:
+        origin = SITE if args.live else args.preview and args.preview.rstrip('/')
+        check_site(origin, bool(args.preview), args.allow_protected_preview)
+    except (ValueError, OSError, ElementTree.ParseError) as error:
+        print(f'Search check failed: {error}', file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

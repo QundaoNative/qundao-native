@@ -471,9 +471,9 @@ function renderJournalStage(locale, activeCategory = 'all') {
   const featuredHeroHtml = showFeaturedHero
     ? `
       <section class="qd-j-hero-band" aria-label="Featured Article">
-        <button
-          type="button"
+        <a
           class="qd-j-hero-card"
+          href="${escapeHtml(journalArticlePath(featuredIssue.id))}"
           data-open-article="${escapeHtml(featuredIssue.id)}"
         >
           <div class="qd-j-hero-media">
@@ -493,7 +493,7 @@ function renderJournalStage(locale, activeCategory = 'all') {
               <span class="qd-j-read-cta">${escapeHtml(copy.readFullArticle)} <span class="qd-j-arrow" aria-hidden="true">→</span></span>
             </div>
           </div>
-        </button>
+        </a>
       </section>
     `
     : '';
@@ -514,9 +514,9 @@ function renderJournalStage(locale, activeCategory = 'all') {
         : '';
       return `
         <article class="qd-j-card">
-          <button
-            type="button"
+          <a
             class="qd-j-card-trigger"
+            href="${escapeHtml(journalArticlePath(issue.id))}"
             data-open-article="${escapeHtml(issue.id)}"
           >
             <div class="qd-j-card-media">
@@ -535,7 +535,7 @@ function renderJournalStage(locale, activeCategory = 'all') {
                 <span class="qd-j-card-arrow" aria-hidden="true">→</span>
               </div>
             </div>
-          </button>
+          </a>
         </article>
       `;
     })
@@ -550,9 +550,9 @@ function renderJournalStage(locale, activeCategory = 'all') {
     .map((issue) => {
       const cat = catMap.get(issue.category);
       return `
-        <button
-          type="button"
+        <a
           class="qd-a-row"
+          href="${escapeHtml(journalArticlePath(issue.id))}"
           data-open-article="${escapeHtml(issue.id)}"
         >
           <div class="qd-a-meta">
@@ -566,7 +566,7 @@ function renderJournalStage(locale, activeCategory = 'all') {
             <span>${escapeHtml(t(issue.readTime, locale))}</span>
             <span class="qd-a-arrow" aria-hidden="true">→</span>
           </div>
-        </button>
+        </a>
       `;
     })
     .join('');
@@ -612,7 +612,7 @@ function renderJournalStage(locale, activeCategory = 'all') {
   `;
 }
 
-function renderFullArticleReader(articleId, locale) {
+function renderFullArticleReader(articleId, locale, { standalone = false } = {}) {
   const copy = UI_COPY[locale];
   const issue = JOURNAL_ISSUES.find((item) => item.id === articleId);
   if (!issue) return '';
@@ -679,9 +679,9 @@ function renderFullArticleReader(articleId, locale) {
     .map((rel) => {
       const relCat = JOURNAL_CATEGORIES.find((c) => c.id === rel.category);
       return `
-        <button
-          type="button"
+        <a
           class="qd-related-card"
+          href="${escapeHtml(journalArticlePath(rel.id))}"
           data-open-article="${escapeHtml(rel.id)}"
         >
           <div class="qd-related-meta">
@@ -690,37 +690,38 @@ function renderFullArticleReader(articleId, locale) {
           </div>
           <strong class="qd-related-title">${escapeHtml(t(rel.title, locale))}</strong>
           <span class="qd-related-more">${escapeHtml(copy.readFullArticle)} →</span>
-        </button>
+        </a>
       `;
     })
     .join('');
 
+  const backAction = standalone ? 'href="/journal"' : 'href="/journal" data-modal-close';
   return `
     <header class="qd-reader-topbar">
       <div class="qd-reader-topbar-inner">
-        <button type="button" class="qd-reader-back" data-modal-close>
+        <a class="qd-reader-back" ${backAction}>
           <span aria-hidden="true">←</span>
           <span>${escapeHtml(copy.backToArticles)}</span>
-        </button>
+        </a>
         <span class="qd-reader-crumb">${escapeHtml(JOURNAL_META.eyebrow)} · ${escapeHtml(issue.issueNo)}</span>
         <div class="qd-reader-topbar-right">
           <div class="qd-locale-switch" role="group" aria-label="${escapeHtml(copy.localeLabel)}">
             ${localeBtnsHtml}
           </div>
-          <button type="button" class="qd-modal-close" data-modal-close aria-label="${escapeHtml(copy.close)}">
+          ${standalone ? '' : `<button type="button" class="qd-modal-close" data-modal-close aria-label="${escapeHtml(copy.close)}">
             <span>${escapeHtml(copy.modalCloseHint)}</span>
             <span aria-hidden="true">✕</span>
-          </button>
+          </button>`}
         </div>
       </div>
     </header>
 
-    <div class="qd-reader-scroll" data-reader-scroll>
+    <${standalone ? 'main' : 'div'} class="qd-reader-scroll" data-reader-scroll>
       <article class="qd-reader-article">
         <header class="qd-reader-head">
           <div class="qd-reader-meta-row">
             <span class="qd-reader-cat">${escapeHtml(cat ? t(cat.label, locale) : '')}</span>
-            <span class="qd-mono-dim">${escapeHtml(issue.date)}</span>
+            <time class="qd-mono-dim" datetime="${escapeHtml(issue.date.replaceAll('.', '-'))}">${escapeHtml(issue.date)}</time>
             <span class="qd-mono-dim">·</span>
             <span class="qd-mono-dim">${escapeHtml(t(issue.readTime, locale))}</span>
             ${statusHtml}
@@ -746,9 +747,9 @@ function renderFullArticleReader(articleId, locale) {
 
         <footer class="qd-reader-footer">
           <div class="qd-reader-actions">
-            <button type="button" class="qd-btn qd-btn-outline" data-modal-close>
+            <a class="qd-btn qd-btn-outline" ${backAction}>
               ← ${escapeHtml(copy.backToArticles)}
-            </button>
+            </a>
             <a
               class="qd-btn qd-btn-primary"
               href="${escapeHtml(STAGE_ROUTES[issue.relatedStage] || '/field-notes')}"
@@ -769,8 +770,28 @@ function renderFullArticleReader(articleId, locale) {
           </section>
         </footer>
       </article>
-    </div>
+    </${standalone ? 'main' : 'div'}>
   `;
+}
+
+export function journalArticlePath(id) {
+  return `${STAGE_ROUTES.journal}/${id}`;
+}
+
+export function getJournalArticleMeta(id, locale = 'zh-HK') {
+  const issue = JOURNAL_ISSUES.find((item) => item.id === id);
+  if (!issue) return null;
+  const loc = normalizeLocale(locale);
+  return {
+    route: journalArticlePath(id),
+    seoTitle: `${t(issue.title, loc)}｜${SITE_META.brand[loc]}`,
+    seoDescription: t(issue.excerpt, loc),
+    ogImage: issue.cover.type === 'photo' ? `${SITE_META.baseUrl}${issue.cover.src}` : STAGES.journal.seo.ogImage,
+  };
+}
+
+export function renderJournalArticle(id, locale = 'zh-HK') {
+  return renderFullArticleReader(id, normalizeLocale(locale), { standalone: true });
 }
 
 /* ============================================================================
@@ -1026,12 +1047,12 @@ export function renderSubpageMarkup(stageKey, locale = 'zh-HK', options = {}) {
       <header class="qd-topbar">
         <div class="qd-topbar-inner">
           <div class="qd-topbar-left">
-            <button type="button" class="qd-back-btn" data-back-to-map>
+            <a class="qd-back-btn" href="/" data-back-to-map>
               <span aria-hidden="true">←</span>
               <img class="qd-brand-crest" src="/images/qundao-logo-h.svg" alt="" width="20" height="20" aria-hidden="true" />
               <span class="qd-back-full">${escapeHtml(copy.backToMap)}</span>
               <span class="qd-back-short">${escapeHtml(copy.backShort)}</span>
-            </button>
+            </a>
           </div>
 
           <nav class="qd-topbar-nav" aria-label="Archipelago islands">
@@ -1060,9 +1081,9 @@ export function renderSubpageMarkup(stageKey, locale = 'zh-HK', options = {}) {
             <span class="qd-mono-dim">← ${escapeHtml(copy.prevIsland)}</span>
             <strong>${escapeHtml(prevMeta.no)} · ${escapeHtml(prevMeta.name)}</strong>
           </a>
-          <button type="button" class="qd-pager-map" data-back-to-map>
+          <a class="qd-pager-map" href="/" data-back-to-map>
             <span>${escapeHtml(copy.backToMap)}</span>
-          </button>
+          </a>
           <a class="qd-pager-link is-next" href="${escapeHtml(nextMeta.route)}" data-stage-link="${escapeHtml(nextKey)}">
             <span class="qd-mono-dim">${escapeHtml(copy.nextIsland)} →</span>
             <strong>${escapeHtml(nextMeta.no)} · ${escapeHtml(nextMeta.name)}</strong>
@@ -1483,6 +1504,7 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
   function handleClick(event) {
     const target = event.target;
     if (!(target instanceof Element)) return;
+    if (target.closest('a[href]') && (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
 
     // 1. Back to map
     const backBtn = target.closest('[data-back-to-map]');
@@ -1563,6 +1585,7 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     // 7. Open Full-Screen Article reader
     const articleTrigger = target.closest('[data-open-article]');
     if (articleTrigger) {
+      event.preventDefault();
       const nextArticleId = articleTrigger.getAttribute('data-open-article');
       if (nextArticleId) openArticle(nextArticleId);
       return;
@@ -1570,6 +1593,7 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
 
     // 8. Close article reader
     if (target.closest('[data-modal-close]')) {
+      event.preventDefault();
       closeModal();
       return;
     }
