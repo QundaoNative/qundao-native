@@ -6,12 +6,12 @@ export const LOCALE_ORDER = ['zh-HK', 'zh-CN', 'en'];
 
 const OVERWORLD_COPY = {
   'zh-HK': {
-    docTitle: '群島｜香港青年社群',
+    docTitle: '群島｜香港青年 AI 創造者社群',
     mapAria: '群島大地圖',
     canvasAria: '群島 3D 互動微縮群島',
     brandName: '群島',
     brandSub: '｜香港青年社群',
-    kicker: '香港青年社群',
+    kicker: '香港青年 AI 創造者社群',
     tagline: 'Independent Minds. Connected Possibilities.',
     homeAria: '群島｜香港青年社群，返回全景',
     moodAria: '切換群島光線',
@@ -26,12 +26,12 @@ const OVERWORLD_COPY = {
     bubbleEnterBtn: '按 E / Enter 或點擊進入關卡',
   },
   'zh-CN': {
-    docTitle: '群岛｜香港青年社群',
+    docTitle: '群岛｜香港青年 AI 创造者社群',
     mapAria: '群岛大地图',
     canvasAria: '群岛 3D 交互微缩群岛',
     brandName: '群岛',
     brandSub: '｜香港青年社群',
-    kicker: '香港青年社群',
+    kicker: '香港青年 AI 創造者社群',
     tagline: 'Independent Minds. Connected Possibilities.',
     homeAria: '群岛｜香港青年社群，返回全景',
     moodAria: '切换群岛光线',

@@ -19,7 +19,7 @@ Qundao · Hong Kong Youth Community — 溫暖 3D 微縮群島大地圖 × 4 座
 - `/manifesto` — **01 宣言**：統一淺色畫布 × 非對稱兩欄公開信佈局（左側 sticky 方案 H 篝火群島徽章 + 右側 596px 品牌宣言、幾句簡單的約定與極簡頭像署名）
 - `/field-notes` — **02 現場**：兩條真實活動主線（`實戰 Workshop` 與 `AI Night Club`）、無框 2+3 不對稱美術館影展拼版（`VOL.01`–`VOL.05`）與單場多圖左右暗房 Gallery Lightbox（附膠片縮略圖條與跨期切換）
 - `/journal` — **03 手記**：Claude / Anthropic 編輯部風格三層架構（頭條特稿 + 3 列精裝卡含幾何 SVG 封面 + 編年歸檔）與全屏 680px 沉浸長文閱讀器
-- `/connect` — **04 連結**：桌面一屏極簡聯絡方式（微信 `PoetCoderJun` 附實掃二維碼、活動日曆 QR 與郵箱 `huzujun1024@gmail.com`）
+- `/connect` — **04 連結**：桌面一屏極簡聯絡方式（微信 `PoetCoderJun` 附實掃二維碼、活動現場檔案 QR 與郵箱 `huzujun1024@gmail.com`）
 
 4 座子頁與手記全文由 `scripts/generate-static-pages.mjs` 在構建前預渲染繁體 HTML（`lang="zh-HK"`），支援直達及即時 `繁 | 简 | EN` 三語切換。搜尋檢查、定時監測與爬蟲政策見[搜尋維運文件](docs/search.md)。
 

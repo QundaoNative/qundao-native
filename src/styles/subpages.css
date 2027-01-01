@@ -1050,6 +1050,24 @@ body.qd-standalone {
   color: var(--ink-2);
 }
 
+.qd-subpage .qd-ex-recap {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13.5px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.qd-ex-item[id],
+.qd-qr-card[id] {
+  scroll-margin-top: 110px;
+}
+
+.qd-j-header-copy .qd-join-link,
+.qd-ex-wrap .qd-join-link {
+  margin-top: 16px;
+}
+
 .qd-g-badge {
   display: inline-flex;
   align-items: center;

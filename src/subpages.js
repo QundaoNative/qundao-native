@@ -316,6 +316,7 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
 
   const cardsHtml = visibleEditions
     .map((ed, idx) => {
+      const recap = JOURNAL_ISSUES.find((issue) => issue.editionId === ed.id);
       const isWorkshop = ed.track === 'workshop';
       const slotCls =
         layoutMode === 'exhibit'
@@ -329,7 +330,7 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
             : ' is-triptych';
 
       return `
-        <article class="qd-ex-item${slotCls}" data-track="${escapeHtml(ed.track)}">
+        <article id="${escapeHtml(ed.id)}" class="qd-ex-item${slotCls}" data-track="${escapeHtml(ed.track)}">
           <button
             type="button"
             class="qd-ex-trigger"
@@ -353,12 +354,13 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
                   <i class="qd-ex-dot" aria-hidden="true"></i>
                   <span>${escapeHtml(ed.vol)} · ${escapeHtml(t(ed.trackLabel, locale))}</span>
                 </span>
-                <span class="qd-ex-date">${escapeHtml(ed.date)} · ${escapeHtml(t(ed.attendance, locale))}</span>
+                <span class="qd-ex-date"><time datetime="${escapeHtml(ed.date.replaceAll('.', '-'))}">${escapeHtml(ed.date)}</time> · ${escapeHtml(t(ed.location, locale))} · ${escapeHtml(t(ed.attendance, locale))}</span>
               </div>
               <h2 class="qd-ex-title">${escapeHtml(t(ed.title, locale))}</h2>
               <p class="qd-ex-summary">${escapeHtml(t(ed.summary, locale))}</p>
             </div>
-          </button>
+          </button>${recap ? `
+          <a class="qd-ex-recap" href="${escapeHtml(journalArticlePath(recap.id))}">${escapeHtml(t(recap.title, locale))} →</a>` : ''}
         </article>
       `;
     })
@@ -384,6 +386,7 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
       <div class="qd-ex-grid" data-gallery-grid data-layout="${escapeHtml(layoutMode)}">
         ${cardsHtml}
       </div>
+      ${renderJoinLink(locale)}
     </section>
   `;
 }
@@ -581,6 +584,7 @@ function renderJournalStage(locale, activeCategory = 'all') {
           <span class="qd-eyebrow">${escapeHtml(JOURNAL_META.eyebrow)}</span>
           <h1 class="qd-j-h1">${escapeHtml(t(JOURNAL_META.title, locale))}</h1>
           <p class="qd-j-sub">${escapeHtml(t(JOURNAL_META.subtitle, locale))}</p>
+          ${renderJoinLink(locale)}
         </div>
         <div class="qd-j-tabs" role="group" aria-label="Filter articles">
           ${filterBarHtml}
@@ -696,6 +700,8 @@ function renderFullArticleReader(articleId, locale, { standalone = false } = {})
     .join('');
 
   const backAction = standalone ? 'href="/journal"' : 'href="/journal" data-modal-close';
+  const stageRoute = STAGE_ROUTES[issue.relatedStage];
+  const relatedRoute = issue.editionId ? `${stageRoute}#${issue.editionId}` : stageRoute;
   return `
     <header class="qd-reader-topbar">
       <div class="qd-reader-topbar-inner">
@@ -752,11 +758,11 @@ function renderFullArticleReader(articleId, locale, { standalone = false } = {})
             </a>
             <a
               class="qd-btn qd-btn-primary"
-              href="${escapeHtml(STAGE_ROUTES[issue.relatedStage] || '/field-notes')}"
-              data-stage-link="${escapeHtml(issue.relatedStage || 'field-notes')}"
+              href="${escapeHtml(relatedRoute)}"${issue.editionId ? '' : ` data-stage-link="${escapeHtml(issue.relatedStage)}"`}
             >
               ${escapeHtml(t(issue.relatedLabel, locale))}
             </a>
+            ${renderJoinLink(locale)}
           </div>
 
           <section class="qd-reader-related" aria-label="Related Articles">
@@ -794,6 +800,11 @@ export function renderJournalArticle(id, locale = 'zh-HK') {
   return renderFullArticleReader(id, normalizeLocale(locale), { standalone: true });
 }
 
+function renderJoinLink(locale) {
+  const wechat = CONNECT_DATA.qrCards.find((card) => card.id === 'wechat');
+  return `<a class="qd-btn qd-btn-outline qd-join-link" href="${STAGE_ROUTES.connect}#${wechat.id}">${escapeHtml(t(wechat.title, locale))}</a>`;
+}
+
 /* ============================================================================
    ISLAND 04 RENDERER · /connect (Single-Screen Minimalist Contact + Real QR)
    ============================================================================ */
@@ -821,7 +832,7 @@ function renderQrGraphic(card, locale) {
             class="qd-qr-svg"
             viewBox="${vb}"
             role="img"
-            aria-label="${escapeHtml(card.id)} QR code"
+              aria-label="${escapeHtml(t(card.title, locale))} QR"
             shape-rendering="crispEdges"
           >
             <rect x="-1" y="-1" width="${qr.size + 2}" height="${qr.size + 2}" fill="#ffffff" />
@@ -900,7 +911,7 @@ function renderConnectStage(locale, refCode = '') {
         .join(' ');
 
       return `
-        <article class="${cardClasses}">
+        <article id="${escapeHtml(card.id)}" class="${cardClasses}">
           <div class="qd-qr-head">
             <span class="${card.actionType === 'pending' ? 'qd-mono-dim' : 'qd-mono-signal'}">${escapeHtml(card.no)}</span>
             <h3>${escapeHtml(t(card.title, locale))}</h3>

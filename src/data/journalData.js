@@ -269,10 +269,11 @@ export const JOURNAL_ISSUES = [
       },
       "position": "center 58%"
     },
+    "editionId": "vol-04",
     "relatedStage": "field-notes",
     "relatedLabel": {
-      "zh-HK": "翻看 02 現場檔案全部實拍 →",
-      "zh-CN": "翻看 02 现场档案全部实拍 →",
+      "zh-HK": "查看 02 現場檔案中的 Vol.04 實拍 →",
+      "zh-CN": "查看 02 现场档案中的 Vol.04 实拍 →",
       "en": "Browse Full 02 Gallery →"
     },
     "blocks": [
@@ -450,6 +451,7 @@ export const JOURNAL_ISSUES = [
       },
       "position": "center 54%"
     },
+    "editionId": "vol-02",
     "relatedStage": "field-notes",
     "relatedLabel": {
       "zh-HK": "查看 02 現場檔案中的 Vol.02 實拍 →",
@@ -576,6 +578,7 @@ export const JOURNAL_ISSUES = [
         "en": "23 participants with open laptops at Vol.03 Hands-On Workshop in Causeway Bay"
       }
     },
+    "editionId": "vol-03",
     "relatedStage": "field-notes",
     "relatedLabel": {
       "zh-HK": "查看 02 現場檔案中的 Vol.03 實拍 →",
@@ -732,6 +735,7 @@ export const JOURNAL_ISSUES = [
       },
       "position": "center 56%"
     },
+    "editionId": "vol-05",
     "relatedStage": "field-notes",
     "relatedLabel": {
       "zh-HK": "翻看 02 現場檔案 Vol.05 實拍 →",

@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run build
+      - run: node --test scripts/test-search-content.mjs
+      - run: bash scripts/test-search-generated.sh
       - run: python3 scripts/test-search-check.py
       - run: python3 scripts/check-search.py
       - run: bash scripts/search-generated.sh check
@@ -44,15 +46,12 @@ jobs:
       - run: python3 scripts/check-search.py --live
 
   repair:
-    name: Generated artifact repair PR
+    name: Generated artifact review patch
     if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 10
     concurrency:
       group: search-generated-repair
-    permissions:
-      contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
         with:
@@ -64,7 +63,24 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build
       - run: python3 scripts/check-search.py
-      - name: Open a PR only for deterministic generated drift
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash scripts/search-generated.sh repair
+      - name: Prepare a patch for deterministic generated drift
+        id: generated
+        run: |
+          patch="$RUNNER_TEMP/search-generated.patch"
+          bash scripts/search-generated.sh patch "$patch"
+          if [ -s "$patch" ]; then
+            echo "drift=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Upload the review patch
+        if: steps.generated.outputs.drift == 'true'
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: search-generated-${{ github.sha }}
+          path: ${{ runner.temp }}/search-generated.patch
+          if-no-files-found: error
+          retention-days: 14
+      - name: Flag generated drift for review
+        if: steps.generated.outputs.drift == 'true'
+        run: |
+          echo '::error::Generated files drifted. Review the attached patch against the run commit.'
+          exit 1
