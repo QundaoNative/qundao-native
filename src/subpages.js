@@ -12,6 +12,12 @@ import {
   CONNECT_DATA,
 } from './data/siteData.js';
 import { JOURNAL_CATEGORIES, JOURNAL_META, JOURNAL_ISSUES } from './data/journalData.js';
+import {
+  EVENTS_CALENDAR_META,
+  LUMA_CHECKOUT_SCRIPT_ID,
+  LUMA_CHECKOUT_SCRIPT_SRC,
+  UPCOMING_EVENTS,
+} from './data/upcomingEvents.js';
 
 export { STAGE_ORDER, STAGE_ROUTES, LOCALE_ORDER };
 
@@ -274,10 +280,141 @@ function renderManifestoStage(locale) {
 }
 
 /* ============================================================================
-   ISLAND 02 RENDERER · /field-notes (Asymmetric Museum Exhibition Wall 2+3)
+   ISLAND 02 RENDERER · /field-notes (Upcoming Events Calendar + Past Wall 2+3)
    ============================================================================ */
+function renderUpcomingCalendarSection(locale) {
+  if (!Array.isArray(UPCOMING_EVENTS) || UPCOMING_EVENTS.length === 0) {
+    return '';
+  }
+
+  const meta = EVENTS_CALENDAR_META;
+  const labels = meta.labels;
+  const countFn = meta.countLabel[locale] || meta.countLabel['zh-HK'];
+  const countText = typeof countFn === 'function' ? countFn(UPCOMING_EVENTS.length) : String(UPCOMING_EVENTS.length);
+
+  const cardsHtml = UPCOMING_EVENTS.map((ev) => {
+    const agendaHtml = (ev.agenda || [])
+      .map(
+        (slot) =>
+          `<span class="qd-cal-slot"><code>${escapeHtml(slot.time)}</code><span>${escapeHtml(t(slot.label, locale))}</span></span>`
+      )
+      .join('');
+
+    const speakersHtml = (ev.speakers || [])
+      .map((sp, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        return `
+          <li class="qd-cal-speaker">
+            <span class="qd-cal-speaker-no">${escapeHtml(num)}</span>
+            <span class="qd-cal-speaker-text"><strong>${escapeHtml(t(sp.name, locale))}</strong><span class="qd-cal-sep" aria-hidden="true">｜</span><span>${escapeHtml(t(sp.topic, locale))}</span></span>
+          </li>
+        `;
+      })
+      .join('');
+
+    const priceText = t(ev.price, locale);
+    const capacityText = t(ev.capacityDisplay, locale);
+    const admissionText = [priceText, capacityText].filter(Boolean).join(' · ');
+
+    return `
+      <article id="upcoming-${escapeHtml(ev.id)}" class="qd-cal-card" data-event-id="${escapeHtml(ev.id)}">
+        <div class="qd-cal-poster">
+          <img
+            src="${escapeHtml(ev.cover?.src || '')}"
+            alt="${escapeHtml(t(ev.cover?.alt, locale) || t(ev.title, locale))}"
+            width="1080"
+            height="1080"
+            loading="eager"
+          />
+        </div>
+
+        <div class="qd-cal-body">
+          <div class="qd-cal-kicker">
+            <span class="qd-cal-track">
+              <i class="qd-signal-dot" aria-hidden="true"></i>
+              <span>${escapeHtml(ev.vol)} · ${escapeHtml(t(ev.trackLabel, locale))}</span>
+            </span>
+            <time class="qd-cal-date-chip" datetime="${escapeHtml(ev.startIso || ev.date)}">${escapeHtml(t(ev.dateDisplay, locale))}</time>
+          </div>
+
+          <h3 class="qd-cal-title">${escapeHtml(t(ev.title, locale))}</h3>
+
+          <dl class="qd-cal-facts">
+            <div class="qd-cal-fact">
+              <dt>${escapeHtml(t(labels.dateTime, locale))}</dt>
+              <dd>${escapeHtml(t(ev.timeDisplay, locale))}</dd>
+            </div>
+            <div class="qd-cal-fact">
+              <dt>${escapeHtml(t(labels.venue, locale))}</dt>
+              <dd>${escapeHtml(t(ev.venue, locale))}</dd>
+            </div>
+            <div class="qd-cal-fact">
+              <dt>${escapeHtml(t(labels.admission, locale))}</dt>
+              <dd class="qd-cal-admission">${escapeHtml(admissionText)}</dd>
+            </div>
+            ${
+              agendaHtml
+                ? `<div class="qd-cal-fact">
+              <dt>${escapeHtml(t(labels.agenda, locale))}</dt>
+              <dd class="qd-cal-agenda">${agendaHtml}</dd>
+            </div>`
+                : ''
+            }
+          </dl>
+
+          ${
+            speakersHtml
+              ? `<div class="qd-cal-speakers">
+            <div class="qd-cal-speakers-head">${escapeHtml(t(labels.speakers, locale))}</div>
+            <ul class="qd-cal-speaker-list">
+              ${speakersHtml}
+            </ul>
+          </div>`
+              : ''
+          }
+
+          <div class="qd-cal-foot">
+            <div class="qd-cal-actions">
+              <a
+                href="${escapeHtml(ev.lumaUrl)}"
+                class="luma-checkout--button qd-cal-cta"
+                data-luma-action="checkout"
+                data-luma-event-id="${escapeHtml(ev.lumaEventId)}"
+              >${escapeHtml(t(labels.registerCta, locale))}</a>
+              <a
+                class="qd-btn qd-btn-outline qd-cal-ext"
+                href="${escapeHtml(ev.lumaUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >${escapeHtml(t(labels.viewOnLuma, locale))}</a>
+            </div>
+            ${ev.registrationNote ? `<p class="qd-cal-note">${escapeHtml(t(ev.registrationNote, locale))}</p>` : ''}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  return `
+    <section id="events-calendar" class="qd-band qd-cal-band" aria-labelledby="events-calendar-heading">
+      <div class="qd-band-head qd-cal-head">
+        <div class="qd-cal-head-title">
+          <i class="qd-signal-dot" aria-hidden="true"></i>
+          <h2 id="events-calendar-heading" class="qd-h2">${escapeHtml(t(meta.title, locale))}</h2>
+        </div>
+        <span class="qd-mono-signal">${escapeHtml(countText)}</span>
+      </div>
+      <div class="qd-cal-list">
+        ${cardsHtml}
+      </div>
+    </section>
+  `;
+}
+
 function renderFieldNotesStage(locale, activeFilter = 'all') {
   const data = FIELD_NOTES_DATA;
+  const hasUpcoming = Array.isArray(UPCOMING_EVENTS) && UPCOMING_EVENTS.length > 0;
+  const upcomingHtml = renderUpcomingCalendarSection(locale);
 
   const counts = {
     all: data.editions.length,
@@ -366,6 +503,40 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
     })
     .join('');
 
+  const topRightHtml = hasUpcoming
+    ? `
+      <nav class="qd-cal-jump-nav" aria-label="${escapeHtml(t(EVENTS_CALENDAR_META.navAnchorLabel, locale))}">
+        <a class="qd-j-tab is-active" href="#events-calendar">
+          <i class="qd-signal-dot" aria-hidden="true"></i>
+          <span>${escapeHtml(t(EVENTS_CALENDAR_META.navAnchorLabel, locale))}</span>
+          <span class="qd-j-tab-num">${UPCOMING_EVENTS.length}</span>
+        </a>
+        <a class="qd-j-tab" href="#past-archive">
+          <span>${escapeHtml(t(EVENTS_CALENDAR_META.pastAnchorLabel, locale))}</span>
+          <span class="qd-j-tab-num">${counts.all}</span>
+        </a>
+      </nav>
+    `
+    : `
+      <div class="qd-j-tabs" role="group" aria-label="Filter events">
+        ${filtersHtml}
+      </div>
+    `;
+
+  const archiveHeadHtml = hasUpcoming
+    ? `
+      <div class="qd-band-head qd-ex-archive-head">
+        <div class="qd-ex-archive-copy">
+          <h2 class="qd-h2">${escapeHtml(t(EVENTS_CALENDAR_META.pastArchiveTitle, locale))}</h2>
+          <span class="qd-mono-dim">${escapeHtml(t(data.subtitle, locale))}</span>
+        </div>
+        <div class="qd-j-tabs" role="group" aria-label="Filter events">
+          ${filtersHtml}
+        </div>
+      </div>
+    `
+    : '';
+
   return `
     <section class="qd-j-header qd-ex-header">
       <div class="qd-j-header-row">
@@ -376,13 +547,14 @@ function renderFieldNotesStage(locale, activeFilter = 'all') {
             <span class="qd-mono-dim">${escapeHtml(t(data.subtitle, locale))}</span>
           </div>
         </div>
-        <div class="qd-j-tabs" role="group" aria-label="Filter events">
-          ${filtersHtml}
-        </div>
+        ${topRightHtml}
       </div>
     </section>
 
-    <section class="qd-band qd-band-last qd-ex-wrap" aria-label="Curated Field Photography">
+    ${upcomingHtml}
+
+    <section id="past-archive" class="qd-band qd-band-last qd-ex-wrap" aria-label="Curated Field Photography">
+      ${archiveHeadHtml}
       <div class="qd-ex-grid" data-gallery-grid data-layout="${escapeHtml(layoutMode)}">
         ${cardsHtml}
       </div>
@@ -1496,6 +1668,29 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
     updateLightboxView();
   }
 
+  function ensureLumaCheckout() {
+    if (!isBrowser() || key !== 'field-notes' || UPCOMING_EVENTS.length === 0) return;
+    if (window.luma && typeof window.luma.initCheckout === 'function') {
+      window.luma.initCheckout();
+      return;
+    }
+    const initWhenReady = () => {
+      if (!unmounted && window.luma && typeof window.luma.initCheckout === 'function') {
+        window.luma.initCheckout();
+      }
+    };
+    const existing = document.getElementById(LUMA_CHECKOUT_SCRIPT_ID);
+    if (existing) {
+      existing.addEventListener('load', initWhenReady, { once: true });
+      return;
+    }
+    const script = document.createElement('script');
+    script.id = LUMA_CHECKOUT_SCRIPT_ID;
+    script.src = LUMA_CHECKOUT_SCRIPT_SRC;
+    script.addEventListener('load', initWhenReady, { once: true });
+    document.body.appendChild(script);
+  }
+
   function render() {
     if (unmounted) return;
     containerEl.innerHTML = renderSubpageMarkup(key, activeLocale, {
@@ -1504,6 +1699,7 @@ export function mountSubpage(containerEl, stageKey, options = {}) {
       journalCategory: activeJournalCategory,
       refCode,
     });
+    ensureLumaCheckout();
     if (activeArticleId) {
       updateModalView();
     }

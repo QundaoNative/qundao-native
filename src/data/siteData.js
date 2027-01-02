@@ -114,9 +114,9 @@ export const STAGES = {
         en: '02 Gallery · AI Night Club & Workshops · Qundao',
       },
       description: {
-        'zh-HK': '群島香港銅鑼灣活動現場圖庫：AI Night Club 與實戰 Workshop，完整收錄 Vol.01–Vol.05 實拍與真實工作流紀錄。',
-        'zh-CN': '群岛香港铜锣湾活动现场图库：AI Night Club 与实战 Workshop，完整收录 Vol.01–Vol.05 实拍与真实工作流记录。',
-        en: 'Qundao Causeway Bay gallery: AI Night Club and Hands-On Workshops across Vol.01–Vol.05 with live photography and workflow recaps.',
+        'zh-HK': '群島香港銅鑼灣活動日曆與現場圖庫：下一場是 1 月 6 日開放麥（Vol.06），同時收錄 Vol.01–Vol.05 實拍與真實工作流紀錄。',
+        'zh-CN': '群岛香港铜锣湾活动日历与现场图库：下一场是 1 月 6 日开放麦（Vol.06），同时收录 Vol.01–Vol.05 实拍与真实工作流记录。',
+        en: 'Qundao Causeway Bay events calendar and gallery: next up is our Jan 6 Open Mic (Vol.06), alongside Vol.01–Vol.05 live photography and workflow recaps.',
       },
       ogImage: 'https://qundao.world/images/qundao-og-avatar.png',
     },

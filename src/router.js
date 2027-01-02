@@ -81,6 +81,10 @@ export function startRouter(world) {
       const brand = loc === 'en' ? 'Qundao' : (loc === 'zh-CN' ? '群岛' : '群島');
       document.documentElement.lang = loc;
       document.title = meta?.seoTitle || `${meta?.name || fallbackLabel} · ${brand}`;
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl && meta?.seoDescription) {
+        descEl.setAttribute('content', meta.seoDescription);
+      }
     }
 
     updateTitle(locale);
