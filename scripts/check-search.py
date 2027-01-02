@@ -294,7 +294,14 @@ def check_site(origin=None, preview=False, allow_protected=False):
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         pages = dict(pool.map(read_page, sorted(paths)))
-        require(STAGES <= pages['/'].links, 'Homepage does not link to all primary pages in HTML')
+        home = pages['/']
+        require(STAGES <= home.links, 'Homepage does not link to all primary pages in HTML')
+        if not origin or preview:
+            require('群島' in home.headings[0] and re.search(r'群島.*Qundao.*香港\s+AI\s+社群', home.titles[0]),
+                    'Homepage title and H1 must identify Qundao and the Hong Kong AI community')
+            text = ''.join(home.visible_text)
+            require(all(phrase in text for phrase in ('群岛', 'Qundao', '銅鑼灣', '開放麥', '實戰工作坊')),
+                    'Homepage brand aliases and activity details must be present in the initial HTML body')
         require((paths - STAGES - {'/'}) <= pages['/journal'].links, 'Journal does not link to all articles in HTML')
         require(len({page.titles[0] for page in pages.values()}) == len(paths), 'Duplicate page titles')
         require(len({page.meta['description'][0] for page in pages.values()}) == len(paths), 'Duplicate page descriptions')
