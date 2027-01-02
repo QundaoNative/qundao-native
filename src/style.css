@@ -255,6 +255,20 @@ body:has(#overworld) {
   font-size: clamp(11px, 1.65vh, 15px);
 }
 
+.map-intro {
+  max-width: 29rem;
+  margin: 8px auto 0;
+  font-size: clamp(12px, 1.65vh, 14px);
+  line-height: 1.5;
+  white-space: normal;
+}
+
+#overworld .map-intro a {
+  pointer-events: auto;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 #overworld[data-mood="night"] .map-title {
   color: var(--paper);
   text-shadow: 0 2px 8px #0D0D0D;
@@ -714,7 +728,11 @@ body:has(#overworld) {
 }
 
 @media (max-height: 660px) {
-  .map-title, .sailing-hint { display: none; }
+  .sailing-hint { display: none; }
+}
+
+@media (max-height: 660px) and (orientation: landscape) {
+  .map-title { display: none; }
 }
 
 @media (max-height: 500px) {

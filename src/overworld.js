@@ -6,13 +6,14 @@ export const LOCALE_ORDER = ['zh-HK', 'zh-CN', 'en'];
 
 const OVERWORLD_COPY = {
   'zh-HK': {
-    docTitle: '群島｜香港青年 AI 創造者社群',
+    docTitle: '群島 Qundao｜香港 AI 社群',
     mapAria: '群島大地圖',
     canvasAria: '群島 3D 互動微縮群島',
     brandName: '群島',
     brandSub: '｜香港青年社群',
     kicker: '香港青年 AI 創造者社群',
     tagline: 'Independent Minds. Connected Possibilities.',
+    intro: ['群島（Qundao，簡體「群岛」）在香港銅鑼灣舉辦', '開放麥與實戰工作坊', '，讓 AI 創作者交流實際做法。'],
     homeAria: '群島｜香港青年社群，返回全景',
     moodAria: '切換群島光線',
     moods: { day: '晴晝', sunset: '維港日落', night: '暖燈夜航' },
@@ -26,13 +27,14 @@ const OVERWORLD_COPY = {
     bubbleEnterBtn: '按 E / Enter 或點擊進入關卡',
   },
   'zh-CN': {
-    docTitle: '群岛｜香港青年 AI 创造者社群',
+    docTitle: '群岛 Qundao｜香港 AI 社群',
     mapAria: '群岛大地图',
     canvasAria: '群岛 3D 交互微缩群岛',
     brandName: '群岛',
     brandSub: '｜香港青年社群',
     kicker: '香港青年 AI 创造者社群',
     tagline: 'Independent Minds. Connected Possibilities.',
+    intro: ['群岛（Qundao，繁体「群島」）在香港铜锣湾举办', '开放麦与实战工作坊', '，让 AI 创作者交流实际做法。'],
     homeAria: '群岛｜香港青年社群，返回全景',
     moodAria: '切换群岛光线',
     moods: { day: '晴昼', sunset: '维港日落', night: '暖灯夜航' },
@@ -53,6 +55,7 @@ const OVERWORLD_COPY = {
     brandSub: ' · Hong Kong Youth Community',
     kicker: 'Hong Kong Youth Community',
     tagline: 'Independent Minds. Connected Possibilities.',
+    intro: ['In Causeway Bay, we hold ', 'open mics and hands-on workshops', ' where creators share how they use AI.'],
     homeAria: 'Qundao — Hong Kong Youth Community, reset overview',
     moodAria: 'Switch archipelago lighting',
     moods: { day: 'Day', sunset: 'Sunset', night: 'Night' },
@@ -127,6 +130,7 @@ export function createOverworld(onSelectIsland) {
   const titleKicker = root.querySelector('.map-kicker');
   const titleH1 = root.querySelector('.map-title h1');
   const titleTagline = root.querySelector('.map-tagline');
+  const introParts = root.querySelectorAll('.map-intro > *');
   const sailingHint = root.querySelector('.sailing-hint');
 
   const pins = {};
@@ -189,7 +193,7 @@ export function createOverworld(onSelectIsland) {
   }
 
   function updateLog() {
-    for (const link of root.querySelectorAll('a[data-island]')) {
+    for (const link of root.querySelectorAll('.archipelago-dock a[data-island], .island-pin')) {
       const id = link.dataset.island;
       const meta = ISLAND_META[id];
       const label = meta.labels[currentLocale] ?? meta.labels['zh-HK'];
@@ -228,6 +232,7 @@ export function createOverworld(onSelectIsland) {
     if (titleKicker) titleKicker.textContent = copy.kicker;
     if (titleH1) titleH1.textContent = copy.brandName;
     if (titleTagline) titleTagline.textContent = copy.tagline;
+    introParts.forEach((part, index) => { part.textContent = copy.intro[index]; });
     pinLayer.setAttribute('aria-label', copy.pinsAria);
     dock.setAttribute('aria-label', copy.dockAria);
 
