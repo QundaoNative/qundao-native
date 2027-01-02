@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JOURNAL_ISSUES } from '../src/data/journalData.js';
 import { SITE_META, STAGE_ORDER } from '../src/data/siteData.js';
+import { LUMA_CHECKOUT_SCRIPT_ID, LUMA_CHECKOUT_SCRIPT_SRC, UPCOMING_EVENTS } from '../src/data/upcomingEvents.js';
 import { getJournalArticleMeta, getStageMeta, renderJournalArticle, renderSubpageMarkup } from '../src/subpages.js';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
@@ -50,6 +51,9 @@ function buildHtmlDocument(meta, bodyHtml, article) {
   const structuredData = article
     ? `\n    <script type="application/ld+json">${articleJsonLd(article, meta, canonicalUrl)}</script>`
     : '';
+  const lumaScript = !article && meta.key === 'field-notes' && UPCOMING_EVENTS.length > 0
+    ? `\n    <script id="${escapeAttr(LUMA_CHECKOUT_SCRIPT_ID)}" src="${escapeAttr(LUMA_CHECKOUT_SCRIPT_SRC)}"></script>`
+    : '';
 
   return `<!DOCTYPE html>
 <html lang="zh-HK">
@@ -85,7 +89,7 @@ function buildHtmlDocument(meta, bodyHtml, article) {
     ${root}
 ${bodyHtml}
     </div>
-    <script type="module" src="/src/${entry}.js"></script>
+    <script type="module" src="/src/${entry}.js"></script>${lumaScript}
   </body>
 </html>
 `;

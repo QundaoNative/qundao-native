@@ -97,9 +97,9 @@ export const ISLAND_META = {
       en: 'Gallery',
     },
     subs: {
-      'zh-HK': '線下現場與真實活動圖集',
-      'zh-CN': '线下现场与真实活动图集',
-      en: 'Live Sessions & Event Gallery',
+      'zh-HK': '線下現場與活動圖集 · 下一場 · 1 月 6 日',
+      'zh-CN': '线下现场与活动图集 · 下一场 · 1 月 6 日',
+      en: 'Live Sessions & Event Gallery · Next · Jan 6',
     },
     pos: [-5.6, -0.04, 5.6],
     pinHeight: 2.3,

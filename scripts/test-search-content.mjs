@@ -2,14 +2,27 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { JOURNAL_ISSUES } from '../src/data/journalData.js';
 import { FIELD_NOTES_DATA, LOCALE_ORDER } from '../src/data/siteData.js';
+import { EVENTS_CALENDAR_META, UPCOMING_EVENTS } from '../src/data/upcomingEvents.js';
 import { journalArticlePath, renderJournalArticle, renderSubpageMarkup } from '../src/subpages.js';
 
 for (const locale of LOCALE_ORDER) {
-  test(`${locale}: local event evidence and join links`, () => {
+  test(`${locale}: local event evidence, upcoming calendar, and join links`, () => {
     const gallery = renderSubpageMarkup('field-notes', locale);
     const journal = renderSubpageMarkup('journal', locale);
     const contact = renderSubpageMarkup('connect', locale);
     const editionIds = new Set();
+
+    if (UPCOMING_EVENTS.length > 0) {
+      assert.ok(gallery.includes(EVENTS_CALENDAR_META.title[locale]));
+      for (const ev of UPCOMING_EVENTS) {
+        assert.ok(gallery.includes(`href="${ev.lumaUrl}"`));
+        assert.ok(gallery.includes('luma-checkout--button'));
+        assert.ok(gallery.includes('data-luma-action="checkout"'));
+        assert.ok(gallery.includes(`data-luma-event-id="${ev.lumaEventId}"`));
+        assert.ok(gallery.includes(`src="${ev.cover.src}"`));
+        assert.ok(gallery.includes(ev.venue[locale]));
+      }
+    }
 
     for (const issue of JOURNAL_ISSUES) {
       const reader = renderJournalArticle(issue.id, locale);

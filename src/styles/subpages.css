@@ -809,8 +809,8 @@ body.qd-standalone {
    Frameless Editorial Photography · Zero Box Borders · Zero Corner Void
    ============================================================================ */
 .qd-ex-header {
-  padding-top: clamp(24px, 2.8vw, 34px);
-  padding-bottom: 18px;
+  padding-top: clamp(20px, 2.4vw, 28px);
+  padding-bottom: 16px;
 }
 
 .qd-ex-title-line {
@@ -820,9 +820,309 @@ body.qd-standalone {
   flex-wrap: wrap;
 }
 
+.qd-cal-jump-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Upcoming Events Calendar (Swiss Editorial Band on /field-notes) ---------- */
+.qd-cal-band {
+  padding-top: 22px;
+  padding-bottom: 28px;
+  scroll-margin-top: 64px;
+}
+
+.qd-cal-head {
+  margin-bottom: 16px;
+}
+
+.qd-cal-head-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qd-cal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.qd-cal-card {
+  display: grid;
+  grid-template-columns: minmax(340px, 468px) minmax(0, 1fr);
+  border: 1px solid #e4e2da;
+  border-radius: 4px;
+  background: #faf9f6;
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.qd-cal-poster {
+  position: relative;
+  width: 100%;
+  background: #0b1620;
+  border-right: 1px solid #e4e2da;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qd-cal-poster img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  display: block;
+}
+
+.qd-cal-body {
+  padding: clamp(20px, 2.4vw, 28px) clamp(20px, 2.6vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.qd-cal-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qd-cal-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.qd-cal-date-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  padding: 2px 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.qd-cal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 2vw, 1.78rem);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.qd-cal-facts {
+  margin: 0;
+  border-top: 1px solid #e4e2da;
+  border-bottom: 1px solid #e4e2da;
+  display: flex;
+  flex-direction: column;
+}
+
+.qd-cal-fact {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px solid #eceae2;
+}
+
+.qd-cal-fact:last-child {
+  border-bottom: 0;
+}
+
+.qd-cal-fact dt {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.qd-cal-fact dd {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.qd-cal-admission {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.qd-cal-agenda {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+}
+
+.qd-cal-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.qd-cal-slot code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg-canvas);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1px 6px;
+}
+
+.qd-cal-speakers {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.qd-cal-speakers-head {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.qd-cal-speaker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.qd-cal-speaker {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.qd-cal-speaker-no {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--signal);
+}
+
+.qd-cal-speaker-text strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.qd-cal-sep {
+  color: var(--ink-3);
+  margin-inline: 2px;
+}
+
+.qd-cal-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #e4e2da;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qd-cal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Official Luma Checkout Button harmonized with Qundao Swiss editorial tokens */
+.qd-subpage a.luma-checkout--button.qd-cal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 18px;
+  background-color: var(--ink);
+  color: #ffffff;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.qd-subpage a.luma-checkout--button.qd-cal-cta:hover,
+.qd-subpage a.luma-checkout--button.qd-cal-cta:focus-visible {
+  background-color: var(--signal);
+  border-color: var(--signal);
+  color: #ffffff;
+  box-shadow: 2px 2px 0 rgba(13, 13, 13, 0.14);
+}
+
+.qd-cal-ext {
+  min-height: 38px;
+}
+
+.qd-cal-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+
+.qd-ex-archive-head {
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.qd-ex-archive-copy {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .qd-ex-wrap {
   padding-top: 26px;
   padding-bottom: 44px;
+  scroll-margin-top: 64px;
 }
 
 .qd-ex-grid {
@@ -2772,8 +3072,16 @@ body.qd-standalone {
     border-top: 1px solid var(--line-dark);
   }
 
-  .qd-j-hero-card {
+  .qd-j-hero-card,
+  .qd-cal-card {
     grid-template-columns: 1fr;
+  }
+
+  .qd-cal-poster {
+    border-right: 0;
+    border-bottom: 1px solid #e4e2da;
+    max-width: 440px;
+    margin-inline: auto;
   }
 
   .qd-lm-grid {
@@ -2885,6 +3193,30 @@ body.qd-standalone {
   .qd-ex-grid[data-layout="exhibit"] .qd-ex-item.is-secondary,
   .qd-ex-grid[data-layout="exhibit"] .qd-ex-item.is-triptych {
     grid-column: span 12;
+  }
+
+  .qd-cal-poster {
+    max-width: 100%;
+  }
+
+  .qd-cal-body {
+    padding: 18px 16px 20px;
+    gap: 12px;
+  }
+
+  .qd-cal-fact {
+    grid-template-columns: 74px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .qd-cal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .qd-subpage a.luma-checkout--button.qd-cal-cta,
+  .qd-cal-ext {
+    width: 100%;
   }
 
   .qd-ex-media,

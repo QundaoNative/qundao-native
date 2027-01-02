@@ -37,6 +37,7 @@ const FORBIDDEN_PATTERNS = [
 const SUBPAGE_AND_CONFIG_FILES = [
   'src/data/siteData.js',
   'src/data/journalData.js',
+  'src/data/upcomingEvents.js',
   'src/subpages.js',
   'src/subpage-entry.js',
   'src/article-entry.js',
@@ -71,6 +72,20 @@ if (isMerged || scanAll) {
   targetFiles.push(...OVERWORLD_FILES);
 }
 
+const UPCOMING_CALENDAR_FILES = new Set([
+  'src/data/upcomingEvents.js',
+  'field-notes/index.html',
+]);
+
+// Narrow allowlist strictly for verified public Luma event metadata (venue legal name & ticket price)
+// on the upcoming Events Calendar, keeping brand-level redlines enforced everywhere else.
+function sanitizeAllowlistedCalendarTokens(relPath, line) {
+  if (!UPCOMING_CALENDAR_FILES.has(relPath)) return line;
+  return line
+    .replace(/楚[门門]\s*CM\s*海景日咖夜酒/g, '')
+    .replace(/HK\$88(?=\s*[／/])/g, '');
+}
+
 const existingFiles = targetFiles.filter((relPath) => existsSync(resolve(rootDir, relPath)));
 const violations = [];
 
@@ -80,9 +95,10 @@ for (const relPath of existingFiles) {
   const lines = content.split(/\r?\n/);
 
   lines.forEach((line, idx) => {
+    const lineToScan = sanitizeAllowlistedCalendarTokens(relPath, line);
     for (const rule of FORBIDDEN_PATTERNS) {
       rule.regex.lastIndex = 0;
-      if (rule.regex.test(line)) {
+      if (rule.regex.test(lineToScan)) {
         violations.push({
           file: relPath,
           line: idx + 1,
